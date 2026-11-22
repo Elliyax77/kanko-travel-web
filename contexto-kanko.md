@@ -86,7 +86,8 @@ kanko-travel-web/
 │       ├── LegalModals.jsx / .css   ← Visor modal accesible de textos legales con pestañas, selector directo y función de impresión
 │       ├── CookieBanner.jsx / .css  ← Banner de consentimiento de cookies RGPD/ePrivacy con botones equilibrados (Aceptar, Rechazar, Configurar) y bloqueo previo
 │       ├── MobileBottomBar.jsx/.css ← Barra de navegación fija inferior para celulares (Destinos, Cotizar WhatsApp, Menú)
-│       └── Footer.jsx / .css        ← Pie de página premium en Sumi Black con barra accesible de enlaces legales y botón de ajuste de cookies
+│       ├── AdminDashboard.jsx / .css ← Panel de Desarrollador & Dashboard CMS administrativo oculto para edición en vivo de imágenes y contenidos con seguridad máxima
+│       └── Footer.jsx / .css        ← Pie de página premium en Sumi Black con barra accesible de enlaces legales, botón de ajuste de cookies y trigger oculto de desarrollo
 ├── contexto-kanko.md            ← Documento de contexto y reglas obligatorias del proyecto Kanko Travel
 ├── package.json                 ← Dependencias (React 19, Vite, Framer Motion, Lucide React)
 └── vite.config.js               ← Configuración de Vite con puerto 3000
@@ -140,6 +141,22 @@ kanko-travel-web/
     - **Banner de Cookies:** Consentimiento previo obligatorio (no se inyectan cookies analíticas/marketing antes de consentimiento expreso). Botones visualmente equilibrados de *Aceptar Todas*, *Rechazar Opcionales* y *Configurar Preferencias*. Panel granular con interruptores independientes para Cookies Necesarias (fijas), Analíticas y Publicitarias. Persistencia en `localStorage` y emisión de eventos `kankoConsentChanged`.
     - **Visor Modal de Textos Legales (`LegalModals`):** Lectura rápida y accesible de los 4 cuerpos normativos redactados profesionalmente (sin placeholders genéricos ni *lorem ipsum*), con pestañas de intercambio dinámico, botón de impresión y cierre accesible.
     - **Formularios con consentimiento expreso:** Checkboxes en `TripPlanner` y `ContactModal` no pre-marcadas por defecto con enlace a la Política de Privacidad y bloqueo de acción con aviso en caso de omitirse.
+12. **Panel de Desarrollador & Dashboard Administrativo Oculto (`AdminDashboard`):**
+    - **Objetivo:** Panel CMS de control integral integrado dentro de la misma web que permite a los administradores y desarrolladores editar, crear y eliminar paquetes, imágenes e información textual sin necesidad de tocar código.
+    - **Seguridad Máxima & Acceso Restringido:**
+      - Pantalla de bloqueo con clave maestra (`kanko2026`).
+      - Protección contra fuerza bruta: bloqueo temporal de 30 segundos tras 5 intentos fallidos.
+      - Sesión volátil en `sessionStorage`: al cerrar la pestaña o pulsar "Salir", la sesión se destruye automáticamente.
+    - **Mecanismos de Activación Ocultos:**
+      - Atajo de teclado global: `Ctrl + Shift + K` (o `Cmd + Shift + K` en Mac).
+      - Parámetro o Hash de URL: `#admin`, `#dashboard`, `#dev` o `?admin=true`.
+      - Trigger discreto en el Footer: Clic en el Kanji `(観光)` del copyright o en el candado sutil en la barra inferior de seguridad.
+    - **Capacidades de Edición:**
+      - **Gestión de Imágenes:** Permite subir fotos locales directamente desde la PC o celular (convertidas automáticamente a Base64 mediante `FileReader` sin depender de servidores externos), pegar URLs web, eliminar imágenes y gestionar galerías secundarias de miniaturas.
+      - **Gestión de Contenido:** Títulos, países, destinos, duraciones, precios, badges, conmutador de vuelo incluido, descripciones completas, mensajes personalizados para WhatsApp, listas dinámicas de Qué Incluye / No Incluye / Requisitos, e itinerarios interactivos día por día.
+      - **Secciones Editables:** Paquetes Internacionales, Paquetes Nacionales (Venezuela), Cruceros en Alta Mar, Full Days, Hero Slider y Datos Generales de la Agencia (números de WhatsApp, teléfonos, correos y redes).
+      - **Copias de Seguridad & Sincronización:** Exportación e importación de archivos de respaldo JSON (`.json`) y botón de restablecimiento a valores de fábrica originales.
+
 
 ---
 

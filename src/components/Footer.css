@@ -261,3 +261,25 @@
   font-size: 0.75rem;
   color: #A1A1AA;
 }
+
+.footer-admin-trigger {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #52525B;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  padding: 0;
+}
+
+.footer-admin-trigger:hover {
+  color: #DC2626;
+  border-color: rgba(220, 38, 38, 0.4);
+  background: rgba(220, 38, 38, 0.1);
+}
+

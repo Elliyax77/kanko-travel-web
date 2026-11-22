@@ -1,10 +1,10 @@
 import React from 'react';
-import { Phone, Mail, MessageCircle, MapPin, Globe, Shield, Heart } from 'lucide-react';
+import { Phone, Mail, MessageCircle, MapPin, Globe, Shield, Heart, Lock } from 'lucide-react';
 import { InstagramIcon } from './InstagramIcon';
 import { useKankoData } from '../sanity/KankoDataContext';
 import './Footer.css';
 
-const Footer = ({ onOpenContact, onSelectModal, onOpenLegal, onOpenCookieSettings }) => {
+const Footer = ({ onOpenContact, onSelectModal, onOpenLegal, onOpenCookieSettings, onOpenAdmin }) => {
   const { agencyInfo } = useKankoData();
   return (
     <footer className="kanko-footer">
@@ -147,11 +147,22 @@ const Footer = ({ onOpenContact, onSelectModal, onOpenLegal, onOpenCookieSetting
         {/* Barra de copyright y sellos de confianza */}
         <div className="footer-bottom-bar">
           <p className="copyright-text">
-            © {new Date().getFullYear()} Kanko Travel (観光) • Agencia de Viajes. Todos los derechos reservados.
+            © {new Date().getFullYear()} Kanko Travel <span onClick={onOpenAdmin} style={{ cursor: 'pointer' }} title="Kanko Tabi">(観光)</span> • Agencia de Viajes. Todos los derechos reservados.
           </p>
           <div className="security-badges">
             <span className="sec-badge"><Shield size={13} /> Pagos Seguros</span>
             <span className="sec-badge"><Globe size={13} /> Operador Certificado</span>
+            {onOpenAdmin && (
+              <button
+                type="button"
+                className="footer-admin-trigger"
+                onClick={onOpenAdmin}
+                title="Acceso restringido de administración"
+                aria-label="Panel Privado"
+              >
+                <Lock size={11} />
+              </button>
+            )}
           </div>
         </div>
 

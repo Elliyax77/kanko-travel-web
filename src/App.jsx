@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import CategoryBar from './components/CategoryBar';
 import HeroSlider from './components/HeroSlider';
@@ -17,6 +17,7 @@ import MobileBottomBar from './components/MobileBottomBar';
 import LegalModals from './components/LegalModals';
 import CookieBanner from './components/CookieBanner';
 import PackageDetailModal from './components/PackageDetailModal';
+import AdminDashboard from './components/AdminDashboard';
 import './App.css';
 
 function App() {
@@ -29,6 +30,43 @@ function App() {
   // Cumplimiento Legal: Modales de textos normativos y configuración de cookies
   const [activeLegalDoc, setActiveLegalDoc] = useState(null); // 'avisoLegal' | 'privacidad' | 'cookies' | 'terminos' | null
   const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
+
+  // Panel de Desarrollador & Dashboard Administrativo
+  const [adminOpen, setAdminOpen] = useState(() => {
+    // Revisar hash o parámetro de URL al cargar
+    if (typeof window !== 'undefined') {
+      const hash = window.location.hash.toLowerCase();
+      const search = window.location.search.toLowerCase();
+      return hash === '#admin' || hash === '#dashboard' || hash === '#dev' || search.includes('admin=true');
+    }
+    return false;
+  });
+
+  // Atajo de teclado (Ctrl + Shift + K) y listener de URL hash para abrir el Dashboard
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      // Ctrl + Shift + K (o Cmd + Shift + K en Mac)
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'K' || e.key === 'k')) {
+        e.preventDefault();
+        setAdminOpen(prev => !prev);
+      }
+    };
+
+    const handleHashChange = () => {
+      const hash = window.location.hash.toLowerCase();
+      if (hash === '#admin' || hash === '#dashboard' || hash === '#dev') {
+        setAdminOpen(true);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('hashchange', handleHashChange);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('hashchange', handleHashChange);
+    };
+  }, []);
 
   const handleScrollToSection = (id) => {
     const el = document.getElementById(id);
@@ -124,6 +162,7 @@ function App() {
         onSelectModal={(modalId) => setActiveModal(modalId)}
         onOpenLegal={(docKey) => setActiveLegalDoc(docKey)}
         onOpenCookieSettings={() => setCookieSettingsOpen(true)}
+        onOpenAdmin={() => setAdminOpen(true)}
       />
 
       {/* 10. Barra Inferior Fija para Móviles */}
@@ -171,6 +210,17 @@ function App() {
         onOpenLegal={(docKey) => setActiveLegalDoc(docKey)}
         forceOpenSettings={cookieSettingsOpen}
         onCloseSettings={() => setCookieSettingsOpen(false)}
+      />
+
+      {/* 17. Panel de Desarrollador & Dashboard Administrativo Oculto */}
+      <AdminDashboard 
+        isOpen={adminOpen}
+        onClose={() => {
+          setAdminOpen(false);
+          if (window.location.hash === '#admin' || window.location.hash === '#dashboard' || window.location.hash === '#dev') {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+        }}
       />
     </div>
   );

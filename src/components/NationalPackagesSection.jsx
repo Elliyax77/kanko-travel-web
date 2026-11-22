@@ -1,11 +1,10 @@
 import React from 'react';
 import { Plane, Calendar, Check, ArrowRight, Sparkles, MapPin, ShieldCheck, Palmtree } from 'lucide-react';
 import { useKankoData } from '../sanity/KankoDataContext';
-import { nationalPackages } from '../data/kankoData';
 import './NationalPackagesSection.css';
 
 const NationalPackagesSection = ({ onOpenContact, onSelectTrip }) => {
-  const { agencyInfo } = useKankoData();
+  const { nationalPackages, agencyInfo } = useKankoData();
 
   const openWhatsApp = (msg) => {
     const encoded = encodeURIComponent(msg);

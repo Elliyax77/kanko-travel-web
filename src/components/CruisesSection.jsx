@@ -1,7 +1,6 @@
 import React from 'react';
 import { Ship, Anchor, Calendar, MapPin, Check, ArrowRight, Sparkles, Waves, ShieldCheck } from 'lucide-react';
 import { useKankoData } from '../sanity/KankoDataContext';
-import { cruisesList } from '../data/kankoData';
 import './CruisesSection.css';
 
 const cruiseLines = [
@@ -13,7 +12,7 @@ const cruiseLines = [
 ];
 
 const CruisesSection = ({ onOpenContact, onSelectTrip }) => {
-  const { agencyInfo } = useKankoData();
+  const { cruisesList, agencyInfo } = useKankoData();
 
   const openWhatsApp = (msg) => {
     const encoded = encodeURIComponent(msg);
