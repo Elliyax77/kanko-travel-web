@@ -5,6 +5,7 @@ import HeroSlider from './components/HeroSlider';
 import TripPlanner from './components/TripPlanner';
 import PackagesGrid from './components/PackagesGrid';
 import FullDaysSection from './components/FullDaysSection';
+import CruisesSection from './components/CruisesSection';
 import FeaturesSection from './components/FeaturesSection';
 import PaymentMethodsSection from './components/PaymentMethodsSection';
 import Footer from './components/Footer';
@@ -50,6 +51,8 @@ function App() {
     setActiveCategory(catId);
     if (catId === 'fulldays') {
       handleScrollToSection('full-days');
+    } else if (catId === 'cruceros') {
+      handleScrollToSection('cruceros');
     } else if (catId === 'vuelos') {
       setContactOpen(true);
     } else {
@@ -86,13 +89,19 @@ function App() {
           onSelectPackage={(pkg) => setSelectedTrip(pkg)}
         />
 
-        {/* 5. Sección de Full Days & Escapadas Cortas */}
+        {/* 5. Sección Exclusiva de Cruceros Internacionales en Alta Mar */}
+        <CruisesSection 
+          onOpenContact={() => setContactOpen(true)}
+          onSelectTrip={(trip) => setSelectedTrip(trip)}
+        />
+
+        {/* 6. Sección de Full Days & Escapadas Cortas */}
         <FullDaysSection 
           onOpenContact={() => setContactOpen(true)} 
           onSelectTrip={(trip) => setSelectedTrip(trip)}
         />
 
-        {/* 6. Cotizador Interactivo: Diseña tu Viaje a la Medida (debajo de Full Days) */}
+        {/* 7. Cotizador Interactivo: Diseña tu Viaje a la Medida (debajo de Full Days) */}
         <TripPlanner onOpenLegal={(docKey) => setActiveLegalDoc(docKey)} />
 
         {/* 7. Por qué elegir Kanko Travel (Pilares de Excelencia) */}

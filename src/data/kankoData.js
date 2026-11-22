@@ -231,6 +231,7 @@ export const destinationCategories = [
   { id: "asia", label: "Japón & Asia", icon: "Compass" },
   { id: "europa", label: "Europa", icon: "Landmark" },
   { id: "caribe", label: "Caribe & Playas", icon: "Palmtree" },
+  { id: "cruceros", label: "Cruceros", icon: "Ship" },
   { id: "fulldays", label: "Full Days", icon: "Sun" },
   { id: "vuelos", label: "Boletos & Visas", icon: "Plane" }
 ];
@@ -552,8 +553,233 @@ export const travelPackages = [
       "Seguro médico internacional Schengen (incluido en el paquete)."
     ],
     waMessage: "¡Hola Kanko Travel! Quiero detalles del tour Madrid Castizo & Toledo Histórico."
+  },
+  {
+    id: "cruise-caribe-cococay",
+    category: "cruceros",
+    title: "Crucero Caribe & Bahamas: CocoCay & Cozumel",
+    cruiseLine: "Royal Caribbean",
+    ship: "Wonder of the Seas",
+    destination: "Miami, Perfect Day at CocoCay, Cozumel & Roatán",
+    country: "Bahamas & Caribe",
+    duration: "8 Días / 7 Noches",
+    price: "980",
+    badge: "ROYAL CARIBBEAN 5★",
+    flightIncluded: false,
+    image: "https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=1000&q=80",
+    highlights: ["Camarote exterior con balcón", "Pensión completa gourmet ilimitada", "Día exclusivo en Perfect Day at CocoCay", "Shows acuáticos y musicales de Broadway"],
+    description: "Zarpa desde PortMiami en una aventura inolvidable con Royal Caribbean. Disfruta de parques acuáticos en cubierta, pista de patinaje sobre hielo, gastronomía de autor y la experiencia privada de Perfect Day at CocoCay en las Bahamas con asesoría de viaje integral.",
+    itinerary: [
+      {
+        day: "Día 1",
+        title: "Embarque en PortMiami & Fiesta de Zarpe",
+        desc: "Llegada al puerto de Miami, check-in prioritario, asignación de camarote con balcón y fiesta de bienvenida en cubierta durante el zarpe al atardecer."
+      },
+      {
+        day: "Día 2",
+        title: "Perfect Day at CocoCay (Bahamas)",
+        desc: "Día completo en la isla privada de Royal Caribbean: piscina de agua dulce más grande del Caribe, parque acuático Thrill Waterpark y almuerzo buffet playero."
+      },
+      {
+        day: "Día 3",
+        title: "Día de Navegación en Alta Mar",
+        desc: "Disfruta de las atracciones a bordo: simulador de surf FlowRider, tirolesa de 9 cubiertas de altura, spa Vitality y noche de gala con el Capitán."
+      },
+      {
+        day: "Día 4",
+        title: "Cozumel (México)",
+        desc: "Arribo a la isla mexicana: playas de arena blanca, ruinas mayas de San Gervasio o sesión de snorkel en los arrecifes de Palancar."
+      },
+      {
+        day: "Día 5",
+        title: "Roatán (Honduras)",
+        desc: "Escala en el paraíso de arrecifes de Roatán: santuario de monos y perezosos, aguas cristalinas de West Bay y gastronomía caribeña."
+      },
+      {
+        day: "Día 6",
+        title: "Costa Maya (México)",
+        desc: "Visita a las pirámides de Chacchoben o relajación en clubes de playa con cenotes y manglares vírgenes."
+      },
+      {
+        day: "Día 7",
+        title: "Navegación & Espectáculo Final de Broadway",
+        desc: "Día de relax en el Solarium para adultos, cena gourmet en restaurante principal y función estelar del musical de Broadway en el Teatro Principal."
+      },
+      {
+        day: "Día 8",
+        title: "Retorno a Miami & Desembarque",
+        desc: "Desayuno buffet final con vista a la bahía de Biscayne y desembarque en PortMiami."
+      }
+    ],
+    included: [
+      "7 noches a bordo en camarote seleccionado (opciones con balcón vista al mar)",
+      "Pensión completa gastronómica 24 horas (restaurante principal, Windjammer buffet y snacks)",
+      "Acceso ilimitado a espectáculos teatrales, AquaTheater, pista de hielo y comedia",
+      "Piscinas, jacuzzis, parque acuático infantil y áreas solo para adultos",
+      "Seguro médico internacional con asistencia médica a bordo",
+      "Tasas portuarias e impuestos de navegación incluidos"
+    ],
+    notIncluded: [
+      "Vuelos hacia/desde Miami (te los cotizamos con tarifa preferencial)",
+      "Propinas automáticas de naviera a bordo (aprox. $16 USD/noche por pasajero)",
+      "Restaurantes de especialidad de autor y bebidas alcohólicas premium"
+    ],
+    requirements: [
+      "Pasaporte vigente con un mínimo de 6 meses tras la fecha de desembarque.",
+      "Visa americana de turismo (B1/B2) vigente.",
+      "Póliza de seguro internacional (incluida en el paquete Kanko)."
+    ],
+    waMessage: "¡Hola Kanko Travel! 🚢 Deseo cotizar el Crucero Caribe Legendario: Bahamas & CocoCay (Royal Caribbean). ¿Cuáles son las fechas disponibles?"
+  },
+  {
+    id: "cruise-mediterraneo-islas-griegas",
+    category: "cruceros",
+    title: "Crucero Mediterráneo & Islas Griegas",
+    cruiseLine: "MSC Cruceros",
+    ship: "MSC World Europa",
+    destination: "Atenas, Santorini, Mykonos, Creta & Split",
+    country: "Grecia, Italia & Croacia",
+    duration: "9 Días / 8 Noches",
+    price: "1,450",
+    badge: "MSC CRUCEROS VIP",
+    flightIncluded: false,
+    image: "https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1000&q=80",
+    highlights: ["Atardeceres en Oia (Santorini)", "Vida nocturna en Mykonos", "Palacio de Diocleciano en Split", "Gastronomía italiana y mediterránea gourmet"],
+    description: "Una travesía monumental por el mar Egeo y Adriático. Admira las cúpulas azules de Santorini, las playas doradas de Mykonos y las murallas medievales de Croacia con la sofisticación y el confort europeo de MSC Cruceros.",
+    itinerary: [
+      {
+        day: "Día 1",
+        title: "Embarque en El Pireo (Atenas)",
+        desc: "Llegada al histórico puerto de Atenas, bienvenida a bordo con cóctel de bienvenida y zarpe nocturno hacia el mar Egeo."
+      },
+      {
+        day: "Día 2",
+        title: "Santorini: Cúpulas Azules & Acantilados",
+        desc: "Fondeo en la caldera volcánica de Santorini. Excursión a Fira y las famosas casas blancas con cúpulas azules de Oia al atardecer."
+      },
+      {
+        day: "Día 3",
+        title: "Mykonos: Molinos de Viento & Little Venice",
+        desc: "Día en la isla más cosmopolita de Grecia: paseo por los molinos de viento de Chora, laberinto de callejuelas encaladas y cafés sobre el agua."
+      },
+      {
+        day: "Día 4",
+        title: "Heraclión (Creta) & Palacio de Cnosos",
+        desc: "Cuna de la civilización minoica: visita al mítico palacio del Laberinto del Minotauro y playas de Creta."
+      },
+      {
+        day: "Día 5",
+        title: "Navegación por el Mar Jónico",
+        desc: "Día de relax en alta mar: piscinas infinitas, spa balinés Aurea, boutiques de lujo y degustación de vinos italianos."
+      },
+      {
+        day: "Día 6",
+        title: "Kotor (Montenegro)",
+        desc: "Navegación espectacular por la bahía tipo fiordo más meridional de Europa y visita al casco antiguo amurallado de Kotor."
+      },
+      {
+        day: "Día 7",
+        title: "Split (Croacia)",
+        desc: "Exploración del Palacio Romano de Diocleciano patrimonio de la UNESCO, cafés del paseo marítimo Riva y mercados locales."
+      },
+      {
+        day: "Día 8 - 9",
+        title: "Venecia/Trieste & Desembarque",
+        desc: "Llegada al norte del Adriático, última noche de gala y desembarque para conectar con vuelos o extensión terrestre."
+      }
+    ],
+    included: [
+      "8 noches de crucero de lujo en cabina seleccionada",
+      "Régimen de pensión completa con cocina mediterránea e internacional",
+      "Espectáculos circenses y musicales diarios estilo Cirque du Soleil",
+      "Seguro médico de viaje con cobertura Schengen y asistencia médica marítima",
+      "Tasas portuarias completas"
+    ],
+    notIncluded: [
+      "Boletos aéreos de conexión a Europa (asesoría Kanko con tarifas de grupo)",
+      "Excursiones terrestres opcionales guiadas",
+      "Cuota de servicio de hotel a bordo (propinas naviera)"
+    ],
+    requirements: [
+      "Pasaporte vigente (mín. 3 meses tras la salida de Europa).",
+      "Seguro médico internacional Schengen (incluido en este paquete).",
+      "Permiso ETIAS si aplica a la fecha del viaje."
+    ],
+    waMessage: "¡Hola Kanko Travel! 🏛️ Me interesa cotizar el Crucero Mediterráneo & Islas Griegas (MSC). ¿Tienen opciones para luna de miel o vacaciones familiares?"
+  },
+  {
+    id: "cruise-fiordos-noruega",
+    category: "cruceros",
+    title: "Crucero Fiordos Noruegos & Glaciares",
+    cruiseLine: "Celebrity Cruises",
+    ship: "Celebrity Apex",
+    destination: "Copenhague, Geirangerfjord, Flåm & Bergen",
+    country: "Noruega & Dinamarca",
+    duration: "8 Días / 7 Noches",
+    price: "1,620",
+    badge: "PAISAJES NÓRDICOS",
+    flightIncluded: false,
+    image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=80",
+    highlights: ["Geirangerfjord patrimonio UNESCO", "Tren panorámico de Flåm", "Muelle hanseático de Bergen", "Plataforma voladiza sobre el mar"],
+    description: "Una de las rutas marítimas más impactantes del planeta. Navega entre cascadas que caen de paredes verticales de más de mil metros, glaciares milenarios y aldeas nórdicas de cuento de hadas a bordo del moderno Celebrity Apex.",
+    itinerary: [
+      {
+        day: "Día 1",
+        title: "Embarque en Copenhague (Dinamarca)",
+        desc: "Embarque en la capital danesa, recorrido por el barco de diseño vanguardista y salida por los estrechos escandinavos."
+      },
+      {
+        day: "Día 2",
+        title: "Navegación Panorámica en el Mar del Norte",
+        desc: "Vistas infinitas desde la plataforma móvil Magic Carpet suspendida sobre el mar, conferencias de biólogos marinos y cena Michelin."
+      },
+      {
+        day: "Día 3",
+        title: "Geirangerfjord: Las Cascadas de las Siete Hermanas",
+        desc: "Ingreso al fiordo Geiranger patrimonio UNESCO: paredes escarpadas, cascadas estruendosas y mirador de Flydalsjuvet."
+      },
+      {
+        day: "Día 4",
+        title: "Flåm & el Famoso Tren Flåmsbana",
+        desc: "Parada en el fiordo Aurlandsfjord y excursión opcional en el tren de montaña más empinado y bello del mundo."
+      },
+      {
+        day: "Día 5",
+        title: "Bergen: Ciudad de los Fiordos & Muelle Hanseático",
+        desc: "Visita al barrio medieval de Bryggen con casas de madera de colores, funicular Fløibanen y mercado de pescado fresco."
+      },
+      {
+        day: "Día 6",
+        title: "Stavanger & Mirador de Preikestolen (Púlpito)",
+        desc: "Navegación frente al Lysefjord y vistas a la colosal roca del Púlpito (Preikestolen)."
+      },
+      {
+        day: "Día 7 - 8",
+        title: "Regreso a Copenhague & Fin del Crucero",
+        desc: "Día de navegación, cena de clausura y desembarque en Copenhague."
+      }
+    ],
+    included: [
+      "7 noches a bordo en camarote Infinite Veranda de lujo",
+      "Pensión completa gastronómica en 4 restaurantes principales de autor",
+      "Acceso a The Grand Plaza, Magic Carpet y The Rooftop Garden",
+      "Seguro médico internacional con asistencia integral",
+      "Tasas portuarias completas e impuestos marítimos"
+    ],
+    notIncluded: [
+      "Vuelos internacionales de conexión",
+      "Excursión en el tren de Flåm (se puede reservar anticipadamente)",
+      "Propinas a bordo"
+    ],
+    requirements: [
+      "Pasaporte con al menos 3 meses de vigencia.",
+      "Seguro médico internacional Schengen (incluido al 100%)."
+    ],
+    waMessage: "¡Hola Kanko Travel! 🏔️ Quisiera cotizar el Crucero por los Fiordos Noruegos & Glaciares. ¿Cuáles son las fechas para este verano?"
   }
 ];
+
+export const cruisesList = travelPackages.filter(p => p.category === 'cruceros');
 
 export const fullDaysList = [
   {

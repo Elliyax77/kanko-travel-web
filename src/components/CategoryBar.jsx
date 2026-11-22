@@ -1,6 +1,6 @@
 import React from 'react';
 import { destinationCategories } from '../data/kankoData';
-import { Globe, Compass, Landmark, Palmtree, Sun, Plane } from 'lucide-react';
+import { Globe, Compass, Landmark, Palmtree, Sun, Plane, Ship } from 'lucide-react';
 import './CategoryBar.css';
 
 const iconMap = {
@@ -8,6 +8,7 @@ const iconMap = {
   Compass: Compass,
   Landmark: Landmark,
   Palmtree: Palmtree,
+  Ship: Ship,
   Sun: Sun,
   Plane: Plane
 };
