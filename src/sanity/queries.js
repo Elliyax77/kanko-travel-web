@@ -1,4 +1,4 @@
-﻿// Consultas GROQ para Sanity CMS - Kanko Travel
+// Consultas GROQ para Sanity CMS - Kanko Travel
 
 export const TRAVEL_PACKAGES_QUERY = `*[_type == "travelPackage"] | order(order asc, _createdAt desc) {
   _id,

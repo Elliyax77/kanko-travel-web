@@ -1,4 +1,4 @@
-﻿import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 import { client, isSanityConfigured, urlFor } from './client';
 import {
   TRAVEL_PACKAGES_QUERY,

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   X, 
   Calendar, 
@@ -22,6 +22,14 @@ import './PackageDetailModal.css';
 const PackageDetailModal = ({ trip, onClose }) => {
   const { agencyInfo } = useKankoData();
   const [activeTab, setActiveTab] = useState('itinerario');
+  const dialogRef = useRef(null);
+
+  // Scroll al tope cada vez que se abre un viaje
+  useEffect(() => {
+    if (trip && dialogRef.current) {
+      dialogRef.current.scrollTop = 0;
+    }
+  }, [trip]);
 
   // Cerrar con la tecla Escape y bloquear scroll del body
   useEffect(() => {
@@ -108,7 +116,7 @@ const PackageDetailModal = ({ trip, onClose }) => {
 
   return (
     <div className="pkg-modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="pkg-modal-dialog" onClick={(e) => e.stopPropagation()}>
+      <div className="pkg-modal-dialog" ref={dialogRef} onClick={(e) => e.stopPropagation()}>
         
         {/* Botón Flotante de Cerrar */}
         <button 

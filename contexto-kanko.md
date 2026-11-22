@@ -29,7 +29,7 @@ La plataforma está construida con una filosofía estricta **Mobile-First**, gar
   - Cuerpo y lectura: **Plus Jakarta Sans** (Google Fonts — nitidez total en pantallas retina y móviles)
 - **CSS:** Vanilla CSS modular por componente (sin Tailwind CSS)
 - **Gestor de Contenidos (CMS Headless):** Sanity.io con `@sanity/client` y `@sanity/image-url`. Conexión reactiva en tiempo real mediante `KankoDataContext.jsx` con arquitectura de respaldo garantizada (fallback offline a `kankoData.js`). Panel de administración independiente y amigable en `studio/`.
-- **Rendimiento de Scroll:** Implementación anti-flicker con histéresis de desplazamiento (compacta a > 60px, expande a < 15px), `overflow-anchor: none`, y aceleración por GPU (`transform: translateZ(0)`).
+- **Rendimiento de Scroll & Modales:** Implementación anti-flicker con histéresis de desplazamiento (compacta a > 60px, expande a < 15px), `overflow-anchor: none`, aceleración por GPU (`transform: translateZ(0)`), y ocultación estética de barras de scroll nativas (`scrollbar-width: none` y `::-webkit-scrollbar { display: none }`) en todos los modales para una navegación limpia.
 
 ---
 

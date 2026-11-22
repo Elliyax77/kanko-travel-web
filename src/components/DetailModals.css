@@ -31,6 +31,14 @@
   position: relative;
   overflow-y: auto;
   animation: modalZoomIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.modal-container::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 @keyframes modalZoomIn {

@@ -154,6 +154,14 @@
   flex-direction: column;
   gap: 1.75rem;
   background: #FFFFFF;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.legal-modal-body::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 .legal-section-block {
