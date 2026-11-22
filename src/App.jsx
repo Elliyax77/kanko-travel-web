@@ -4,6 +4,7 @@ import CategoryBar from './components/CategoryBar';
 import HeroSlider from './components/HeroSlider';
 import TripPlanner from './components/TripPlanner';
 import PackagesGrid from './components/PackagesGrid';
+import NationalPackagesSection from './components/NationalPackagesSection';
 import FullDaysSection from './components/FullDaysSection';
 import CruisesSection from './components/CruisesSection';
 import FeaturesSection from './components/FeaturesSection';
@@ -89,13 +90,19 @@ function App() {
           onSelectPackage={(pkg) => setSelectedTrip(pkg)}
         />
 
-        {/* 5. Sección Exclusiva de Cruceros Internacionales en Alta Mar */}
+        {/* 5. Sección Exclusiva de Paquetes Nacionales (Venezuela) */}
+        <NationalPackagesSection 
+          onOpenContact={() => setContactOpen(true)}
+          onSelectTrip={(trip) => setSelectedTrip(trip)}
+        />
+
+        {/* 6. Sección Exclusiva de Cruceros Internacionales en Alta Mar */}
         <CruisesSection 
           onOpenContact={() => setContactOpen(true)}
           onSelectTrip={(trip) => setSelectedTrip(trip)}
         />
 
-        {/* 6. Sección de Full Days & Escapadas Cortas */}
+        {/* 7. Sección de Full Days & Escapadas Cortas */}
         <FullDaysSection 
           onOpenContact={() => setContactOpen(true)} 
           onSelectTrip={(trip) => setSelectedTrip(trip)}

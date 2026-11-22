@@ -73,7 +73,8 @@ kanko-travel-web/
 │       ├── CategoryBar.jsx / .css   ← Barra horizontal swipeable con categorías rápidas (Todos, Japón, Europa, Caribe, Full Days, Vuelos)
 │       ├── HeroSlider.jsx / .css    ← Slider panorámico (16:9 desktop / 4:3 móvil min 360px) con swipe táctil, precios y botón obligatorio abajo-izquierda
 │       ├── TripPlanner.jsx / .css   ← Cotizador interactivo en 3 pasos con checkbox de privacidad no pre-marcada y generación de cotización
-│       ├── PackagesGrid.jsx / .css  ← Grilla reactiva de paquetes filtrables, tags de vuelos, inclusiones y banner de asesoría
+│       ├── PackagesGrid.jsx / .css  ← Grilla reactiva de paquetes internacionales filtrables, tags de vuelos y asesoría
+│       ├── NationalPackagesSection.jsx/.css ← Sección dedicada a Paquetes Nacionales (Los Roques, Canaima, Margarita, Mérida) con posadas VIP y vuelos
 │       ├── CruisesSection.jsx / .css ← Sección dedicada a Cruceros Internacionales (Royal Caribbean, MSC, Celebrity) con navieras aliadas y cotización
 │       ├── FullDaysSection.jsx/.css ← Tours de 1 día (Morrocoy, Isla Larga, Colonia Tovar) con precios y reserva directa
 │       ├── FeaturesSection.jsx/.css ← 4 pilares: Especialistas en Asia, Plan en cuotas al 30%, Seguro internacional y Asesoría 24/7
@@ -99,23 +100,28 @@ kanko-travel-web/
    - A la derecha: Botón directo Carmesí de **Cotizar Viaje** + Botón de Menú circular estilizado.
    - Algoritmo de scroll estabilizado con histéresis (compacta a 60px y expande a 15px, con `overflow-anchor: none`).
 2. **CategoryBar (Barra de Categorías Swipeable):**
-   - Acceso inmediato en móviles y desktop a: *Todos, Japón & Asia, Europa, Caribe & Playas, Cruceros, Full Days y Boletos & Visas*.
+   - Acceso inmediato en móviles y desktop a: *Todos, Internacionales, Nacionales (Venezuela), Cruceros, Full Days y Boletos & Visas*.
 3. **Hero Slider:**
    - Destinos insignia (Japón Fascinante, Europa Soñada, Dubái & Maldivas, Punta Cana Todo Incluido).
    - Tag flotante de precio y duración en esquina superior derecha.
    - Botón obligatorio **"Más información"** en la **esquina inferior izquierda**: abre el modal interactivo con itinerario detallado, inclusiones, plan de cuotas y enlace de reserva directa a WhatsApp.
-4. **Cuadrícula de Paquetes Internacionales:**
+4. **Cuadrícula de Paquetes Internacionales (`PackagesGrid`):**
+   - Exclusiva para rutas mundiales: Japón, Europa, Bali, Curazao y Madrid.
    - Tarjetas modernas con relación de aspecto adaptada, etiquetas de *Vuelo incluido*, lista de inclusiones clave, precio referencial y botón obligatorio de acción en esquina inferior izquierda.
    - Al hacer clic en **"Más información"**, en la imagen o en el título del paquete, se despliega una ventana/modal con pestañas de detalle completo (*Itinerario día a día*, *Qué incluye / No incluye*, *Plan en cuotas desde 30%* y *Requisitos*). Desde allí, el usuario cuenta con el botón directo de conversión para cotizar o reservar a través de WhatsApp.
    - Banner interactivo: *"¿Tienes una ruta diferente en mente? Creamos tu itinerario personalizado con plan de cuotas al 30%"*.
-5. **Cruceros Internacionales en Alta Mar (`CruisesSection`):**
+5. **Sección de Paquetes Nacionales: Lo Mejor de Venezuela (`NationalPackagesSection`):**
+   - Módulo exclusivo e independiente para los grandes paraísos de Venezuela: *Los Roques VIP (Cayo de Agua), Canaima & Salto Ángel, Margarita & Coche All Inclusive, y Mérida Mágica con Teleférico Mukumbarí*.
+   - Tarjetas con tags de vuelos chárter, posadas VIP, pensión completa, duración y botón obligatorio "Más información" inferior-izquierda conectado al modal de detalles y WhatsApp.
+   - Banner de experiencias nacionales personalizadas para familias o parejas con plan de cuotas al 30%.
+6. **Cruceros Internacionales en Alta Mar (`CruisesSection`):**
    - Módulo exclusivo para experiencias en crucero por el Caribe, Mediterráneo y Fiordos Nórdicos.
    - Píldoras de navieras aliadas: Royal Caribbean, MSC Cruceros, Celebrity Cruises, Disney Cruise Line y Norwegian Cruise Line.
    - Tarjetas con tags de buque, camarote con balcón, pensión completa, duración y botón "Más información" conectado al visor modal detallado y WhatsApp.
    - Banner de cabinas a la medida y asesoría en alta mar con plan de reserva al 30%.
-6. **Full Days & Escapadas Cortas:**
+7. **Full Days & Escapadas Cortas:**
    - Tours de 1 día (Morrocoy VIP, Isla Larga y Colonia Tovar) con detalles de transporte, lanchas e hidratación.
-7. **TripPlanner (Cotizador Interactivo a la Medida):**
+8. **TripPlanner (Cotizador Interactivo a la Medida):**
    - Ubicado estratégicamente justo después de los Full Days.
    - Selector interactivo en 3 pasos: Destino -> Época del año -> Cantidad de viajeros.
    - **Cumplimiento legal y bloqueo estricto:** Casilla de verificación activa (no pre-marcada) de aceptación de Política de Privacidad y Términos con enlace directo.

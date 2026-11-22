@@ -5,9 +5,12 @@ import './PackagesGrid.css';
 
 const PackagesGrid = ({ activeCategory, onOpenContact, onSelectPackage }) => {
   const { travelPackages, agencyInfo } = useKankoData();
-  const filteredPackages = activeCategory === 'todos' || activeCategory === 'fulldays' || activeCategory === 'vuelos'
-    ? travelPackages
-    : travelPackages.filter(pkg => pkg.category === activeCategory);
+  const internationalOnly = travelPackages.filter(
+    pkg => pkg.country !== 'Venezuela' && pkg.category !== 'cruceros' && pkg.category !== 'nacionales'
+  );
+  const filteredPackages = activeCategory === 'todos' || activeCategory === 'internacionales' || activeCategory === 'fulldays' || activeCategory === 'vuelos' || activeCategory === 'cruceros' || activeCategory === 'nacionales'
+    ? internationalOnly
+    : internationalOnly.filter(pkg => pkg.category === activeCategory);
 
   const openWhatsApp = (msg) => {
     const encoded = encodeURIComponent(msg);
@@ -32,9 +35,9 @@ const PackagesGrid = ({ activeCategory, onOpenContact, onSelectPackage }) => {
             <Sparkles size={14} />
             <span>PAQUETES INTERNACIONALES</span>
           </div>
-          <h2 className="section-title">Destinos & Experiencias Exclusivas</h2>
+          <h2 className="section-title">Paquetes Internacionales: Destinos Mundiales</h2>
           <p className="section-subtitle">
-            Itinerarios curados para viajeros exigentes con facilidades de pago en cuotas y asesoría integral.
+            Itinerarios curados por Japón, Europa, Bali y el Caribe con facilidades de pago en cuotas y asesoría integral.
           </p>
         </div>
 

@@ -1,0 +1,380 @@
+/* SECCIÓN DE PAQUETES NACIONALES (VENEZUELA) — KANKO TRAVEL */
+
+.kanko-national-section {
+  padding: 5rem 0 3.5rem;
+  background: linear-gradient(180deg, #F8F9FA 0%, #FFFFFF 50%, #F8F9FA 100%);
+  position: relative;
+}
+
+/* ENCABEZADO DE LA SECCIÓN */
+.national-section-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 3rem;
+}
+
+.national-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #ECFDF5;
+  color: #059669;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  margin-bottom: 0.85rem;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.national-title {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--kanko-black);
+  margin-bottom: 0.6rem;
+  line-height: 1.2;
+}
+
+.national-subtitle {
+  font-size: 0.96rem;
+  color: var(--kanko-muted);
+  line-height: 1.6;
+}
+
+/* CUADRÍCULA DE PAQUETES NACIONALES */
+.national-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-bottom: 3.5rem;
+}
+
+.national-card {
+  background: #FFFFFF;
+  border-radius: var(--radius-xl);
+  border: 1.5px solid var(--kanko-border);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.national-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(5, 150, 105, 0.35);
+}
+
+/* IMAGEN Y OVERLAYS */
+.national-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+}
+
+.national-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.national-card:hover .national-img {
+  transform: scale(1.05);
+}
+
+.national-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(9, 9, 11, 0.15) 0%, rgba(9, 9, 11, 0.6) 100%);
+}
+
+.national-badge-top-left {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+}
+
+.n-badge-tag {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.4);
+}
+
+.national-flight-tag {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(9, 9, 11, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* BOTÓN OBLIGATORIO: Inferior Izquierda */
+.national-action-bottom-left {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 3;
+}
+
+.national-btn-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-crimson);
+  transition: transform 0.2s ease;
+}
+
+.national-btn-more:hover {
+  transform: scale(1.05);
+}
+
+/* CUERPO DE LA TARJETA */
+.national-content-body {
+  padding: 1.3rem 1.3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.national-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--kanko-muted);
+}
+
+.national-country,
+.national-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.national-pkg-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--kanko-black);
+  margin-bottom: 0.25rem;
+  line-height: 1.3;
+  transition: color 0.2s ease;
+}
+
+.national-pkg-title:hover {
+  color: var(--kanko-red);
+}
+
+.national-destination {
+  font-size: 0.82rem;
+  color: var(--kanko-muted);
+  margin-bottom: 0.95rem;
+}
+
+/* INCLUSIONES */
+.national-highlights-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 1.3rem;
+  flex: 1;
+}
+
+.n-highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--kanko-charcoal);
+  line-height: 1.4;
+}
+
+.n-item-check {
+  color: #10B981;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* FOOTER DE LA TARJETA */
+.national-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid var(--kanko-border);
+}
+
+.national-price-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.n-price-from {
+  font-size: 0.68rem;
+  color: var(--kanko-muted);
+  text-transform: uppercase;
+}
+
+.n-price-amount {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--kanko-red);
+}
+
+.n-price-amount small {
+  font-size: 0.72rem;
+  color: var(--kanko-muted);
+}
+
+.national-quote-cta {
+  background: var(--kanko-light-gray);
+  color: var(--kanko-black);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--kanko-border);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.national-quote-cta:hover {
+  background: var(--kanko-red);
+  color: #FFFFFF;
+  border-color: var(--kanko-red);
+}
+
+/* BANNER DE VENEZUELA A LA MEDIDA */
+.national-quote-banner {
+  background: linear-gradient(135deg, #064E3B 0%, #065F46 60%, #047857 100%);
+  border-radius: var(--radius-xl);
+  padding: 2.2rem 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  color: #FFFFFF;
+  box-shadow: 0 15px 35px rgba(6, 78, 59, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.national-banner-info {
+  max-width: 650px;
+}
+
+.n-banner-sub {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #A7F3D0;
+  letter-spacing: 0.8px;
+  margin-bottom: 0.4rem;
+}
+
+.n-banner-title {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 0.4rem;
+}
+
+.n-banner-desc {
+  font-size: 0.88rem;
+  color: #D1FAE5;
+  line-height: 1.5;
+}
+
+.national-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 0.85rem 1.6rem;
+  background: #FFFFFF;
+  color: #065F46;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.national-cta-btn:hover {
+  background: #F0FDF4;
+  color: #047857;
+  transform: translateY(-2px);
+}
+
+/* MEDIA QUERIES (MOBILE-FIRST) */
+@media (max-width: 1200px) {
+  .national-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .kanko-national-section {
+    padding: 3.5rem 0 2.5rem;
+  }
+
+  .national-title {
+    font-size: 1.65rem;
+  }
+
+  .national-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .national-quote-banner {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    padding: 1.6rem 1.25rem;
+  }
+
+  .national-cta-btn {
+    justify-content: center;
+    width: 100%;
+  }
+}

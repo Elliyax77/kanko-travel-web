@@ -228,9 +228,8 @@ export const heroSlides = [
 
 export const destinationCategories = [
   { id: "todos", label: "Todos", icon: "Globe" },
-  { id: "asia", label: "Japón & Asia", icon: "Compass" },
-  { id: "europa", label: "Europa", icon: "Landmark" },
-  { id: "caribe", label: "Caribe & Playas", icon: "Palmtree" },
+  { id: "internacionales", label: "Internacionales", icon: "Compass" },
+  { id: "nacionales", label: "Nacionales (Venezuela)", icon: "MapPin" },
   { id: "cruceros", label: "Cruceros", icon: "Ship" },
   { id: "fulldays", label: "Full Days", icon: "Sun" },
   { id: "vuelos", label: "Boletos & Visas", icon: "Plane" }
@@ -449,57 +448,6 @@ export const travelPackages = [
       "Tarjeta de migración digital ED-Card (llenado guiado por nuestros asesores)."
     ],
     waMessage: "¡Hola Kanko Travel! Por favor envíenme opciones para viajar a Curazao (Curazao Colors & Diving Resort)."
-  },
-  {
-    id: "pkg-roques",
-    category: "caribe",
-    title: "Los Roques: Cayo de Agua & Madrisquí",
-    destination: "Gran Roque, Francisquí & Cayo de Agua",
-    country: "Venezuela",
-    duration: "4 Días / 3 Noches",
-    price: "590",
-    badge: "CARIBE SUPREMO",
-    flightIncluded: true,
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
-    highlights: ["Vuelo chárter ida y vuelta", "Posada VIP con pensión completa", "Paseos diarios en lancha a cayos", "Hielo, sombrillas y snack en playa"],
-    description: "El archipiélago más exclusivo del Caribe. Aguas que oscilan entre el turquesa y el azul profundo, arena blanca que no quema y atención personalizada en posadas con encanto isleño y gastronomía gourmet de mariscos frescos.",
-    itinerary: [
-      {
-        day: "Día 1",
-        title: "Vuelo Chárter Panorámico & Cayo Madrisquí",
-        desc: "Vuelo de 35 minutos desde Maiquetía con vistas aéreas espectaculares de los atolones. Recepción en pista, check-in en posada VIP, almuerzo y salida a Cayo Madrisquí."
-      },
-      {
-        day: "Día 2",
-        title: "Cayo de Agua: La Famosa Lengua de Arena",
-        desc: "Paseo en lancha rápida hacia la icónica lengua de arena de Cayo de Agua. Incluye montaje de sombrillas, sillas, cava con hielo, bebidas y lunch box gourmet."
-      },
-      {
-        day: "Día 3",
-        title: "Francisquí & Piscina Natural de Snorkel",
-        desc: "Día en Cayo Francisquí visitando la piscina natural con abundante vida marina. Atardecer en el histórico faro holandés del Gran Roque."
-      },
-      {
-        day: "Día 4",
-        title: "Desayuno Isleño & Retorno a Maiquetía",
-        desc: "Desayuno tradicional con empanadas de cazón y jugos naturales. Vuelo de retorno a Maiquetía."
-      }
-    ],
-    included: [
-      "Boleto aéreo chárter Maiquetía - Los Roques - Maiquetía",
-      "3 noches de alojamiento en Posada VIP con pensión completa (desayunos, cavas para la playa y cenas gourmet)",
-      "Paseos diarios en lancha rápida a los cayos descritos",
-      "Servicio de playa: sombrillas, sillas, cava con hielo y refrescos",
-      "Atención exclusiva de los anfitriones de la posada"
-    ],
-    notIncluded: [
-      "Entrada al Parque Nacional Archipiélago Los Roques (tasa INPARQUES)",
-      "Consumos no especificados en el menú de la posada"
-    ],
-    requirements: [
-      "Cédula de identidad laminada (para venezolanos) o pasaporte vigente (extranjeros)."
-    ],
-    waMessage: "¡Hola Kanko Travel! Me interesa el paquete VIP para Los Roques. ¿Cuáles son las fechas disponibles?"
   },
   {
     id: "pkg-madrid",
@@ -776,6 +724,230 @@ export const travelPackages = [
       "Seguro médico internacional Schengen (incluido al 100%)."
     ],
     waMessage: "¡Hola Kanko Travel! 🏔️ Quisiera cotizar el Crucero por los Fiordos Noruegos & Glaciares. ¿Cuáles son las fechas para este verano?"
+  }
+];
+
+export const internationalPackages = travelPackages.filter(p => p.category !== 'cruceros');
+
+export const nationalPackages = [
+  {
+    id: "pkg-roques",
+    category: "nacionales",
+    title: "Los Roques: Cayo de Agua & Madrisquí",
+    destination: "Gran Roque, Francisquí & Cayo de Agua",
+    country: "Venezuela",
+    duration: "4 Días / 3 Noches",
+    price: "590",
+    badge: "CARIBE SUPREMO VIP",
+    flightIncluded: true,
+    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+    highlights: ["Vuelo chárter ida y vuelta", "Posada VIP con pensión completa", "Paseos diarios en lancha a cayos", "Hielo, sombrillas y snack en playa"],
+    description: "El archipiélago más exclusivo del Caribe venezolano. Playas de arena blanca impalpable, aguas en degradé turquesa y esmeralda, gastronomía marina fresca y atención de primera categoría en posadas con encanto.",
+    itinerary: [
+      {
+        day: "Día 1",
+        title: "Vuelo Chárter Panorámico & Cayo Madrisquí",
+        desc: "Vuelo de 35 minutos desde Maiquetía con vistas aéreas espectaculares de los atolones. Recepción en pista, check-in en posada VIP, almuerzo y salida a Cayo Madrisquí."
+      },
+      {
+        day: "Día 2",
+        title: "Cayo de Agua: La Famosa Lengua de Arena",
+        desc: "Paseo en lancha rápida hacia la icónica lengua de arena de Cayo de Agua. Incluye montaje de sombrillas, sillas, cava con hielo, bebidas y lunch box gourmet."
+      },
+      {
+        day: "Día 3",
+        title: "Francisquí & Piscina Natural de Snorkel",
+        desc: "Día en Cayo Francisquí visitando la piscina natural con abundante vida marina. Atardecer en el histórico faro holandés del Gran Roque."
+      },
+      {
+        day: "Día 4",
+        title: "Desayuno Isleño & Retorno a Maiquetía",
+        desc: "Desayuno tradicional con empanadas de cazón y jugos naturales. Vuelo de retorno a Maiquetía."
+      }
+    ],
+    included: [
+      "Boleto aéreo chárter Maiquetía - Los Roques - Maiquetía",
+      "3 noches de alojamiento en Posada VIP con pensión completa (desayunos, cavas para la playa y cenas gourmet)",
+      "Paseos diarios en lancha rápida a los cayos descritos",
+      "Servicio de playa: sombrillas, sillas, cava con hielo y refrescos",
+      "Atención exclusiva de los anfitriones de la posada"
+    ],
+    notIncluded: [
+      "Entrada al Parque Nacional Archipiélago Los Roques (tasa INPARQUES)",
+      "Consumos no especificados en el menú de la posada"
+    ],
+    requirements: [
+      "Cédula de identidad laminada (para venezolanos) o pasaporte vigente (extranjeros)."
+    ],
+    waMessage: "¡Hola Kanko Travel! 🏝️ Me interesa el paquete VIP para Los Roques (4 Días / 3 Noches). ¿Cuáles son las fechas disponibles?"
+  },
+  {
+    id: "pkg-canaima",
+    category: "nacionales",
+    title: "Canaima & Expedición al Salto Ángel",
+    destination: "Laguna de Canaima, Salto El Sapo & Kerepakupai Vená",
+    country: "Venezuela",
+    duration: "4 Días / 3 Noches",
+    price: "720",
+    badge: "EXPEDICIÓN VIP",
+    flightIncluded: true,
+    image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80",
+    highlights: ["Vuelo chárter directo a Canaima", "Campamento ecolodge VIP frente a la laguna", "Excursión en curiara al Salto Ángel", "Paso bajo el Salto El Sapo"],
+    description: "Una de las maravillas naturales más imponentes de la humanidad. Adéntrate en el Parque Nacional Canaima, navega los ríos Carrao y Churún entre tepuyes milenarios y contempla la caída de agua más alta del mundo con hospedaje de primer nivel y guías certificados.",
+    itinerary: [
+      {
+        day: "Día 1",
+        title: "Vuelo Panorámico & Laguna de Canaima",
+        desc: "Vuelo chárter directo a Canaima. Recepción en pista, traslado al campamento ecolodge VIP. Navegación en curiara por la laguna y caminata detrás de la impresionante cortina de agua del Salto El Sapo."
+      },
+      {
+        day: "Día 2",
+        title: "Navegación al Cañón del Diablo & Pie del Salto Ángel",
+        desc: "Zarpe temprano en curiara motorizada por los ríos Carrao y Churún flanqueados por inmensos tepuyes. Caminata por la selva húmeda hasta el mirador Laime frente a la caída libre del Salto Ángel."
+      },
+      {
+        day: "Día 3",
+        title: "Pozo Azul, Playa Roja & Cultura Pemón",
+        desc: "Baño en piscinas naturales de aguas minerales, retorno al campamento, almuerzo tradicional de pollo en vara y velada cultural con la comunidad pemón."
+      },
+      {
+        day: "Día 4",
+        title: "Desayuno Selvático & Vuelo de Retorno",
+        desc: "Desayuno en el ecolodge con vista a los saltos de la laguna. Traslado a la pista y vuelo de regreso a Maiquetía/Puerto Ordaz."
+      }
+    ],
+    included: [
+      "Boleto aéreo ida y vuelta en vuelo chárter directo a Canaima",
+      "3 noches en Campamento Ecolodge VIP seleccionado",
+      "Pensión completa: todas las comidas, snacks y bebidas durante las excursiones",
+      "Excursión guiada en curiara al Salto Ángel con guías locales certificados",
+      "Paseo al Salto El Sapo y navegación por la Laguna de Canaima",
+      "Asistencia integral de viaje Kanko"
+    ],
+    notIncluded: [
+      "Tasa de entrada al Parque Nacional Canaima (INPARQUES)",
+      "Sobrevuelo en avioneta al Salto Ángel (opcional adicional)",
+      "Bebidas alcohólicas"
+    ],
+    requirements: [
+      "Cédula de identidad laminada o pasaporte.",
+      "Certificado de vacuna contra la fiebre amarilla.",
+      "Ropa fresca, impermeable liviano y calzado acuático."
+    ],
+    waMessage: "¡Hola Kanko Travel! 🌿 Quiero cotizar el paquete VIP a Canaima y expedición al Salto Ángel. ¿Tienen fechas para el próximo mes?"
+  },
+  {
+    id: "pkg-margarita",
+    category: "nacionales",
+    title: "Isla de Margarita & Coche All Inclusive",
+    destination: "Playa El Agua, Pampatar & Coche",
+    country: "Venezuela",
+    duration: "5 Días / 4 Noches",
+    price: "430",
+    badge: "SOL & PLAYA VENEZUELA",
+    flightIncluded: true,
+    image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80",
+    highlights: ["Boleto aéreo Maiquetía - Porlamar directo", "Hotel resort 4★ frente al mar", "Full day en catamarán a Isla de Coche", "Régimen Todo Incluido de comidas y bebidas"],
+    description: "Disfruta de la Perla del Caribe con vuelos incluidos, resorts con piscinas panorámicas, gastronomía ilimitada en la playa y una excursión VIP en catamarán con barra libre a las tranquilas aguas de Isla de Coche.",
+    itinerary: [
+      {
+        day: "Día 1",
+        title: "Vuelo a Porlamar & Check-in All Inclusive",
+        desc: "Vuelo directo, traslado privado al resort en Playa El Agua o Pampatar y cóctel de bienvenida con acceso a restaurantes."
+      },
+      {
+        day: "Día 2",
+        title: "Relax en Playa & Piscinas del Resort",
+        desc: "Disfruta de actividades recreativas, deportes de playa y gastronomía marina frente al mar caribeño."
+      },
+      {
+        day: "Día 3",
+        title: "Paseo VIP en Catamarán a Isla de Coche",
+        desc: "Zarpe desde Playa El Yaque hacia Isla de Coche. Música a bordo, animación, barra abierta, almuerzo buffet playero y tiempo para motos de agua."
+      },
+      {
+        day: "Día 4",
+        title: "Ruta Histórica de Pampatar & Compras",
+        desc: "Visita al Castillo San Carlos de Borromeo, Faro de Pampatar y centros comerciales libres de impuestos."
+      },
+      {
+        day: "Día 5",
+        title: "Mañana de Playa & Retorno",
+        desc: "Desayuno buffet, últimas fotos en la playa y traslado al aeropuerto de Santiago Mariño para el vuelo de regreso."
+      }
+    ],
+    included: [
+      "Boleto aéreo directo ida y vuelta con maleta de bodega",
+      "4 noches en Resort de playa en régimen Todo Incluido",
+      "Excursión en Catamarán a Isla de Coche con almuerzo y animación",
+      "Traslados privados aeropuerto - hotel - aeropuerto",
+      "Asistencia al viajero"
+    ],
+    notIncluded: [
+      "Deportes a motor acuáticos en Isla de Coche",
+      "Consumos no especificados"
+    ],
+    requirements: [
+      "Cédula de identidad laminada vigente (o pasaporte para extranjeros)."
+    ],
+    waMessage: "¡Hola Kanko Travel! 🏖️ Me gustaría cotizar el paquete Todo Incluido a Margarita con paseo a Isla de Coche."
+  },
+  {
+    id: "pkg-merida",
+    category: "nacionales",
+    title: "Mérida Mágica, Teleférico Mukumbarí & Páramo",
+    destination: "Mérida, Pico Espejo, Mucuchíes & Laguna de Mucubají",
+    country: "Venezuela",
+    duration: "5 Días / 4 Noches",
+    price: "390",
+    badge: "MONTAÑA & TRADICIÓN",
+    flightIncluded: true,
+    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80",
+    highlights: ["Vuelo directo a El Vigía con traslados", "Ascenso en el Teleférico Mukumbarí", "Paseo a caballo en Laguna de Mucubají", "Posadas andinas coloniales con chimenea"],
+    description: "Siente el frío y la mística de los Andes venezolanos. Sube en el teleférico más alto y largo del mundo hasta Pico Espejo, recorre pueblos de arquitectura colonial con frailejones y degusta la tradicional gastronomía andina.",
+    itinerary: [
+      {
+        day: "Día 1",
+        title: "Llegada a los Andes & Alojamiento Colonial",
+        desc: "Vuelo directo a El Vigía, ascenso panorámico por la cordillera y check-in en posada colonial con chimenea en Mérida."
+      },
+      {
+        day: "Día 2",
+        title: "Ascenso en el Teleférico Mukumbarí",
+        desc: "Subida a través de las 5 estaciones del teleférico hasta la estación Pico Espejo a 4.765 msnm con vistas de la Sierra Nevada."
+      },
+      {
+        day: "Día 3",
+        title: "Excursión al Páramo & Laguna de Mucubají",
+        desc: "Ruta por San Rafael de Mucuchíes, Capilla de Juan Félix Sánchez, Monumento al Perro Nevado y caminata/cabalgata en la Laguna de Mucubají."
+      },
+      {
+        day: "Día 4",
+        title: "Pueblos del Sur & Heladería Tradicional",
+        desc: "Recorrido por pueblitos andinos, degustación de trucha fresca, pastelitos andinos, dulces abrillantados y visita a miradores."
+      },
+      {
+        day: "Día 5",
+        title: "Desayuno Andino & Retorno",
+        desc: "Desayuno con arepas andinas y chocolate caliente de páramo, traslado al aeropuerto de El Vigía para vuelo de regreso."
+      }
+    ],
+    included: [
+      "Boleto aéreo directo ida y vuelta Maiquetía - El Vigía - Maiquetía",
+      "4 noches en Posada Colonial seleccionada con desayunos andinos diarios",
+      "Entradas y pase prioritario al Teleférico Mukumbarí",
+      "Excursión completa en van ejecutiva al Páramo de Mucubají",
+      "Traslados terrestres aeropuerto - Mérida - aeropuerto con chofer guía"
+    ],
+    notIncluded: [
+      "Almuerzos y cenas (te recomendamos los mejores restaurantes típicos)",
+      "Paseos a caballo en Mucubají (opcionales)"
+    ],
+    requirements: [
+      "Cédula de identidad laminada.",
+      "Ropa térmica adecuada para bajas temperaturas (hasta 0°C en Pico Espejo y Páramo)."
+    ],
+    waMessage: "¡Hola Kanko Travel! 🏔️ Deseo cotizar el paquete de Mérida Mágica y Teleférico Mukumbarí."
   }
 ];
 

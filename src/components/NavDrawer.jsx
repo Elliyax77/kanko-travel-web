@@ -11,14 +11,16 @@ import {
   Phone, 
   ArrowRight,
   Compass,
-  Ship
+  Ship,
+  MapPin
 } from 'lucide-react';
 import { InstagramIcon } from './InstagramIcon';
 import { useKankoData } from '../sanity/KankoDataContext';
 import './NavDrawer.css';
 
 const menuItems = [
-  { id: 'paquetes', label: 'Paquetes Internacionales', subtitle: 'Japón, Europa y Caribe', icon: Globe, isScroll: true },
+  { id: 'paquetes', label: 'Paquetes Internacionales', subtitle: 'Japón, Europa y Bali', icon: Globe, isScroll: true },
+  { id: 'nacionales', label: 'Paquetes Nacionales', subtitle: 'Los Roques, Canaima y Margarita', icon: MapPin, isScroll: true },
   { id: 'cruceros', label: 'Cruceros en Alta Mar', subtitle: 'Caribe, Mediterráneo y Fiordos', icon: Ship, isScroll: true },
   { id: 'full-days', label: 'Full Days & Escapadas', subtitle: 'Morrocoy, Isla Larga y Tovar', icon: Sun, isScroll: true },
   { id: 'cotizador', label: 'Cotizador Interactivo', subtitle: 'Arma tu viaje a la medida', icon: Sparkles, isScroll: true },
