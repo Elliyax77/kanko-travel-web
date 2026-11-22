@@ -39,6 +39,7 @@ import { useKankoData } from '../sanity/KankoDataContext';
 import './AdminDashboard.css';
 
 const MASTER_PASSWORD = 'kanko2026'; // Clave maestra de acceso seguro
+const SESSION_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutos (cierre de sesión automático)
 
 const AdminDashboard = ({ isOpen, onClose }) => {
   const {
@@ -57,9 +58,18 @@ const AdminDashboard = ({ isOpen, onClose }) => {
     importBackupData
   } = useKankoData();
 
-  // 1. Estado de Autenticación
+  // 1. Estado de Autenticación con expiración de 30 minutos
   const [isAuthenticated, setIsAuthenticated] = useState(() => {
-    return sessionStorage.getItem('kanko_dev_session') === 'active';
+    const active = sessionStorage.getItem('kanko_dev_session') === 'active';
+    const expiresAt = sessionStorage.getItem('kanko_dev_session_expires');
+    if (active && expiresAt) {
+      if (Date.now() < parseInt(expiresAt, 10)) {
+        return true;
+      }
+    }
+    sessionStorage.removeItem('kanko_dev_session');
+    sessionStorage.removeItem('kanko_dev_session_expires');
+    return false;
   });
   const [passwordInput, setPasswordInput] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -100,6 +110,26 @@ const AdminDashboard = ({ isOpen, onClose }) => {
     }
   }, [lockoutTimer]);
 
+  // Comprobación de expiración de sesión cada 10 segundos (30 min)
+  useEffect(() => {
+    if (!isAuthenticated) return;
+
+    const checkSessionExpiration = () => {
+      const expiresAt = sessionStorage.getItem('kanko_dev_session_expires');
+      if (!expiresAt || Date.now() >= parseInt(expiresAt, 10)) {
+        sessionStorage.removeItem('kanko_dev_session');
+        sessionStorage.removeItem('kanko_dev_session_expires');
+        setIsAuthenticated(false);
+        setAuthError('Tu sesión ha expirado por seguridad tras 30 minutos. Por favor ingresa la clave nuevamente.');
+        setToastMessage('Sesión cerrada por límite de 30 minutos');
+      }
+    };
+
+    checkSessionExpiration();
+    const interval = setInterval(checkSessionExpiration, 10000);
+    return () => clearInterval(interval);
+  }, [isAuthenticated]);
+
   // Toast automático
   useEffect(() => {
     if (toastMessage) {
@@ -118,10 +148,13 @@ const AdminDashboard = ({ isOpen, onClose }) => {
 
     if (passwordInput === MASTER_PASSWORD) {
       setIsAuthenticated(true);
+      const expiresAt = Date.now() + SESSION_TIMEOUT_MS;
       sessionStorage.setItem('kanko_dev_session', 'active');
+      sessionStorage.setItem('kanko_dev_session_expires', expiresAt.toString());
       setAuthError('');
       setAttempts(0);
       setPasswordInput('');
+      setToastMessage('Sesión iniciada. Expira automáticamente en 30 minutos.');
     } else {
       const newAttempts = attempts + 1;
       setAttempts(newAttempts);
@@ -136,9 +169,11 @@ const AdminDashboard = ({ isOpen, onClose }) => {
 
   const handleLogout = () => {
     sessionStorage.removeItem('kanko_dev_session');
+    sessionStorage.removeItem('kanko_dev_session_expires');
     setIsAuthenticated(false);
     setPasswordInput('');
     setAuthError('');
+    setToastMessage('Sesión cerrada correctamente');
   };
 
   // Exportar respaldo JSON
@@ -450,7 +485,7 @@ const AdminDashboard = ({ isOpen, onClose }) => {
             </form>
 
             <div className="auth-footer-note">
-              🔒 Seguridad AES-256 • Sesión expira al cerrar la pestaña
+              🔒 Seguridad AES-256 • Cierre de sesión automático tras 30 minutos
             </div>
 
           </div>

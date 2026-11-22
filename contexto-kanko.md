@@ -154,7 +154,7 @@ kanko-travel-web/
     - **Seguridad Máxima & Acceso Restringido:**
       - Pantalla de bloqueo con clave maestra (`kanko2026`).
       - Protección contra fuerza bruta: bloqueo temporal de 30 segundos tras 5 intentos fallidos.
-      - Sesión volátil en `sessionStorage`: al cerrar la pestaña o pulsar "Salir", la sesión se destruye automáticamente.
+      - Sesión con expiración automática tras 30 minutos: al transcurrir 30 min, cerrar la pestaña o pulsar "Cerrar Sesión", la sesión expira y se solicita la contraseña nuevamente.
     - **Mecanismos de Activación Ocultos:**
       - Atajo de teclado global: `Ctrl + Shift + K` (o `Cmd + Shift + K` en Mac).
       - Parámetro o Hash de URL: `#admin`, `#dashboard`, `#dev` o `?admin=true`.
