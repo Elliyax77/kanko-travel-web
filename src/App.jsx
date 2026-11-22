@@ -26,7 +26,7 @@ function App() {
   const [activeModal, setActiveModal] = useState(null); // 'seguro-viaje' | 'quienes-somos' | null
   const [selectedTrip, setSelectedTrip] = useState(null); // Paquete, slide o full day seleccionado para modal detallado
   const [activeCategory, setActiveCategory] = useState('todos');
-  
+
   // Cumplimiento Legal: Modales de textos normativos y configuración de cookies
   const [activeLegalDoc, setActiveLegalDoc] = useState(null); // 'avisoLegal' | 'privacidad' | 'cookies' | 'terminos' | null
   const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
@@ -102,47 +102,47 @@ function App() {
   return (
     <div className="kanko-app">
       {/* 1. Header con Logo Kanko Travel a la izquierda, Cotizar y Menú */}
-      <Header 
+      <Header
         onOpenContact={() => setContactOpen(true)}
         onOpenMenu={() => setMenuOpen(true)}
         onScrollToSection={handleScrollToSection}
       />
 
       {/* 2. Barra de Categorías Swipeable en Móvil */}
-      <CategoryBar 
+      <CategoryBar
         activeCategory={activeCategory}
         onSelectCategory={handleSelectCategory}
       />
 
       <main>
         {/* 3. Hero Slider Cinematográfico con soporte táctil Swipe y apertura de detalle */}
-        <HeroSlider 
-          onOpenContact={() => setContactOpen(true)} 
+        <HeroSlider
+          onOpenContact={() => setContactOpen(true)}
           onSelectSlide={(slide) => setSelectedTrip(slide)}
         />
 
         {/* 4. Cuadrícula de Paquetes Internacionales Curados con apertura de modal de detalle */}
-        <PackagesGrid 
+        <PackagesGrid
           activeCategory={activeCategory}
           onOpenContact={() => setContactOpen(true)}
           onSelectPackage={(pkg) => setSelectedTrip(pkg)}
         />
 
         {/* 5. Sección Exclusiva de Paquetes Nacionales (Venezuela) */}
-        <NationalPackagesSection 
+        <NationalPackagesSection
           onOpenContact={() => setContactOpen(true)}
           onSelectTrip={(trip) => setSelectedTrip(trip)}
         />
 
         {/* 6. Sección Exclusiva de Cruceros Internacionales en Alta Mar */}
-        <CruisesSection 
+        <CruisesSection
           onOpenContact={() => setContactOpen(true)}
           onSelectTrip={(trip) => setSelectedTrip(trip)}
         />
 
         {/* 7. Sección de Full Days & Escapadas Cortas */}
-        <FullDaysSection 
-          onOpenContact={() => setContactOpen(true)} 
+        <FullDaysSection
+          onOpenContact={() => setContactOpen(true)}
           onSelectTrip={(trip) => setSelectedTrip(trip)}
         />
 
@@ -157,7 +157,7 @@ function App() {
       </main>
 
       {/* 9. Footer Oscuro Premium con Canales de Contacto y Enlaces Legales Accesibles */}
-      <Footer 
+      <Footer
         onOpenContact={() => setContactOpen(true)}
         onSelectModal={(modalId) => setActiveModal(modalId)}
         onOpenLegal={(docKey) => setActiveLegalDoc(docKey)}
@@ -166,47 +166,47 @@ function App() {
       />
 
       {/* 10. Barra Inferior Fija para Móviles */}
-      <MobileBottomBar 
+      <MobileBottomBar
         onOpenContact={() => setContactOpen(true)}
         onOpenMenu={() => setMenuOpen(true)}
         onScrollPackages={() => handleScrollToSection('paquetes')}
       />
 
       {/* 11. Slide-over Drawer de Navegación Lateral */}
-      <NavDrawer 
+      <NavDrawer
         isOpen={menuOpen}
         onClose={() => setMenuOpen(false)}
         onSelectMenuItem={handleSelectMenuItem}
       />
 
       {/* 12. Modal de Detalle de Paquete / Viaje (Más información -> Pestaña de detalle -> WhatsApp) */}
-      <PackageDetailModal 
+      <PackageDetailModal
         trip={selectedTrip}
         onClose={() => setSelectedTrip(null)}
       />
 
       {/* 13. Modal de Detalle (Seguros y Quiénes Somos) */}
-      <DetailModals 
+      <DetailModals
         activeModal={activeModal}
         onClose={() => setActiveModal(null)}
       />
 
       {/* 14. Modal de Contacto Inmediato (WhatsApp / Llamada / Instagram con validación de privacidad) */}
-      <ContactModal 
+      <ContactModal
         isOpen={contactOpen}
         onClose={() => setContactOpen(false)}
         onOpenLegal={(docKey) => setActiveLegalDoc(docKey)}
       />
 
       {/* 15. Modales de Documentos Legales Profesionales (Aviso Legal, Privacidad, Cookies, Términos) */}
-      <LegalModals 
+      <LegalModals
         activeLegalDoc={activeLegalDoc}
         onClose={() => setActiveLegalDoc(null)}
         onSwitchDoc={(docKey) => setActiveLegalDoc(docKey)}
       />
 
       {/* 16. Banner de Consentimiento de Cookies (Aceptar, Rechazar, Configurar con bloqueo previo) */}
-      <CookieBanner 
+      <CookieBanner
         onOpenLegal={(docKey) => setActiveLegalDoc(docKey)}
         forceOpenSettings={cookieSettingsOpen}
         onCloseSettings={() => setCookieSettingsOpen(false)}
@@ -214,7 +214,7 @@ function App() {
 
       {/* 17. Panel de Desarrollador & Dashboard Administrativo Oculto */}
       {adminOpen && (
-        <AdminDashboard 
+        <AdminDashboard
           isOpen={adminOpen}
           onClose={() => {
             setAdminOpen(false);

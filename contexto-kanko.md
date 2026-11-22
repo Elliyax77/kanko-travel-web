@@ -122,11 +122,19 @@ kanko-travel-web/
    - Banner de cabinas a la medida y asesoría en alta mar con plan de reserva al 30%.
 7. **Full Days & Escapadas Cortas:**
    - Tours de 1 día (Morrocoy VIP, Isla Larga y Colonia Tovar) con detalles de transporte, lanchas e hidratación.
-8. **TripPlanner (Cotizador Interactivo a la Medida):**
+8. **TripPlanner (Cotizador Interactivo a la Medida y Ultra-Filtrado):**
    - Ubicado estratégicamente justo después de los Full Days.
-   - Selector interactivo en 3 pasos: Destino -> Época del año -> Cantidad de viajeros.
+   - **Separación estricta entre Destinos Nacionales e Internacionales:** Pestañas superiores que separan 🇻🇪 *Destinos Nacionales (Venezuela)* y 🌐 *Destinos Internacionales*.
+   - **Experiencia sin escribir (100% interactiva en 1 clic):**
+     - **Paso 1: Destino:** Selección de tarjetas predefinidas con iconos y tags distintivos (Nacionales: Los Roques, Canaima, Margarita, Mérida, Morrocoy, Mochima, Colonia Tovar, Isla Larga; Internacionales: Japón, Europa, Punta Cana, Bali, Dubái & Maldivas, EE.UU., España, Cruceros, Vuelos).
+     - **Paso 2: Duración:** 1 Día (Full Day), 3 a 4 Días (Fin de semana largo), 5 a 7 Días (1 semana), 8 a 12 Días (Circuito completo), 15+ Días (Gran travesía).
+     - **Paso 3: Pasajeros:** 1 persona solo, 2 en pareja, 3-4 familia/amigos, 5-8 grupo pequeño, 9+ grupo grande.
+     - **Paso 4: Temporada estimada:** Próximos 30 días, Vacaciones escolares (Julio-Agosto), Navidad / Fin de Año, o Fechas flexibles.
+     - **Paso 5: Preferencias & Financiación:** Plan de cuotas desde 30%, boletos aéreos incluidos, hoteles All Inclusive / posadas VIP, y seguro médico internacional.
+   - **Tarjeta de Resumen en Vivo:** Muestra en tiempo real todos los parámetros seleccionados antes de enviar.
+   - **Mensaje de WhatsApp estructurado:** Genera un mensaje detallado y clasificado con emojis para que el agente de viajes reciba un prospecto altamente filtrado.
    - **Cumplimiento legal y bloqueo estricto:** Casilla de verificación activa (no pre-marcada) de aceptación de Política de Privacidad y Términos con enlace directo.
-   - **Botón de cotización deshabilitado:** El botón "Solicitar Cotización por WhatsApp" permanece en estado inactivo/deshabilitado (gris neutro, cursor `not-allowed`, sin degradado carmesí ni sombras) y con el texto `🔒 Debes aceptar la casilla de arriba para habilitar la cotización`. Solo se transforma en el botón carmesí activo una vez que el usuario marca activamente la casilla. Si el usuario intenta hacer clic antes, se dispara una alerta visual destacando la casilla obligatoria.
+   - **Botón de cotización deshabilitado:** El botón "Solicitar Cotización Filtrada por WhatsApp" permanece inactivo con advertencia hasta aceptar la política.
 7. **¿Por qué viajar con Kanko Travel?:**
    - Tarjetas de respaldo: Especialistas en Rutas Mundiales, Reserva en Cuotas (30%), Seguro Internacional Schengen y Asistencia 24/7.
 8. **Métodos de Pago & Facilidades en Cuotas:**

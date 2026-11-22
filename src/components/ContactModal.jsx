@@ -1,26 +1,53 @@
 import React, { useState } from 'react';
-import { X, MessageCircle, Phone, Mail, MapPin, Send, Plane } from 'lucide-react';
+import {
+  X,
+  MessageCircle,
+  Phone,
+  Mail,
+  MapPin,
+  Send,
+  Plane,
+  Ship,
+  Sparkles,
+  ArrowRight,
+  Globe,
+  Palmtree
+} from 'lucide-react';
 import { InstagramIcon } from './InstagramIcon';
 import { useKankoData } from '../sanity/KankoDataContext';
 import './ContactModal.css';
 
-const ContactModal = ({ isOpen, onClose, onOpenLegal }) => {
+const ContactModal = ({ isOpen, onClose, onOpenLegal, onGoToPlanner }) => {
   const { agencyInfo } = useKankoData();
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [showError, setShowError] = useState(false);
 
   if (!isOpen) return null;
 
-  const openWhatsApp = (topic) => {
+  const openWhatsApp = (topic, details) => {
     if (!privacyAccepted) {
       setShowError(true);
       return;
     }
     setShowError(false);
 
-    let msg = `¡Hola Kanko Travel! 🎌 Me comunico desde su página web para solicitar información sobre ${topic}.`;
+    let msg = `¡Hola Kanko Travel! 🎌 Me comunico desde su página web para solicitar asesoría y cotización para:
+📌 MODALIDAD: ${topic}
+${details ? `ℹ️ DETALLES: ${details}\n` : ''}(Acepto la Política de Privacidad en kankotravel.com)
+¿Podrían compartirme paquetes disponibles, fechas y opciones de pago en cuotas?`;
+
     const encoded = encodeURIComponent(msg);
     window.open(`https://wa.me/${agencyInfo.whatsappNumber}?text=${encoded}`, '_blank');
+  };
+
+  const handleOpenPlanner = () => {
+    onClose();
+    if (onGoToPlanner) {
+      onGoToPlanner();
+    } else {
+      const el = document.getElementById('cotizador');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
@@ -44,8 +71,21 @@ const ContactModal = ({ isOpen, onClose, onOpenLegal }) => {
           />
           <h2 className="contact-card-title">Atención Personalizada Kanko</h2>
           <p className="contact-card-desc">
-            Elige el canal de tu preferencia para conversar de inmediato con nuestros especialistas en viajes.
+            Elige el canal o cotiza tu viaje filtrado al instante con nuestros asesores expertos.
           </p>
+        </div>
+
+        {/* ACCESO DIRECTO AL COTIZADOR INTERACTIVO */}
+        <div className="planner-modal-shortcut-box" onClick={handleOpenPlanner}>
+          <div className="shortcut-icon-box">
+            <Sparkles size={20} />
+          </div>
+          <div className="shortcut-text-group">
+            <span className="shortcut-badge">¡RECOMENDADO!</span>
+            <strong className="shortcut-title">Cotizador Interactivo a la Medida</strong>
+            <span className="shortcut-desc">Filtra destinos nacionales e internacionales en 1 clic</span>
+          </div>
+          <ArrowRight size={18} className="shortcut-arrow" />
         </div>
 
         {/* Casilla obligatoria RGPD para contacto */}
@@ -83,43 +123,79 @@ const ContactModal = ({ isOpen, onClose, onOpenLegal }) => {
           }}
         >
           
-          {/* Opción 1: WhatsApp Paquetes */}
+          {/* Opción 1: WhatsApp Destinos Nacionales */}
           <button 
             type="button" 
-            className={`contact-action-btn primary ${!privacyAccepted ? 'is-disabled' : ''}`}
-            onClick={() => openWhatsApp("Paquetes Internacionales y Vacaciones")}
+            className={`contact-action-btn national-btn ${!privacyAccepted ? 'is-disabled' : ''}`}
+            onClick={() => openWhatsApp("🇻🇪 Destinos Nacionales (Venezuela)", "Los Roques, Canaima, Margarita o Mérida con posadas VIP")}
             disabled={!privacyAccepted}
-            title={!privacyAccepted ? "Acepta la política de privacidad arriba para chatear" : "Chatear por WhatsApp"}
+            title={!privacyAccepted ? "Acepta la política de privacidad arriba para chatear" : "Cotizar Nacionales por WhatsApp"}
           >
-            <div className="btn-icon-wrapper wa-icon">
-              <MessageCircle size={22} />
+            <div className="btn-icon-wrapper national-icon">
+              <Palmtree size={22} />
             </div>
             <div className="btn-label-group">
-              <span className="btn-main-label">WhatsApp: Paquetes & Destinos</span>
-              <span className="btn-sub-label">Japón, Europa, Caribe y Cuotas</span>
+              <span className="btn-main-label">WhatsApp: Destinos Nacionales 🇻🇪</span>
+              <span className="btn-sub-label">Los Roques, Canaima, Margarita & Mérida</span>
             </div>
             <Send size={16} className="btn-send-icon" />
           </button>
 
-          {/* Opción 2: WhatsApp Boletos Aéreos */}
+          {/* Opción 2: WhatsApp Paquetes Internacionales */}
+          <button 
+            type="button" 
+            className={`contact-action-btn primary ${!privacyAccepted ? 'is-disabled' : ''}`}
+            onClick={() => openWhatsApp("🌐 Paquetes Internacionales", "Japón, Europa, Dubái, Bali o Caribe con plan en cuotas")}
+            disabled={!privacyAccepted}
+            title={!privacyAccepted ? "Acepta la política de privacidad arriba para chatear" : "Cotizar Internacionales por WhatsApp"}
+          >
+            <div className="btn-icon-wrapper wa-icon">
+              <Globe size={22} />
+            </div>
+            <div className="btn-label-group">
+              <span className="btn-main-label">WhatsApp: Rutas Internacionales 🌐</span>
+              <span className="btn-sub-label">Japón, Europa, Caribe y Plan en Cuotas 30%</span>
+            </div>
+            <Send size={16} className="btn-send-icon" />
+          </button>
+
+          {/* Opción 3: WhatsApp Cruceros */}
+          <button 
+            type="button" 
+            className={`contact-action-btn cruise-btn ${!privacyAccepted ? 'is-disabled' : ''}`}
+            onClick={() => openWhatsApp("🚢 Cruceros en Alta Mar", "Royal Caribbean, MSC, Celebrity con pensión completa")}
+            disabled={!privacyAccepted}
+            title={!privacyAccepted ? "Acepta la política de privacidad arriba para chatear" : "Cotizar Cruceros por WhatsApp"}
+          >
+            <div className="btn-icon-wrapper cruise-icon">
+              <Ship size={22} />
+            </div>
+            <div className="btn-label-group">
+              <span className="btn-main-label">WhatsApp: Cruceros en Alta Mar 🚢</span>
+              <span className="btn-sub-label">Royal Caribbean, MSC y Celebrity Cruises</span>
+            </div>
+            <Send size={16} className="btn-send-icon" />
+          </button>
+
+          {/* Opción 4: WhatsApp Boletos Aéreos */}
           <button 
             type="button" 
             className={`contact-action-btn secondary ${!privacyAccepted ? 'is-disabled' : ''}`}
-            onClick={() => openWhatsApp("Boletos Aéreos y Cotización de Vuelos")}
+            onClick={() => openWhatsApp("✈️ Boletos Aéreos & Visas", "Tarifas internacionales, equipaje y conexiones")}
             disabled={!privacyAccepted}
-            title={!privacyAccepted ? "Acepta la política de privacidad arriba para chatear" : "Chatear por WhatsApp"}
+            title={!privacyAccepted ? "Acepta la política de privacidad arriba para chatear" : "Cotizar Boletos por WhatsApp"}
           >
             <div className="btn-icon-wrapper flight-icon">
               <Plane size={22} />
             </div>
             <div className="btn-label-group">
-              <span className="btn-main-label">WhatsApp: Boletos Aéreos</span>
-              <span className="btn-sub-label">Tarifas internacionales y conexiones</span>
+              <span className="btn-main-label">WhatsApp: Boletos Aéreos & Visas ✈️</span>
+              <span className="btn-sub-label">Emisión directa y asesoría en visados</span>
             </div>
             <Send size={16} className="btn-send-icon" />
           </button>
 
-          {/* Opción 3: Llamada Telefónica */}
+          {/* Opción 5: Llamada Telefónica */}
           <a 
             href={`tel:${agencyInfo.whatsappNumber}`} 
             className="contact-action-btn neutral"
@@ -133,7 +209,7 @@ const ContactModal = ({ isOpen, onClose, onOpenLegal }) => {
             </div>
           </a>
 
-          {/* Opción 4: Instagram */}
+          {/* Opción 6: Instagram */}
           <a 
             href={agencyInfo.instagramUrl} 
             target="_blank" 
@@ -153,7 +229,7 @@ const ContactModal = ({ isOpen, onClose, onOpenLegal }) => {
 
         <div className="contact-footer-note">
           <MapPin size={14} className="pin-icon" />
-          <span>{agencyInfo.location} • Horario de Atención: Lunes a Sábado</span>
+          <span>{agencyInfo.location} • Horario: Lunes a Sábado</span>
         </div>
 
       </div>
