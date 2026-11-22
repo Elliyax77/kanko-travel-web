@@ -81,8 +81,16 @@ const AdminDashboard = ({ isOpen, onClose }) => {
   const [deleteConfirmId, setDeleteConfirmId] = useState(null);
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
 
+  // 5. Manejo de formulario de datos de la agencia
+  const [agencyForm, setAgencyForm] = useState(agencyInfo);
+
   const fileInputRef = useRef(null);
   const backupInputRef = useRef(null);
+
+  // Sincronizar formulario de agencia si cambia en el contexto
+  useEffect(() => {
+    setAgencyForm(agencyInfo);
+  }, [agencyInfo]);
 
   // Temporizador de bloqueo tras 5 intentos fallidos
   useEffect(() => {
@@ -100,7 +108,7 @@ const AdminDashboard = ({ isOpen, onClose }) => {
     }
   }, [toastMessage]);
 
-  // Si no está abierto el dashboard, no renderizar nada
+  // Si no está abierto el dashboard, no renderizar nada (después de todos los hooks)
   if (!isOpen) return null;
 
   // Manejo de inicio de sesión
@@ -330,12 +338,6 @@ const AdminDashboard = ({ isOpen, onClose }) => {
       gallery: (prev.gallery || []).filter((_, i) => i !== index)
     }));
   };
-
-  // Manejo de datos de la agencia
-  const [agencyForm, setAgencyForm] = useState(agencyInfo);
-  useEffect(() => {
-    setAgencyForm(agencyInfo);
-  }, [agencyInfo]);
 
   const handleSaveAgency = (e) => {
     e.preventDefault();

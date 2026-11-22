@@ -213,15 +213,17 @@ function App() {
       />
 
       {/* 17. Panel de Desarrollador & Dashboard Administrativo Oculto */}
-      <AdminDashboard 
-        isOpen={adminOpen}
-        onClose={() => {
-          setAdminOpen(false);
-          if (window.location.hash === '#admin' || window.location.hash === '#dashboard' || window.location.hash === '#dev') {
-            window.history.replaceState(null, '', window.location.pathname + window.location.search);
-          }
-        }}
-      />
+      {adminOpen && (
+        <AdminDashboard 
+          isOpen={adminOpen}
+          onClose={() => {
+            setAdminOpen(false);
+            if (window.location.hash === '#admin' || window.location.hash === '#dashboard' || window.location.hash === '#dev') {
+              window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+          }}
+        />
+      )}
     </div>
   );
 }
