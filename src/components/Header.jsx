@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { MessageCircle, PhoneCall, Menu, Compass } from 'lucide-react';
-import { agencyInfo } from '../data/kankoData';
+import { useKankoData } from '../sanity/KankoDataContext';
 import './Header.css';
 
 const Header = ({ onOpenContact, onOpenMenu, onScrollToSection }) => {
+  const { agencyInfo } = useKankoData();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {

@@ -14,12 +14,14 @@ import ContactModal from './components/ContactModal';
 import MobileBottomBar from './components/MobileBottomBar';
 import LegalModals from './components/LegalModals';
 import CookieBanner from './components/CookieBanner';
+import PackageDetailModal from './components/PackageDetailModal';
 import './App.css';
 
 function App() {
   const [contactOpen, setContactOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeModal, setActiveModal] = useState(null); // 'seguro-viaje' | 'quienes-somos' | null
+  const [selectedTrip, setSelectedTrip] = useState(null); // Paquete, slide o full day seleccionado para modal detallado
   const [activeCategory, setActiveCategory] = useState('todos');
   
   // Cumplimiento Legal: Modales de textos normativos y configuración de cookies
@@ -71,17 +73,24 @@ function App() {
       />
 
       <main>
-        {/* 3. Hero Slider Cinematográfico con soporte táctil Swipe */}
-        <HeroSlider onOpenContact={() => setContactOpen(true)} />
+        {/* 3. Hero Slider Cinematográfico con soporte táctil Swipe y apertura de detalle */}
+        <HeroSlider 
+          onOpenContact={() => setContactOpen(true)} 
+          onSelectSlide={(slide) => setSelectedTrip(slide)}
+        />
 
-        {/* 4. Cuadrícula de Paquetes Internacionales Curados */}
+        {/* 4. Cuadrícula de Paquetes Internacionales Curados con apertura de modal de detalle */}
         <PackagesGrid 
           activeCategory={activeCategory}
           onOpenContact={() => setContactOpen(true)}
+          onSelectPackage={(pkg) => setSelectedTrip(pkg)}
         />
 
         {/* 5. Sección de Full Days & Escapadas Cortas */}
-        <FullDaysSection onOpenContact={() => setContactOpen(true)} />
+        <FullDaysSection 
+          onOpenContact={() => setContactOpen(true)} 
+          onSelectTrip={(trip) => setSelectedTrip(trip)}
+        />
 
         {/* 6. Cotizador Interactivo: Diseña tu Viaje a la Medida (debajo de Full Days) */}
         <TripPlanner onOpenLegal={(docKey) => setActiveLegalDoc(docKey)} />
@@ -115,27 +124,33 @@ function App() {
         onSelectMenuItem={handleSelectMenuItem}
       />
 
-      {/* 12. Modal de Detalle (Seguros y Quiénes Somos) */}
+      {/* 12. Modal de Detalle de Paquete / Viaje (Más información -> Pestaña de detalle -> WhatsApp) */}
+      <PackageDetailModal 
+        trip={selectedTrip}
+        onClose={() => setSelectedTrip(null)}
+      />
+
+      {/* 13. Modal de Detalle (Seguros y Quiénes Somos) */}
       <DetailModals 
         activeModal={activeModal}
         onClose={() => setActiveModal(null)}
       />
 
-      {/* 13. Modal de Contacto Inmediato (WhatsApp / Llamada / Instagram con validación de privacidad) */}
+      {/* 14. Modal de Contacto Inmediato (WhatsApp / Llamada / Instagram con validación de privacidad) */}
       <ContactModal 
         isOpen={contactOpen}
         onClose={() => setContactOpen(false)}
         onOpenLegal={(docKey) => setActiveLegalDoc(docKey)}
       />
 
-      {/* 14. Modales de Documentos Legales Profesionales (Aviso Legal, Privacidad, Cookies, Términos) */}
+      {/* 15. Modales de Documentos Legales Profesionales (Aviso Legal, Privacidad, Cookies, Términos) */}
       <LegalModals 
         activeLegalDoc={activeLegalDoc}
         onClose={() => setActiveLegalDoc(null)}
         onSwitchDoc={(docKey) => setActiveLegalDoc(docKey)}
       />
 
-      {/* 15. Banner de Consentimiento de Cookies (Aceptar, Rechazar, Configurar con bloqueo previo) */}
+      {/* 16. Banner de Consentimiento de Cookies (Aceptar, Rechazar, Configurar con bloqueo previo) */}
       <CookieBanner 
         onOpenLegal={(docKey) => setActiveLegalDoc(docKey)}
         forceOpenSettings={cookieSettingsOpen}

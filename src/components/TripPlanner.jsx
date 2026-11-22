@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Send, Sparkles, Check, Users, Calendar, MapPin } from 'lucide-react';
-import { agencyInfo } from '../data/kankoData';
+import { useKankoData } from '../sanity/KankoDataContext';
 import './TripPlanner.css';
 
 const destinations = [
@@ -25,6 +25,7 @@ const partySizes = [
 ];
 
 const TripPlanner = ({ onOpenLegal }) => {
+  const { agencyInfo } = useKankoData();
   const [selectedDest, setSelectedDest] = useState(destinations[0].id);
   const [selectedDate, setSelectedDate] = useState(dates[0].id);
   const [selectedParty, setSelectedParty] = useState(partySizes[1].id);

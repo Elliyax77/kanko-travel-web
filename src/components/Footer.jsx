@@ -1,10 +1,11 @@
 import React from 'react';
 import { Phone, Mail, MessageCircle, MapPin, Globe, Shield, Heart } from 'lucide-react';
 import { InstagramIcon } from './InstagramIcon';
-import { agencyInfo } from '../data/kankoData';
+import { useKankoData } from '../sanity/KankoDataContext';
 import './Footer.css';
 
 const Footer = ({ onOpenContact, onSelectModal, onOpenLegal, onOpenCookieSettings }) => {
+  const { agencyInfo } = useKankoData();
   return (
     <footer className="kanko-footer">
       <div className="container">

@@ -23,6 +23,51 @@ export const heroSlides = [
     image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1600&q=80",
     price: "$2,490",
     days: "11 Días / 10 Noches",
+    country: "Japón",
+    destination: "Tokio, Monte Fuji, Kioto, Nara & Osaka",
+    flightIncluded: true,
+    description: "Una inmersión de ensueño en el archipiélago japonés. Combina la vanguardia tecnológica de Tokio, la serenidad del Monte Fuji, los templos milenarios de Kioto y la gastronomía callejera de Osaka, viajando a toda velocidad en el tren bala Shinkansen con guías bilingües en español.",
+    itinerary: [
+      {
+        day: "Días 1 - 3",
+        title: "Llegada a Tokio & Exploración Urbana",
+        desc: "Recepción en el aeropuerto de Haneda o Narita y traslado en servicio privado al hotel. Visita a Shibuya, cruce peatonal de Scramble, templo Senso-ji en Asakusa y mirador de Shibuya Sky."
+      },
+      {
+        day: "Días 4 - 5",
+        title: "Monte Fuji & Parque Natural de Hakone",
+        desc: "Excursión a la 5ta estación del Monte Fuji, paseo en barco por el lago Ashi y teleférico panorámico de Owakudani con vistas espectaculares del volcán sagrado."
+      },
+      {
+        day: "Días 6 - 8",
+        title: "Tren Bala Shinkansen hacia Kioto & Nara",
+        desc: "Experiencia en Shinkansen a más de 300 km/h. Visita al Pabellón Dorado Kinkaku-ji, bosque de bambú de Arashiyama, santuario Fushimi Inari y los ciervos sagrados de Nara."
+      },
+      {
+        day: "Días 9 - 11",
+        title: "Osaka Gastronómica, Compras & Retorno",
+        desc: "Castillo de Osaka, distrito iluminado de Dotonbori, tiempo libre para compras en Akihabara o Ginza y traslado al aeropuerto internacional para el vuelo de regreso."
+      }
+    ],
+    included: [
+      "Boleto aéreo internacional ida y vuelta con equipaje de bodega incluido",
+      "Pase ilimitado JR Shinkansen en tren bala de alta velocidad",
+      "Hoteles categoría 4★ céntricos seleccionados con desayuno buffet diario",
+      "Guías oficiales bilingües de habla hispana en todos los recorridos",
+      "Entradas a monumentos, templos y teleférico panorámico",
+      "Seguro médico internacional de viaje con cobertura integral 24/7",
+      "Traslados privados aeropuerto - hotel - aeropuerto"
+    ],
+    notIncluded: [
+      "Almuerzos y cenas no descritos en el itinerario",
+      "Gastos estrictamente personales y compras",
+      "Propinas voluntarias a guías y transportistas"
+    ],
+    requirements: [
+      "Pasaporte biométrico con vigencia mínima de 6 meses tras la fecha de retorno.",
+      "Asesoría migratoria y de visado personalizada incluida por Kanko Travel.",
+      "Certificado de seguro médico internacional (provisto 100% en el paquete)."
+    ],
     waMessage: "¡Hola Kanko Travel! 🎌 Me interesa cotizar el paquete de Japón Fascinante (Tokio, Kioto y Monte Fuji). ¿Podrían darme fechas disponibles y plan de pago?"
   },
   {
@@ -33,6 +78,51 @@ export const heroSlides = [
     image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1600&q=80",
     price: "$1,890",
     days: "14 Días / 13 Noches",
+    country: "Europa Multidestino",
+    destination: "España, Francia & Italia",
+    flightIncluded: true,
+    description: "El gran circuito europeo que siempre soñaste. Recorre la elegancia madrileña, la magia iluminada de la Torre Eiffel en París, el romanticismo de las góndolas en Venecia y la gloria imperial del Coliseo en Roma en una sola travesía coordinada al detalle.",
+    itinerary: [
+      {
+        day: "Días 1 - 4",
+        title: "Madrid Castizo & Museo del Prado",
+        desc: "Llegada a Madrid, bienvenida en hotel 4★. Tour panorámico por la Puerta del Sol, Gran Vía, Palacio Real y visita al Museo del Prado con opción de excursión a Toledo."
+      },
+      {
+        day: "Días 5 - 8",
+        title: "París: Ciudad de la Luz & Crucero por el Sena",
+        desc: "Vuelo europeo a París. Subida a la Torre Eiffel, paseo por los Campos Elíseos, Museo del Louvre y crucero nocturno por el río Sena en barco Bateaux Parisiens."
+      },
+      {
+        day: "Días 9 - 11",
+        title: "Venecia de los Canales & Florencia Renacentista",
+        desc: "Llegada a Italia. Paseo en góndola por los canales de Venecia, Plaza San Marcos y recorrido guiado por la cuna del Renacimiento en Florencia."
+      },
+      {
+        day: "Días 12 - 14",
+        title: "Roma Eterna, Coliseo & Vaticano",
+        desc: "Coliseo Romano sin filas, Fontana di Trevi, Plaza Navona y Basílica de San Pedro en la Ciudad del Vaticano. Vuelo internacional de retorno."
+      }
+    ],
+    included: [
+      "Vuelos transatlánticos ida y vuelta + vuelos de conexión europeos",
+      "Hoteles 4 estrellas céntricos con desayunos buffet incluidos",
+      "Entradas prioritarias sin colas a la Torre Eiffel y Coliseo Romano",
+      "Crucero panorámico nocturno por el Río Sena en París",
+      "Paseo tradicional en góndola por los canales de Venecia",
+      "Seguro oficial obligatorio Schengen con cobertura de hasta €30.000",
+      "Guías acompañantes en español durante todo el circuito"
+    ],
+    notIncluded: [
+      "Tasas turísticas hoteleras municipales (aprox. 3€ a 6€/noche a pagar en destino)",
+      "Comidas y bebidas fuera del plan de desayuno",
+      "Propinas voluntarias"
+    ],
+    requirements: [
+      "Pasaporte con vigencia mínima de 3 meses después de la estancia prevista.",
+      "Seguro Schengen obligatorio (incluido y emitido por Kanko Travel).",
+      "Permiso ETIAS si aplica al momento del viaje."
+    ],
     waMessage: "¡Hola Kanko Travel! 🏰 Deseo información sobre el tour Europa Soñada (París, Roma, Venecia y Madrid). ¿Cuáles son las próximas salidas?"
   },
   {
@@ -43,6 +133,43 @@ export const heroSlides = [
     image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1600&q=80",
     price: "$2,250",
     days: "9 Días / 8 Noches",
+    country: "Emiratos Árabes & Maldivas",
+    destination: "Dubái & Atolones de Maldivas",
+    flightIncluded: true,
+    description: "Una combinación irrepetible de futurismo desértico y paraíso tropical. Disfruta de la opulencia de Dubái con cena en crucero por Marina y safari 4x4 en dunas, seguido de un descanso absoluto en villas sobre el agua en el Océano Índico.",
+    itinerary: [
+      {
+        day: "Días 1 - 4",
+        title: "Dubái Moderno & Safari 4x4 en el Desierto",
+        desc: "Llegada a Dubái en hotel 5 estrellas. Visita al Burj Khalifa (piso 124), Dubai Mall, safari 4x4 en el desierto con cena barbacoa árabe bajo las estrellas y paseo en camello."
+      },
+      {
+        day: "Días 5 - 8",
+        title: "Maldivas: Overwater Villa & Atolones Turquesas",
+        desc: "Vuelo a Malé y traslado en hidroavión o lancha rápida al resort de lujo. Estadía en Water Villa con acceso directo al arrecife, snorkel con mantarrayas y pensión completa."
+      },
+      {
+        day: "Día 9",
+        title: "Despedida del Paraíso & Retorno",
+        desc: "Desayuno con vista al mar cristalino, traslado marítimo al aeropuerto de Malé y vuelo de regreso."
+      }
+    ],
+    included: [
+      "Vuelos internacionales completos de ruta",
+      "3 noches en Dubái en hotel 5★ con desayunos buffet",
+      "Safari 4x4 por el desierto con espectáculo y cena buffet",
+      "5 noches en Maldivas en Overwater Villa con régimen pensión completa",
+      "Traslados en hidroavión / lancha rápida privada en Maldivas",
+      "Seguro médico internacional de alta cobertura"
+    ],
+    notIncluded: [
+      "Impuesto turístico 'Tourism Dirham' en Dubái (aprox. $5 USD/noche)",
+      "Gastos de compras personales y propinas"
+    ],
+    requirements: [
+      "Pasaporte vigente con un mínimo de 6 meses.",
+      "Visa gratuita On Arrival para Dubái y Maldivas para la mayoría de pasaportes."
+    ],
     waMessage: "¡Hola Kanko Travel! ✨ Me gustaría cotizar el viaje combinado de Dubái y Maldivas. ¿Tienen opciones para luna de miel o vacaciones familiares?"
   },
   {
@@ -53,6 +180,48 @@ export const heroSlides = [
     image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&q=80",
     price: "$890",
     days: "5 Días / 4 Noches",
+    country: "República Dominicana",
+    destination: "Pájaros, Playa Bávaro & Isla Saona",
+    flightIncluded: true,
+    description: "La escapada caribeña definitiva: arena blanca como el talco, cocoteros y el confort absoluto de los mejores complejos hoteleros 5 estrellas Todo Incluido de Playa Bávaro.",
+    itinerary: [
+      {
+        day: "Día 1",
+        title: "Llegada al Caribe & Check-in VIP",
+        desc: "Vuelo directo, recepción privada en el aeropuerto de Punta Cana y traslado al resort 5 estrellas. Cóctel de bienvenida y disfrute de instalaciones all inclusive."
+      },
+      {
+        day: "Día 2",
+        title: "Día de Playa Bávaro & Actividades Acuáticas",
+        desc: "Disfruta de deportes acuáticos no motorizados (kayak, paddle board), bares de piscina y restaurantes gourmet a la carta."
+      },
+      {
+        day: "Día 3",
+        title: "Excursión en Catamarán a Isla Saona",
+        desc: "Navegación en catamarán con animación caribeña, parada en las piscinas naturales repletas de estrellas de mar y almuerzo buffet en la playa virgen."
+      },
+      {
+        day: "Días 4 - 5",
+        title: "Relax, Spa & Vuelo de Retorno",
+        desc: "Mañana de descanso, compras de recuerdos locales (ron, café y cacao) y traslado privado al aeropuerto para el retorno."
+      }
+    ],
+    included: [
+      "Boleto aéreo directo ida y vuelta con maleta de bodega",
+      "4 noches en Resort 5 estrellas de primera línea de playa",
+      "Régimen Todo Incluido 24/7 (todas las comidas, snacks y bebidas ilimitadas)",
+      "Excursión completa en Catamarán a Isla Saona con almuerzo",
+      "Traslados privados aeropuerto - resort - aeropuerto",
+      "Asistencia al viajero internacional"
+    ],
+    notIncluded: [
+      "Servicios de Spa o masajes en el hotel",
+      "Propinas voluntarias al personal"
+    ],
+    requirements: [
+      "Pasaporte vigente al momento de viajar.",
+      "Llenado del formulario digital migratorio E-Ticket (te asistimos sin costo)."
+    ],
     waMessage: "¡Hola Kanko Travel! 🏝️ Quisiera cotizar el paquete todo incluido a Punta Cana con vuelos y resort 5 estrellas."
   }
 ];
@@ -79,6 +248,48 @@ export const travelPackages = [
     flightIncluded: true,
     image: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80",
     highlights: ["Pase JR Shinkansen ilimitado", "Hotel 4★ con desayuno buffet", "Guía en español bilingüe", "Ceremonia del té en Kioto"],
+    description: "Un recorrido fascinante por el corazón tradicional y futurista del país del sol naciente. Viaja a toda velocidad en el tren bala Shinkansen, contempla miles de toriis bermellón en Fushimi Inari, pasea por el bosque de bambú de Arashiyama y participa en una ceremonia del té tradicional guiada en español.",
+    itinerary: [
+      {
+        day: "Días 1 - 3",
+        title: "Tokio Futurista, Shibuya & Asakusa",
+        desc: "Recepción en el aeropuerto de Haneda/Narita y traslado privado al hotel céntrico. Recorrido por el vibrante cruce de Shibuya, santuario Meiji, barrio tecnológico de Akihabara y templo ancestral Senso-ji en Asakusa."
+      },
+      {
+        day: "Días 4 - 6",
+        title: "Tren Bala Shinkansen hacia Kioto & Ceremonia del Té",
+        desc: "Embarque en el Shinkansen hacia la antigua capital imperial de Kioto. Visita guiada al Pabellón Dorado Kinkaku-ji, bosque de bambú de Arashiyama y ceremonia privada del té con un maestro certificado."
+      },
+      {
+        day: "Días 7 - 8",
+        title: "Santuario Fushimi Inari, Nara & Gastronomía en Osaka",
+        desc: "Caminata por los túneles de toriis de Fushimi Inari, encuentro con los ciervos sagrados en el Parque de Nara y traslado a Osaka para una velada gastronómica en Dotonbori probando takoyaki y okonomiyaki."
+      },
+      {
+        day: "Días 9 - 10",
+        title: "Castillo de Osaka, Compras & Vuelo de Retorno",
+        desc: "Mañana en el histórico Castillo de Osaka, tiempo libre para últimas compras de souvenirs y traslado privado al aeropuerto para el vuelo de regreso."
+      }
+    ],
+    included: [
+      "Boleto aéreo internacional ida y vuelta en clase turista con equipaje de bodega",
+      "Pase oficial de tren bala JR Shinkansen ilimitado entre ciudades",
+      "Hoteles 4 estrellas céntricos seleccionados con desayuno buffet diario",
+      "Guías profesionales de habla hispana en todas las excursiones programadas",
+      "Ceremonia del té tradicional japonesa en Kioto",
+      "Seguro médico internacional integral de viaje con cobertura 24/7",
+      "Traslados privados in/out aeropuerto - hotel"
+    ],
+    notIncluded: [
+      "Almuerzos y cenas no descritos expresamente en el cronograma",
+      "Gastos de carácter personal, compras y recuerdos",
+      "Propinas voluntarias a guías y choferes locales"
+    ],
+    requirements: [
+      "Pasaporte biométrico con vigencia mínima de 6 meses tras la fecha de retorno.",
+      "Asesoría migratoria personalizada garantizada por el equipo Kanko Travel.",
+      "Póliza de seguro médico internacional (cubierta 100% en el paquete)."
+    ],
     waMessage: "¡Hola Kanko Travel! Me gustaría recibir el itinerario detallado y cotización para el paquete 'Japón Esencial & Ruta del Té'."
   },
   {
@@ -93,6 +304,48 @@ export const travelPackages = [
     flightIncluded: true,
     image: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=900&q=80",
     highlights: ["Vuelo transatlántico incluido", "Visita guiada al Coliseo y Louvre", "Hoteles céntricos con traslados", "Seguro Schengen gratis"],
+    description: "La gran odisea europea por las capitales más emblemáticas del arte, la moda y la historia universal. Déjate cautivar por la gastronomía madrileña, los vestigios del Imperio Romano y el romanticismo parisino con hoteles céntricos de primera línea.",
+    itinerary: [
+      {
+        day: "Días 1 - 4",
+        title: "Madrid Monumental & Puerta de Alcalá",
+        desc: "Llegada al aeropuerto de Barajas, traslado al hotel 4★. Tour guiado por la Plaza Mayor, Puerta del Sol, Palacio Real y visita al Parque del Retiro. Tarde de compras en Gran Vía."
+      },
+      {
+        day: "Días 5 - 8",
+        title: "Roma Eterna, Coliseo & Vaticano",
+        desc: "Vuelo europeo a Roma. Entrada preferencial sin filas al Coliseo Romano y Foros Imperiales. Visita a la Fontana di Trevi, Plaza España y Basílica de San Pedro en el Vaticano."
+      },
+      {
+        day: "Días 9 - 11",
+        title: "París: La Ciudad de la Luz & Museo del Louvre",
+        desc: "Llegada a París. Subida a la Torre Eiffel, paseo por los Campos Elíseos, visita al Museo del Louvre con la Mona Lisa y crucero nocturno por el río Sena en Bateaux Parisiens."
+      },
+      {
+        day: "Día 12",
+        title: "Desayuno Buffet & Vuelo de Retorno",
+        desc: "Desayuno en el hotel, mañana libre para últimos paseos y traslado privado al aeropuerto para el vuelo transatlántico de regreso."
+      }
+    ],
+    included: [
+      "Vuelo transatlántico ida y vuelta + vuelos de conexión entre capitales",
+      "Hoteles categoría 4★ céntricos con desayunos buffet diarios incluidos",
+      "Entradas prioritarias sin filas al Coliseo Romano y Museo del Louvre",
+      "Paseo panorámico en barco por el Río Sena en París",
+      "Seguro oficial obligatorio Schengen con cobertura de hasta €30.000",
+      "Guías expertos en español durante las visitas programadas",
+      "Traslados privados aeropuerto - hotel - aeropuerto en todas las ciudades"
+    ],
+    notIncluded: [
+      "Tasas turísticas hoteleras municipales (aprox. 3€ a 6€/noche a abonar en destino)",
+      "Comidas y bebidas no especificadas",
+      "Propinas voluntarias a guías locales"
+    ],
+    requirements: [
+      "Pasaporte con vigencia mínima de 3 meses después de la salida prevista del espacio Schengen.",
+      "Seguro médico internacional Schengen (incluido al 100% en este paquete).",
+      "Autorización de viaje ETIAS en caso de ser exigida para la fecha."
+    ],
     waMessage: "¡Hola Kanko Travel! Quiero más información sobre el paquete 'Joyas de Europa: Madrid, Roma & París'."
   },
   {
@@ -107,6 +360,41 @@ export const travelPackages = [
     flightIncluded: false,
     image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80",
     highlights: ["Villa privada con piscina", "Visita a terrazas de arroz Tegallalang", "Tour en bote a Islas Gili", "Desayunos flotantes"],
+    description: "Una travesía exótica diseñada para el bienestar, la conexión espiritual y el descanso en playas de aguas turquesa. Disfruta de la intimidad de tu propia villa balinesa con piscina privada en la selva de Ubud y atardeceres mágicos en las Islas Gili.",
+    itinerary: [
+      {
+        day: "Días 1 - 3",
+        title: "Ubud: Selva Sagrada & Terrazas de Arroz",
+        desc: "Llegada al aeropuerto de Denpasar y traslado a villa privada en Ubud con piscina. Recorrido por las terrazas de Tegallalang, columpio balinés, templo Tirta Empul y desayuno flotante."
+      },
+      {
+        day: "Días 4 - 5",
+        title: "Islas Gili: Tortugas Marinas & Aguas Cristalinas",
+        desc: "Traslado en lancha rápida a Gili Trawangan. Disfruta de una isla sin vehículos a motor, sesión guiada de snorkel nadando con tortugas y atardeceres frente al volcán Rinjani."
+      },
+      {
+        day: "Días 6 - 8",
+        title: "Seminyak & Acantilados de Uluwatu",
+        desc: "Regreso a la costa de Seminyak. Clubes de playa, compras artesanales, atardecer en el templo sagrado de Uluwatu con danza tradicional Kecak y traslado de salida."
+      }
+    ],
+    included: [
+      "7 noches de alojamiento en Villas Privadas seleccionadas con piscina privada",
+      "Desayunos diarios incluidos (incluye 1 experiencia de desayuno flotante)",
+      "Paseos en lancha rápida ida y vuelta hacia las Islas Gili",
+      "Tour de snorkel guiado con equipo para avistamiento de tortugas marinas",
+      "Traslados privados en minivan con aire acondicionado y chofer privado",
+      "Asistencia y soporte Kanko Travel en español las 24 horas"
+    ],
+    notIncluded: [
+      "Boletos aéreos internacionales (te ofrecemos cotización preferencial)",
+      "Visado turístico On Arrival a Indonesia ($35 USD pagaderos en aeropuerto)",
+      "Gastos de carácter personal"
+    ],
+    requirements: [
+      "Pasaporte vigente con al menos 6 meses de validez.",
+      "Visa On Arrival gestionada en el aeropuerto de entrada (te asesoramos en el paso a paso)."
+    ],
     waMessage: "¡Hola Kanko Travel! Deseo cotizar 'Bali Espiritual & Playas de Lombok' para mis próximas vacaciones."
   },
   {
@@ -121,6 +409,44 @@ export const travelPackages = [
     flightIncluded: true,
     image: "https://images.unsplash.com/photo-1589782182703-2aaa69037b5b?auto=format&fit=crop&w=900&q=80",
     highlights: ["Boleto aéreo directo", "Hotel resort 4 estrellas", "City tour histórico", "Traslados in/out aeropuerto"],
+    description: "Descubre la joya europea del Caribe: las coloridas fachadas coloniales holandesas de Willemstad, aguas turquesas translúcidas de Grote Knip y la animada vida nocturna de Mambo Beach con vuelo directo incluido.",
+    itinerary: [
+      {
+        day: "Día 1",
+        title: "Llegada a Willemstad & Bienvenida Caribeña",
+        desc: "Vuelo directo, recepción en el aeropuerto Hato y traslado al hotel resort 4 estrellas frente al mar. Tarde libre de piscina y playa."
+      },
+      {
+        day: "Día 2",
+        title: "City Tour Histórico & Puente Reina Emma",
+        desc: "Caminata guiada por los distritos históricos de Punda y Otrobanda, cruce por el emblemático puente flotante Reina Emma y visita al mercado flotante."
+      },
+      {
+        day: "Día 3",
+        title: "Playas Paradisíacas: Kenepa Grandi & Cas Abao",
+        desc: "Excursión a las playas más famosas de la isla: aguas cristalinas perfectas para snorkel entre peces multicolores y corales vivos."
+      },
+      {
+        day: "Días 4 - 5",
+        title: "Mambo Beach Boulevard & Vuelo de Retorno",
+        desc: "Día de compras libres de impuestos en tiendas boutique, tarde en Mambo Beach y traslado al aeropuerto para el vuelo de regreso."
+      }
+    ],
+    included: [
+      "Boleto aéreo directo ida y vuelta con equipaje de mano y bodega",
+      "4 noches de alojamiento en Hotel Resort 4 estrellas con desayunos incluidos",
+      "City Tour histórico guiado por la ciudad colonial de Willemstad",
+      "Traslados aeropuerto - hotel - aeropuerto en transporte privado",
+      "Asistencia médica de viaje internacional"
+    ],
+    notIncluded: [
+      "Almuerzos y cenas fuera de los desayunos especificados",
+      "Deportes acuáticos motorizados o alquiler de equipos de buceo profundo"
+    ],
+    requirements: [
+      "Pasaporte biométrico vigente.",
+      "Tarjeta de migración digital ED-Card (llenado guiado por nuestros asesores)."
+    ],
     waMessage: "¡Hola Kanko Travel! Por favor envíenme opciones para viajar a Curazao (Curazao Colors & Diving Resort)."
   },
   {
@@ -135,6 +461,43 @@ export const travelPackages = [
     flightIncluded: true,
     image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
     highlights: ["Vuelo chárter ida y vuelta", "Posada VIP con pensión completa", "Paseos diarios en lancha a cayos", "Hielo, sombrillas y snack en playa"],
+    description: "El archipiélago más exclusivo del Caribe. Aguas que oscilan entre el turquesa y el azul profundo, arena blanca que no quema y atención personalizada en posadas con encanto isleño y gastronomía gourmet de mariscos frescos.",
+    itinerary: [
+      {
+        day: "Día 1",
+        title: "Vuelo Chárter Panorámico & Cayo Madrisquí",
+        desc: "Vuelo de 35 minutos desde Maiquetía con vistas aéreas espectaculares de los atolones. Recepción en pista, check-in en posada VIP, almuerzo y salida a Cayo Madrisquí."
+      },
+      {
+        day: "Día 2",
+        title: "Cayo de Agua: La Famosa Lengua de Arena",
+        desc: "Paseo en lancha rápida hacia la icónica lengua de arena de Cayo de Agua. Incluye montaje de sombrillas, sillas, cava con hielo, bebidas y lunch box gourmet."
+      },
+      {
+        day: "Día 3",
+        title: "Francisquí & Piscina Natural de Snorkel",
+        desc: "Día en Cayo Francisquí visitando la piscina natural con abundante vida marina. Atardecer en el histórico faro holandés del Gran Roque."
+      },
+      {
+        day: "Día 4",
+        title: "Desayuno Isleño & Retorno a Maiquetía",
+        desc: "Desayuno tradicional con empanadas de cazón y jugos naturales. Vuelo de retorno a Maiquetía."
+      }
+    ],
+    included: [
+      "Boleto aéreo chárter Maiquetía - Los Roques - Maiquetía",
+      "3 noches de alojamiento en Posada VIP con pensión completa (desayunos, cavas para la playa y cenas gourmet)",
+      "Paseos diarios en lancha rápida a los cayos descritos",
+      "Servicio de playa: sombrillas, sillas, cava con hielo y refrescos",
+      "Atención exclusiva de los anfitriones de la posada"
+    ],
+    notIncluded: [
+      "Entrada al Parque Nacional Archipiélago Los Roques (tasa INPARQUES)",
+      "Consumos no especificados en el menú de la posada"
+    ],
+    requirements: [
+      "Cédula de identidad laminada (para venezolanos) o pasaporte vigente (extranjeros)."
+    ],
     waMessage: "¡Hola Kanko Travel! Me interesa el paquete VIP para Los Roques. ¿Cuáles son las fechas disponibles?"
   },
   {
@@ -149,6 +512,45 @@ export const travelPackages = [
     flightIncluded: true,
     image: "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=900&q=80",
     highlights: ["Boleto ida y vuelta directo", "Hotel 4★ en Gran Vía", "Tour de tapas y vino", "Excursión en tren a Toledo"],
+    description: "Sumérgete en la vibrante capital española con alojamiento premium en el corazón de Gran Vía. Disfruta de la mejor ruta gastronómica de tapas, tablaos flamencos y excursiones de alta velocidad a las ciudades patrimonio de Toledo y Segovia.",
+    itinerary: [
+      {
+        day: "Días 1 - 2",
+        title: "Llegada a Madrid & Corazón de Gran Vía",
+        desc: "Vuelo internacional, llegada a Madrid Barajas y traslado al hotel 4★ en Gran Vía. Paseo introductorio por la Plaza Mayor, Mercado de San Miguel y Puerta del Sol."
+      },
+      {
+        day: "Día 3",
+        title: "Excursión en Tren de Alta Velocidad a Toledo",
+        desc: "Viaje de 30 minutos en AVE a la 'Ciudad de las Tres Culturas'. Recorrido guiado por la Judería, Catedral Primada y mirador del Valle."
+      },
+      {
+        day: "Día 4",
+        title: "Segovia: Acueducto Romano & Alcázar de Cuento",
+        desc: "Visita al imponente Acueducto romano de Segovia, el Alcázar medieval y almuerzo tradicional probando el cochinillo segoviano."
+      },
+      {
+        day: "Días 5 - 7",
+        title: "Ruta de Tapas, Flamenco & Retorno",
+        desc: "Día de compras en Serrano, visita a los museos de la Milla de Oro del Arte (Prado / Reina Sofía), noche de tablao flamenco y traslado al aeropuerto para el retorno."
+      }
+    ],
+    included: [
+      "Boleto aéreo directo ida y vuelta con equipaje de bodega incluido",
+      "6 noches de hotel 4 estrellas céntrico en plena Gran Vía con desayunos buffet",
+      "Excursión en tren de alta velocidad a Toledo con guía en español",
+      "Tour de degustación de tapas y vinos españoles con guía local",
+      "Seguro médico internacional Schengen de hasta €30.000",
+      "Traslados aeropuerto - hotel - aeropuerto en servicio privado"
+    ],
+    notIncluded: [
+      "Comidas no descritas en el programa",
+      "Tasa turística hotelera de la Comunidad de Madrid si aplicase"
+    ],
+    requirements: [
+      "Pasaporte con vigencia mínima de 3 meses tras la fecha prevista de regreso.",
+      "Seguro médico internacional Schengen (incluido en el paquete)."
+    ],
     waMessage: "¡Hola Kanko Travel! Quiero detalles del tour Madrid Castizo & Toledo Histórico."
   }
 ];
@@ -160,6 +562,9 @@ export const fullDaysList = [
     price: "$45",
     perPerson: "por persona",
     duration: "1 Día Completo",
+    country: "Venezuela",
+    destination: "Parque Nacional Morrocoy, Falcón",
+    badge: "AVENTURA DE PLAYA",
     image: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=800&q=80",
     includes: [
       "Transporte ejecutivo ida y vuelta con aire acondicionado",
@@ -167,6 +572,38 @@ export const fullDaysList = [
       "Almuerzo playero con pescado fresco o pollo",
       "Hidratación continua (agua mineral, hielo y refresco)",
       "Atención personalizada y fotografías grupales"
+    ],
+    description: "Una jornada completa de sol, aguas cristalinas y desconexión en los cayos más cotizados de Morrocoy con salida directa desde Caracas/Valencia.",
+    itinerary: [
+      {
+        day: "Madrugada",
+        title: "Salida en Transporte Ejecutivo",
+        desc: "Punto de encuentro y salida en unidades ejecutivas con aire acondicionado y música agradable hacia Chichiriviche/Tucacas."
+      },
+      {
+        day: "Mañana",
+        title: "Embarque en Lancha & Cayo Sombrero",
+        desc: "Llegada al muelle, zarpe en lancha deportiva rápida hacia Cayo Sombrero. Instalación de sombrillas e hidratación."
+      },
+      {
+        day: "Tarde",
+        title: "Almuerzo Playero & Retorno",
+        desc: "Almuerzo servido frente al mar (pescado fresco o pollo), baño de playa, retorno al muelle y regreso a la ciudad de origen."
+      }
+    ],
+    included: [
+      "Transporte terrestre ejecutivo con A/C ida y vuelta",
+      "Traslado marítimo en lancha rápida con chalecos salvavidas",
+      "Almuerzo playero completo",
+      "Hidratación continua durante toda la jornada",
+      "Guías de grupo y fotos de recuerdo"
+    ],
+    notIncluded: [
+      "Bebidas alcohólicas (puedes llevar tu cava personal)",
+      "Alquiler de toldos adicionales si se requieren"
+    ],
+    requirements: [
+      "Ropa playera cómoda, toalla, protector solar y cédula de identidad laminada."
     ],
     waMessage: "¡Hola Kanko Travel! 🌊 Quiero reservar cupos para el Full Day Morrocoy VIP (Cayo Sombrero). ¿Cuál es la próxima fecha?"
   },
@@ -176,6 +613,9 @@ export const fullDaysList = [
     price: "$40",
     perPerson: "por persona",
     duration: "1 Día Completo",
+    country: "Venezuela",
+    destination: "Parque Nacional San Esteban, Carabobo",
+    badge: "SNORKEL & AVENTURA",
     image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80",
     includes: [
       "Traslado terrestre privado desde Caracas/Valencia",
@@ -183,6 +623,37 @@ export const fullDaysList = [
       "Almuerzo playero completo",
       "Snorkeling guiado en el barco hundido Sesostris",
       "Guías y botiquín de primeros auxilios"
+    ],
+    description: "Aguas completamente mansas tipo piscina y una asombrosa fauna marina alrededor del mítico barco alemán Sesostris hundido en los años 40.",
+    itinerary: [
+      {
+        day: "Mañana",
+        title: "Zarpe desde Quizandal",
+        desc: "Traslado en transporte ejecutivo hasta la bahía de Quizandal y embarque en lanchas autorizadas hacia Isla Larga."
+      },
+      {
+        day: "Mediodía",
+        title: "Snorkel en el Barco Hundido & Almuerzo",
+        desc: "Sesión de snorkel entre corales y peces loros en el pecio del barco Sesostris, seguido del tradicional almuerzo playero."
+      },
+      {
+        day: "Atardecer",
+        title: "Regreso Cómodo",
+        desc: "Zarpe de retorno al muelle y viaje de vuelta en nuestras unidades climatizadas."
+      }
+    ],
+    included: [
+      "Transporte ida y vuelta climatizado",
+      "Lancha rápida autorizada por INPARQUES",
+      "Almuerzo playero con tostones y ensalada",
+      "Guía certificado y botiquín de primeros auxilios"
+    ],
+    notIncluded: [
+      "Equipo de careta y snorkel personal (disponible en alquiler)",
+      "Gastos extras personales"
+    ],
+    requirements: [
+      "Cédula de identidad, calzado playero y traje de baño."
     ],
     waMessage: "¡Hola Kanko Travel! 🐠 Deseo reservar para el Full Day Isla Larga. ¿Tienen salidas este fin de semana?"
   },
@@ -192,6 +663,9 @@ export const fullDaysList = [
     price: "$35",
     perPerson: "por persona",
     duration: "1 Día Completo",
+    country: "Venezuela",
+    destination: "Colonia Tovar, Aragua",
+    badge: "MONTAÑA & CULTURA",
     image: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80",
     includes: [
       "Transporte turístico panorámico ida y vuelta",
@@ -199,6 +673,37 @@ export const fullDaysList = [
       "Degustación de cervezas artesanales y fresas con crema",
       "Visita a fábrica de chocolate artesanal y miradores",
       "Tiempo libre para compras y fotos"
+    ],
+    description: "Un pedacito de la Selva Negra alemana en las montañas aragüeñas: arquitectura tirolesa, clima fresco de neblina, gastronomía europea y dulces tradicionales.",
+    itinerary: [
+      {
+        day: "Mañana",
+        title: "Ascenso a la Montaña & Centro Histórico",
+        desc: "Viaje panorámico, llegada a la Colonia Tovar, visita guiada a la Iglesia San Martín de Tours y museo histórico."
+      },
+      {
+        day: "Tarde",
+        title: "Degustaciones & Fábrica de Chocolate",
+        desc: "Visita a cervecería artesanal local, cata de fresas con crema y recorrido por chocolatería con tiempo libre para compras."
+      },
+      {
+        day: "Cierre",
+        title: "Mirador Panorámico & Retorno",
+        desc: "Parada para fotografías en el mirador de la cordillera y retorno a la ciudad."
+      }
+    ],
+    included: [
+      "Transporte turístico panorámico ida y vuelta",
+      "Tour guiado por anfitrión de la zona",
+      "Degustación de cervezas artesanales y fresas con crema",
+      "Póliza de accidentes personales en viaje"
+    ],
+    notIncluded: [
+      "Almuerzo en restaurante (tiempo libre para elegir lugar)",
+      "Compras personales"
+    ],
+    requirements: [
+      "Ropa abrigada para clima de montaña y calzado cómodo para caminar."
     ],
     waMessage: "¡Hola Kanko Travel! 🍓 Quiero reservar para el Full Day a la Colonia Tovar. ¿Cuáles son los puntos de partida?"
   }

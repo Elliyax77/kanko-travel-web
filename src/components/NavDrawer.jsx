@@ -13,7 +13,7 @@ import {
   Compass
 } from 'lucide-react';
 import { InstagramIcon } from './InstagramIcon';
-import { agencyInfo } from '../data/kankoData';
+import { useKankoData } from '../sanity/KankoDataContext';
 import './NavDrawer.css';
 
 const menuItems = [
@@ -28,6 +28,7 @@ const menuItems = [
 ];
 
 const NavDrawer = ({ isOpen, onClose, onSelectMenuItem }) => {
+  const { agencyInfo } = useKankoData();
   if (!isOpen) return null;
 
   const openWhatsAppDirect = () => {

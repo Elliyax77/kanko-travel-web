@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ArrowRight, Sparkles, Calendar } from 'lucide-react';
-import { heroSlides, agencyInfo } from '../data/kankoData';
+import { useKankoData } from '../sanity/KankoDataContext';
 import './HeroSlider.css';
 
-const HeroSlider = ({ onOpenContact }) => {
+const HeroSlider = ({ onOpenContact, onSelectSlide }) => {
+  const { heroSlides, agencyInfo } = useKankoData();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const touchStartX = useRef(0);
@@ -87,6 +88,14 @@ const HeroSlider = ({ onOpenContact }) => {
     window.open(`https://wa.me/${agencyInfo.whatsappNumber}?text=${encoded}`, '_blank');
   };
 
+  const handleMoreInfo = () => {
+    if (onSelectSlide) {
+      onSelectSlide(currentSlide);
+    } else {
+      openWhatsApp(currentSlide.waMessage);
+    }
+  };
+
   return (
     <section className="kanko-hero-section" id="promociones">
       <div className="container">
@@ -153,17 +162,17 @@ const HeroSlider = ({ onOpenContact }) => {
                   {currentSlide.subtitle}
                 </motion.p>
 
-                {/* BOTÓN OBLIGATORIO: Inferior Izquierda -> Más información / Cotizar WhatsApp */}
+                {/* BOTÓN OBLIGATORIO: Inferior Izquierda -> Abre pestaña/modal de información del viaje */}
                 <motion.button
                   type="button"
                   className="btn-kanko-action hero-cta-btn"
-                  onClick={() => openWhatsApp(currentSlide.waMessage)}
+                  onClick={handleMoreInfo}
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.5 }}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  aria-label={`Cotizar paquete ${currentSlide.title}`}
+                  aria-label={`Ver información detallada de ${currentSlide.title}`}
                 >
                   <span>Más información</span>
                   <ArrowRight size={17} className="cta-arrow" />

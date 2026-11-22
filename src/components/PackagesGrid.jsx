@@ -1,9 +1,10 @@
 import React from 'react';
-import { Plane, Calendar, Check, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
-import { travelPackages, agencyInfo } from '../data/kankoData';
+import { Plane, Calendar, Check, ArrowRight, Sparkles } from 'lucide-react';
+import { useKankoData } from '../sanity/KankoDataContext';
 import './PackagesGrid.css';
 
-const PackagesGrid = ({ activeCategory, onOpenContact }) => {
+const PackagesGrid = ({ activeCategory, onOpenContact, onSelectPackage }) => {
+  const { travelPackages, agencyInfo } = useKankoData();
   const filteredPackages = activeCategory === 'todos' || activeCategory === 'fulldays' || activeCategory === 'vuelos'
     ? travelPackages
     : travelPackages.filter(pkg => pkg.category === activeCategory);
@@ -11,6 +12,14 @@ const PackagesGrid = ({ activeCategory, onOpenContact }) => {
   const openWhatsApp = (msg) => {
     const encoded = encodeURIComponent(msg);
     window.open(`https://wa.me/${agencyInfo.whatsappNumber}?text=${encoded}`, '_blank');
+  };
+
+  const handleMoreInfo = (pkg) => {
+    if (onSelectPackage) {
+      onSelectPackage(pkg);
+    } else {
+      openWhatsApp(pkg.waMessage);
+    }
   };
 
   return (
@@ -35,7 +44,11 @@ const PackagesGrid = ({ activeCategory, onOpenContact }) => {
             <article key={pkg.id} className="kanko-pkg-card">
               
               {/* Contenedor de la Imagen con Tags */}
-              <div className="pkg-image-wrapper">
+              <div 
+                className="pkg-image-wrapper"
+                style={{ cursor: 'pointer' }}
+                onClick={() => handleMoreInfo(pkg)}
+              >
                 <img src={pkg.image} alt={pkg.title} className="pkg-image" loading="lazy" />
                 <div className="pkg-image-overlay"></div>
 
@@ -52,12 +65,12 @@ const PackagesGrid = ({ activeCategory, onOpenContact }) => {
                   </div>
                 )}
 
-                {/* BOTÓN OBLIGATORIO: Inferior Izquierda -> Más información */}
-                <div className="pkg-action-bottom-left">
+                {/* BOTÓN OBLIGATORIO: Inferior Izquierda -> Más información (Abre pestaña/modal con detalles completos y botón de WhatsApp) */}
+                <div className="pkg-action-bottom-left" onClick={(e) => e.stopPropagation()}>
                   <button
                     type="button"
                     className="btn-kanko-action pkg-btn-more"
-                    onClick={() => openWhatsApp(pkg.waMessage)}
+                    onClick={() => handleMoreInfo(pkg)}
                     aria-label={`Más información sobre ${pkg.title}`}
                   >
                     <span>Más información</span>
@@ -75,7 +88,13 @@ const PackagesGrid = ({ activeCategory, onOpenContact }) => {
                   </span>
                 </div>
 
-                <h3 className="pkg-title">{pkg.title}</h3>
+                <h3 
+                  className="pkg-title" 
+                  style={{ cursor: 'pointer' }}
+                  onClick={() => handleMoreInfo(pkg)}
+                >
+                  {pkg.title}
+                </h3>
                 <p className="pkg-destination">{pkg.destination}</p>
 
                 {/* Lista de Inclusiones Clave */}
@@ -98,9 +117,9 @@ const PackagesGrid = ({ activeCategory, onOpenContact }) => {
                   <button
                     type="button"
                     className="pkg-quote-cta"
-                    onClick={() => openWhatsApp(pkg.waMessage)}
+                    onClick={() => handleMoreInfo(pkg)}
                   >
-                    Reservar
+                    Ver Detalles
                   </button>
                 </div>
 

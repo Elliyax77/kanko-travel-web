@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { X, MessageCircle, Phone, Mail, MapPin, Send, Plane } from 'lucide-react';
 import { InstagramIcon } from './InstagramIcon';
-import { agencyInfo } from '../data/kankoData';
+import { useKankoData } from '../sanity/KankoDataContext';
 import './ContactModal.css';
 
 const ContactModal = ({ isOpen, onClose, onOpenLegal }) => {
+  const { agencyInfo } = useKankoData();
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [showError, setShowError] = useState(false);
 

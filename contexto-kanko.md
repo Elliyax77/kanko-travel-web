@@ -28,6 +28,7 @@ La plataforma está construida con una filosofía estricta **Mobile-First**, gar
   - Títulos, números y display: **Outfit** (Google Fonts — moderna, geométrica, elegante y de alta gama)
   - Cuerpo y lectura: **Plus Jakarta Sans** (Google Fonts — nitidez total en pantallas retina y móviles)
 - **CSS:** Vanilla CSS modular por componente (sin Tailwind CSS)
+- **Gestor de Contenidos (CMS Headless):** Sanity.io con `@sanity/client` y `@sanity/image-url`. Conexión reactiva en tiempo real mediante `KankoDataContext.jsx` con arquitectura de respaldo garantizada (fallback offline a `kankoData.js`). Panel de administración independiente y amigable en `studio/`.
 - **Rendimiento de Scroll:** Implementación anti-flicker con histéresis de desplazamiento (compacta a > 60px, expande a < 15px), `overflow-anchor: none`, y aceleración por GPU (`transform: translateZ(0)`).
 
 ---
@@ -60,6 +61,10 @@ kanko-travel-web/
 │   ├── App.css                  ← Estilos del contenedor general y espaciado para barra móvil
 │   ├── index.css                ← Variables globales, tokens de color, tipografía y utilidades
 │   ├── main.jsx                 ← Punto de entrada React 19
+│   ├── sanity/                Capa de integración con Sanity CMS
+│   │   ├── client.js          Cliente @sanity/client y constructor de URLs de imágenes
+│   │   ├── queries.js         Consultas GROQ para paquetes, slides, full days y agencia
+│   │   └── KankoDataContext.jsx Provider y hook useKankoData() con fallback automático
 │   ├── data/
 │   │   ├── kankoData.js         ← Base de datos local (slides, paquetes, categorías, full days, pagos, seguros, FAQ)
 │   │   └── legalContent.js      ← Redacción jurídica completa (Aviso Legal, Privacidad RGPD/ARCO, Cookies, Términos/Cancelaciones)
@@ -73,6 +78,7 @@ kanko-travel-web/
 │       ├── FeaturesSection.jsx/.css ← 4 pilares: Especialistas en Asia, Plan en cuotas al 30%, Seguro internacional y Asesoría 24/7
 │       ├── PaymentMethodsSection.jsx/.css ← Métodos de pago (Zelle, BCV, Binance, Efectivo, Tarjetas) y banner de pago en cuotas
 │       ├── NavDrawer.jsx / .css     ← Panel lateral desplegable estilo japonés con isotipo Kanko y 8 opciones de navegación
+│       ├── PackageDetailModal.jsx/.css ← Modal interactivo con pestañas de itinerario, inclusiones, plan de cuotas y CTA a WhatsApp
 │       ├── DetailModals.jsx / .css  ← Modales con detalles para Seguro de Viaje Schengen y Quiénes Somos / Filosofía Kanko
 │       ├── ContactModal.jsx / .css  ← Modal de contacto directo con checkbox activa de consentimiento previo y validación estricta
 │       ├── LegalModals.jsx / .css   ← Visor modal accesible de textos legales con pestañas, selector directo y función de impresión
@@ -96,9 +102,10 @@ kanko-travel-web/
 3. **Hero Slider:**
    - Destinos insignia (Japón Fascinante, Europa Soñada, Dubái & Maldivas, Punta Cana Todo Incluido).
    - Tag flotante de precio y duración en esquina superior derecha.
-   - Botón obligatorio **"Más información"** en la **esquina inferior izquierda** conectado directamente con WhatsApp.
+   - Botón obligatorio **"Más información"** en la **esquina inferior izquierda**: abre el modal interactivo con itinerario detallado, inclusiones, plan de cuotas y enlace de reserva directa a WhatsApp.
 4. **Cuadrícula de Paquetes Internacionales:**
-   - Tarjetas modernas con relación de aspecto adaptada, etiquetas de *Vuelo incluido*, lista de inclusiones clave, precio referencial y botón de acción en esquina inferior izquierda.
+   - Tarjetas modernas con relación de aspecto adaptada, etiquetas de *Vuelo incluido*, lista de inclusiones clave, precio referencial y botón obligatorio de acción en esquina inferior izquierda.
+   - Al hacer clic en **"Más información"**, en la imagen o en el título del paquete, se despliega una ventana/modal con pestañas de detalle completo (*Itinerario día a día*, *Qué incluye / No incluye*, *Plan en cuotas desde 30%* y *Requisitos*). Desde allí, el usuario cuenta con el botón directo de conversión para cotizar o reservar a través de WhatsApp.
    - Banner interactivo: *"¿Tienes una ruta diferente en mente? Creamos tu itinerario personalizado con plan de cuotas al 30%"*.
 5. **Full Days & Escapadas Cortas:**
    - Tours de 1 día (Morrocoy VIP, Isla Larga y Colonia Tovar) con detalles de transporte, lanchas e hidratación.

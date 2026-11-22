@@ -1,12 +1,21 @@
 import React from 'react';
 import { Sun, Check, ArrowRight, Clock, MapPin } from 'lucide-react';
-import { fullDaysList, agencyInfo } from '../data/kankoData';
+import { useKankoData } from '../sanity/KankoDataContext';
 import './FullDaysSection.css';
 
-const FullDaysSection = ({ onOpenContact }) => {
+const FullDaysSection = ({ onOpenContact, onSelectTrip }) => {
+  const { fullDaysList, agencyInfo } = useKankoData();
   const openWhatsApp = (msg) => {
     const encoded = encodeURIComponent(msg);
     window.open(`https://wa.me/${agencyInfo.whatsappNumber}?text=${encoded}`, '_blank');
+  };
+
+  const handleTripAction = (fd) => {
+    if (onSelectTrip) {
+      onSelectTrip(fd);
+    } else {
+      openWhatsApp(fd.waMessage);
+    }
   };
 
   return (
@@ -28,7 +37,11 @@ const FullDaysSection = ({ onOpenContact }) => {
           {fullDaysList.map((fd) => (
             <div key={fd.id} className="fullday-card">
               
-              <div className="fd-image-container">
+              <div 
+                className="fd-image-container"
+                style={{ cursor: 'pointer' }}
+                onClick={() => handleTripAction(fd)}
+              >
                 <img src={fd.image} alt={fd.title} className="fd-img" loading="lazy" />
                 <div className="fd-overlay"></div>
                 
@@ -37,14 +50,14 @@ const FullDaysSection = ({ onOpenContact }) => {
                   <span className="fd-price-text">{fd.perPerson}</span>
                 </div>
 
-                <div className="fd-bottom-action">
+                <div className="fd-bottom-action" onClick={(e) => e.stopPropagation()}>
                   <button
                     type="button"
                     className="btn-kanko-action fd-more-btn"
-                    onClick={() => openWhatsApp(fd.waMessage)}
+                    onClick={() => handleTripAction(fd)}
                     aria-label={`Reservar ${fd.title}`}
                   >
-                    <span>Reservar Cupo</span>
+                    <span>Más información</span>
                     <ArrowRight size={14} />
                   </button>
                 </div>
@@ -56,7 +69,13 @@ const FullDaysSection = ({ onOpenContact }) => {
                   <span>{fd.duration}</span>
                 </div>
 
-                <h3 className="fd-title">{fd.title}</h3>
+                <h3 
+                  className="fd-title"
+                  style={{ cursor: 'pointer' }}
+                  onClick={() => handleTripAction(fd)}
+                >
+                  {fd.title}
+                </h3>
 
                 <ul className="fd-inclusions">
                   {fd.includes.map((inc, i) => (
@@ -70,9 +89,9 @@ const FullDaysSection = ({ onOpenContact }) => {
                 <button
                   type="button"
                   className="fd-whatsapp-btn"
-                  onClick={() => openWhatsApp(fd.waMessage)}
+                  onClick={() => handleTripAction(fd)}
                 >
-                  Consultar Fechas & Salidas
+                  Ver Itinerario & Reservar
                 </button>
               </div>
 
