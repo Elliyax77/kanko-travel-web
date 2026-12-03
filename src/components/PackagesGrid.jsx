@@ -1,6 +1,6 @@
 import React from 'react';
 import { Plane, Calendar, Check, ArrowRight, Sparkles } from 'lucide-react';
-import { useKankoData } from '../sanity/KankoDataContext';
+import { useKankoData, formatUsdPrice } from '../sanity/KankoDataContext';
 import './PackagesGrid.css';
 
 const PackagesGrid = ({ activeCategory, onOpenContact, onSelectPackage }) => {
@@ -102,7 +102,7 @@ const PackagesGrid = ({ activeCategory, onOpenContact, onSelectPackage }) => {
 
                 {/* Lista de Inclusiones Clave */}
                 <ul className="pkg-highlights-list">
-                  {pkg.highlights.map((item, idx) => (
+                  {(pkg.highlights || []).map((item, idx) => (
                     <li key={idx} className="highlight-item">
                       <Check size={14} className="item-check" />
                       <span>{item}</span>
@@ -114,7 +114,7 @@ const PackagesGrid = ({ activeCategory, onOpenContact, onSelectPackage }) => {
                 <div className="pkg-footer-row">
                   <div className="pkg-price-col">
                     <span className="price-from">Precio desde</span>
-                    <span className="price-amount">${pkg.price} <small>USD</small></span>
+                    <span className="price-amount">{formatUsdPrice(pkg.price)} <small>USD</small></span>
                   </div>
 
                   <button

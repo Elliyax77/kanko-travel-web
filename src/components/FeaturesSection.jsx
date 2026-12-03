@@ -1,6 +1,6 @@
 import React from 'react';
 import { Compass, CreditCard, ShieldCheck, Headphones, Award } from 'lucide-react';
-import { kankoFeatures, agencyInfo } from '../data/kankoData';
+import { useKankoData } from '../sanity/KankoDataContext';
 import './FeaturesSection.css';
 
 const iconMap = {
@@ -11,6 +11,7 @@ const iconMap = {
 };
 
 const FeaturesSection = () => {
+  const { kankoFeatures } = useKankoData();
   return (
     <section className="features-section" id="por-que-kanko">
       <div className="container">

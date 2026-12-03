@@ -1,6 +1,6 @@
 import React from 'react';
 import { Plane, Calendar, Check, ArrowRight, Sparkles, MapPin, ShieldCheck, Palmtree } from 'lucide-react';
-import { useKankoData } from '../sanity/KankoDataContext';
+import { useKankoData, formatUsdPrice } from '../sanity/KankoDataContext';
 import './NationalPackagesSection.css';
 
 const NationalPackagesSection = ({ onOpenContact, onSelectTrip }) => {
@@ -100,7 +100,7 @@ const NationalPackagesSection = ({ onOpenContact, onSelectTrip }) => {
 
                 {/* Lista de Inclusiones Clave */}
                 <ul className="national-highlights-list">
-                  {pkg.highlights.map((item, idx) => (
+                  {(pkg.highlights || []).map((item, idx) => (
                     <li key={idx} className="n-highlight-item">
                       <Check size={14} className="n-item-check" />
                       <span>{item}</span>
@@ -112,7 +112,7 @@ const NationalPackagesSection = ({ onOpenContact, onSelectTrip }) => {
                 <div className="national-footer-row">
                   <div className="national-price-col">
                     <span className="n-price-from">Precio desde</span>
-                    <span className="n-price-amount">${pkg.price} <small>USD</small></span>
+                    <span className="n-price-amount">{formatUsdPrice(pkg.price)} <small>USD</small></span>
                   </div>
 
                   <button

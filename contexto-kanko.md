@@ -28,7 +28,7 @@ La plataforma está construida con una filosofía estricta **Mobile-First**, gar
   - Títulos, números y display: **Outfit** (Google Fonts — moderna, geométrica, elegante y de alta gama)
   - Cuerpo y lectura: **Plus Jakarta Sans** (Google Fonts — nitidez total en pantallas retina y móviles)
 - **CSS:** Vanilla CSS modular por componente (sin Tailwind CSS)
-- **Gestor de Contenidos (CMS Headless):** Sanity.io con `@sanity/client` y `@sanity/image-url`. Conexión reactiva en tiempo real mediante `KankoDataContext.jsx` con arquitectura de respaldo garantizada (fallback offline a `kankoData.js`). Panel de administración independiente y amigable en `studio/`.
+- **Gestor de Contenidos (CMS Headless):** Sanity.io con `@sanity/client` y `@sanity/image-url`. Conexión reactiva en tiempo real mediante `KankoDataContext.jsx` con arquitectura de respaldo garantizada (fallback offline a `kankoData.js`) y sincronización automática en vivo entre pestañas (`localStorage`, evento `storage` y `BroadcastChannel`). Panel de administración independiente y amigable en `studio/`.
 - **Rendimiento de Scroll & Modales:** Implementación anti-flicker con histéresis de desplazamiento (compacta a > 60px, expande a < 15px), `overflow-anchor: none`, aceleración por GPU (`transform: translateZ(0)`), y ocultación estética de barras de scroll nativas (`scrollbar-width: none` y `::-webkit-scrollbar { display: none }`) en todos los modales para una navegación limpia.
 
 ---
@@ -80,7 +80,7 @@ kanko-travel-web/
 │       ├── FeaturesSection.jsx/.css ← 4 pilares: Especialistas en Asia, Plan en cuotas al 30%, Seguro internacional y Asesoría 24/7
 │       ├── PaymentMethodsSection.jsx/.css ← Métodos de pago (Zelle, BCV, Binance, Efectivo, Tarjetas) y banner de pago en cuotas
 │       ├── NavDrawer.jsx / .css     ← Panel lateral desplegable estilo japonés con isotipo Kanko y 8 opciones de navegación
-│       ├── PackageDetailModal.jsx/.css ← Modal interactivo con pestañas de itinerario, inclusiones, plan de cuotas y CTA a WhatsApp
+│       ├── PackageDetailModal.jsx/.css ← Modal interactivo con pestañas de itinerario, inclusiones, plan de financiamiento personalizable por viaje (o desactivable) y CTA a WhatsApp
 │       ├── DetailModals.jsx / .css  ← Modales con detalles para Seguro de Viaje Schengen y Quiénes Somos / Filosofía Kanko
 │       ├── ContactModal.jsx / .css  ← Modal de contacto directo con checkbox activa de consentimiento previo y validación estricta
 │       ├── LegalModals.jsx / .css   ← Visor modal accesible de textos legales con pestañas, selector directo y función de impresión
@@ -160,9 +160,11 @@ kanko-travel-web/
       - Parámetro o Hash de URL: `#admin`, `#dashboard`, `#dev` o `?admin=true`.
       - Trigger discreto en el Footer: Clic en el Kanji `(観光)` del copyright o en el candado sutil en la barra inferior de seguridad.
     - **Capacidades de Edición:**
-      - **Gestión de Imágenes:** Permite subir fotos locales directamente desde la PC o celular (convertidas automáticamente a Base64 mediante `FileReader` sin depender de servidores externos), pegar URLs web, eliminar imágenes y gestionar galerías secundarias de miniaturas.
-      - **Gestión de Contenido:** Títulos, países, destinos, duraciones, precios, badges, conmutador de vuelo incluido, descripciones completas, mensajes personalizados para WhatsApp, listas dinámicas de Qué Incluye / No Incluye / Requisitos, e itinerarios interactivos día por día.
-      - **Secciones Editables:** Paquetes Internacionales, Paquetes Nacionales (Venezuela), Cruceros en Alta Mar, Full Days, Hero Slider y Datos Generales de la Agencia (números de WhatsApp, teléfonos, correos y redes).
+      - **Sincronización Automática en Vivo:** Todos los cambios guardados en el Dashboard se aplican al instante en la web activa (incluido el modal de detalles si está abierto) y se sincronizan automáticamente entre otras pestañas abiertas del navegador mediante `localStorage` + `BroadcastChannel`.
+      - **Gestión de Imágenes:** Permite subir fotos locales directamente desde la PC o celular (comprimidas/optimizadas automáticamente y convertidas a Base64 sin exceder el almacenamiento local), pegar URLs web, eliminar imágenes y gestionar galerías secundarias de miniaturas.
+      - **Gestión de Contenido:** Títulos, países, destinos, duraciones, precios, precios anteriores tachados (para promociones), badges, conmutador de vuelo incluido, descripciones completas, mensajes personalizados para WhatsApp, puntos clave visibles en tarjetas (`highlights`), listas dinámicas de Qué Incluye / No Incluye / Requisitos, e itinerarios interactivos día por día.
+      - **Plan de Financiamiento Configurable por Viaje:** Interruptor para activar o desactivar el plan de financiamiento en cada paquete, crucero, promoción o Full Day (los Full Days vienen sin financiamiento por defecto), plantillas rápidas (30% inicial, 50% inicial / 2 cuotas, 4 cuotas mensuales) y edición completa de etiqueta, cintillo, título, descripción y pasos personalizados.
+      - **Secciones Editables:** Paquetes Internacionales, Paquetes Nacionales (Venezuela), Cruceros en Alta Mar, Full Days, **Promociones** (carrusel principal `#promociones` / Hero Slider) y Datos Generales de la Agencia (números de WhatsApp, teléfonos, correos y redes).
       - **Copias de Seguridad & Sincronización:** Exportación e importación de archivos de respaldo JSON (`.json`) y botón de restablecimiento a valores de fábrica originales.
 
 

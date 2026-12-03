@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ArrowRight, Sparkles, Calendar } from 'lucide-react';
-import { useKankoData } from '../sanity/KankoDataContext';
+import { useKankoData, formatUsdPrice } from '../sanity/KankoDataContext';
 import './HeroSlider.css';
 
 const HeroSlider = ({ onOpenContact, onSelectSlide }) => {
@@ -12,11 +12,20 @@ const HeroSlider = ({ onOpenContact, onSelectSlide }) => {
   const touchEndX = useRef(0);
 
   useEffect(() => {
+    if (heroSlides.length > 0 && currentIndex >= heroSlides.length) {
+      setCurrentIndex(0);
+    }
+  }, [heroSlides.length, currentIndex]);
+
+  useEffect(() => {
+    if (heroSlides.length <= 1) return;
     const timer = setInterval(() => {
       handleNext();
     }, 6000);
     return () => clearInterval(timer);
-  }, [currentIndex]);
+  }, [currentIndex, heroSlides.length]);
+
+  if (!heroSlides || heroSlides.length === 0) return null;
 
   const handleNext = () => {
     setDirection(1);
@@ -54,7 +63,7 @@ const HeroSlider = ({ onOpenContact, onSelectSlide }) => {
     touchEndX.current = 0;
   };
 
-  const currentSlide = heroSlides[currentIndex];
+  const currentSlide = heroSlides[currentIndex] || heroSlides[0];
 
   const variants = {
     enter: (dir) => ({
@@ -129,8 +138,13 @@ const HeroSlider = ({ onOpenContact, onSelectSlide }) => {
               {/* Tag superior derecho con precio y duración */}
               <div className="kanko-slide-price-tag">
                 <span className="price-label">Desde</span>
-                <span className="price-val">{currentSlide.price}</span>
-                <span className="price-days"><Calendar size={13} /> {currentSlide.days}</span>
+                {currentSlide.originalPrice && (
+                  <span className="price-original-strike">
+                    {formatUsdPrice(currentSlide.originalPrice, '')}
+                  </span>
+                )}
+                <span className="price-val">{formatUsdPrice(currentSlide.price)}</span>
+                <span className="price-days"><Calendar size={13} /> {currentSlide.days || currentSlide.duration}</span>
               </div>
 
               {/* Información y botón obligatorio en esquina inferior izquierda */}
@@ -159,7 +173,7 @@ const HeroSlider = ({ onOpenContact, onSelectSlide }) => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4 }}
                 >
-                  {currentSlide.subtitle}
+                  {currentSlide.subtitle || currentSlide.description}
                 </motion.p>
 
                 {/* BOTÓN OBLIGATORIO: Inferior Izquierda -> Abre pestaña/modal de información del viaje */}

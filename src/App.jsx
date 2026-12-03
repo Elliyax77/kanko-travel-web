@@ -18,14 +18,29 @@ import LegalModals from './components/LegalModals';
 import CookieBanner from './components/CookieBanner';
 import PackageDetailModal from './components/PackageDetailModal';
 import AdminDashboard from './components/AdminDashboard';
+import { useKankoData } from './sanity/KankoDataContext';
 import './App.css';
 
 function App() {
+  const {
+    heroSlides,
+    travelPackages,
+    nationalPackages,
+    cruisesList,
+    fullDaysList,
+  } = useKankoData();
   const [contactOpen, setContactOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeModal, setActiveModal] = useState(null); // 'seguro-viaje' | 'quienes-somos' | null
   const [selectedTrip, setSelectedTrip] = useState(null); // Paquete, slide o full day seleccionado para modal detallado
   const [activeCategory, setActiveCategory] = useState('todos');
+
+  // Mantener selectedTrip sincronizado con los cambios en vivo del CMS/Dashboard
+  const liveSelectedTrip = selectedTrip
+    ? [...heroSlides, ...travelPackages, ...nationalPackages, ...cruisesList, ...fullDaysList].find(
+        (item) => item.id === selectedTrip.id
+      ) || selectedTrip
+    : null;
 
   // Cumplimiento Legal: Modales de textos normativos y configuración de cookies
   const [activeLegalDoc, setActiveLegalDoc] = useState(null); // 'avisoLegal' | 'privacidad' | 'cookies' | 'terminos' | null
@@ -181,7 +196,7 @@ function App() {
 
       {/* 12. Modal de Detalle de Paquete / Viaje (Más información -> Pestaña de detalle -> WhatsApp) */}
       <PackageDetailModal
-        trip={selectedTrip}
+        trip={liveSelectedTrip}
         onClose={() => setSelectedTrip(null)}
       />
 

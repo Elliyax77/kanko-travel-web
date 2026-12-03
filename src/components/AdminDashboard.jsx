@@ -19,7 +19,6 @@ import {
   MapPin,
   Ship,
   Sun,
-  Layers,
   Settings,
   Search,
   ExternalLink,
@@ -32,14 +31,58 @@ import {
   MessageCircle,
   Mail,
   Calendar,
-  DollarSign
+  DollarSign,
+  CreditCard
 } from 'lucide-react';
 import { InstagramIcon } from './InstagramIcon';
-import { useKankoData } from '../sanity/KankoDataContext';
+import {
+  useKankoData,
+  DEFAULT_FINANCING_PLAN,
+  FINANCING_PRESETS,
+  formatUsdPrice,
+  resolveTripFinancing
+} from '../sanity/KankoDataContext';
 import './AdminDashboard.css';
 
 const MASTER_PASSWORD = 'kanko2026'; // Clave maestra de acceso seguro
 const SESSION_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutos (cierre de sesión automático)
+
+// Comprime imágenes locales grandes para evitar exceder la cuota de localStorage
+const readAndCompressImage = (file) =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('No se pudo leer el archivo'));
+    reader.onload = (event) => {
+      const dataUrl = event.target.result;
+      if (typeof dataUrl !== 'string' || file.size <= 220 * 1024 || file.type === 'image/svg+xml') {
+        resolve(dataUrl);
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 1400;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          const ratio = Math.min(maxDim / width, maxDim / height);
+          width = Math.round(width * ratio);
+          height = Math.round(height * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve(dataUrl);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = () => resolve(dataUrl);
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
 
 const AdminDashboard = ({ isOpen, onClose }) => {
   const {
@@ -49,6 +92,7 @@ const AdminDashboard = ({ isOpen, onClose }) => {
     nationalPackages,
     cruisesList,
     fullDaysList,
+    storageWarning,
     updateAgencyInfo,
     updateTripItem,
     addTripItem,
@@ -227,8 +271,11 @@ const AdminDashboard = ({ isOpen, onClose }) => {
       destination: 'Ciudad o Región',
       duration: '7 Días / 6 Noches',
       price: '1,200',
+      originalPrice: '',
       badge: 'NUEVO VIAJE',
       flightIncluded: true,
+      hasFinancing: true,
+      financingPlan: JSON.parse(JSON.stringify(DEFAULT_FINANCING_PLAN)),
       image: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=80',
       gallery: [],
       description: 'Descripción completa y detallada de la experiencia de viaje...',
@@ -236,6 +283,13 @@ const AdminDashboard = ({ isOpen, onClose }) => {
       included: ['Boleto aéreo ida y vuelta', 'Hospedaje premium', 'Seguro médico de viaje'],
       notIncluded: ['Gastos personales', 'Propinas voluntarias'],
       requirements: ['Pasaporte con al menos 6 meses de vigencia.'],
+      itinerary: [
+        {
+          day: 'Día 1',
+          title: 'Llegada & Bienvenida',
+          desc: 'Recepción y traslado privado al alojamiento.'
+        }
+      ],
       waMessage: '¡Hola Kanko Travel! Deseo cotizar este viaje.',
     };
 
@@ -265,35 +319,58 @@ const AdminDashboard = ({ isOpen, onClose }) => {
       template = {
         id: `fd-${Date.now()}`,
         title: 'Nuevo Full Day',
+        country: 'Venezuela',
         location: 'Parque Nacional Morrocoy',
+        destination: 'Parque Nacional Morrocoy',
         duration: '1 Día Completo (05:00 AM - 07:00 PM)',
         price: '$55',
+        originalPrice: '',
         perPerson: 'por persona',
         badge: 'SALIDAS SEMANALES',
+        hasFinancing: false,
+        financingPlan: JSON.parse(JSON.stringify(DEFAULT_FINANCING_PLAN)),
         image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
         gallery: [],
+        description: 'Jornada de un día completo con traslados, hidratación y guías.',
         includes: ['Transporte ejecutivo', 'Paseo en lancha deportiva', 'Hidratación & snack', 'Guías certificados'],
+        included: ['Transporte ejecutivo', 'Paseo en lancha deportiva', 'Hidratación & snack', 'Guías certificados'],
+        notIncluded: ['Gastos personales'],
+        requirements: ['Cédula de identidad vigente y ropa cómoda.'],
         itinerary: [
-          { time: '05:00 AM', title: 'Punto de Encuentro', desc: 'Salida puntual desde Caracas.' },
-          { time: '09:00 AM', title: 'Llegada & Embarque', desc: 'Zarpe en lancha deportiva.' },
-          { time: '04:30 PM', title: 'Retorno', desc: 'Regreso con parada de descanso.' }
+          { day: '05:00 AM', time: '05:00 AM', title: 'Punto de Encuentro', desc: 'Salida puntual desde Caracas.' },
+          { day: '09:00 AM', time: '09:00 AM', title: 'Llegada & Embarque', desc: 'Zarpe en lancha deportiva.' },
+          { day: '04:30 PM', time: '04:30 PM', title: 'Retorno', desc: 'Regreso con parada de descanso.' }
         ],
         waMessage: '¡Hola Kanko Travel! Deseo reservar cupos para el Full Day.',
       };
     } else if (collectionKey === 'heroSlides') {
       template = {
         id: `slide-${Date.now()}`,
-        badge: '✨ DESTINO ESTELAR',
-        title: 'Título del Slide Panorámico',
-        subtitle: 'Subtítulo descriptivo atractivo para el carrusel principal.',
+        badge: '🔥 PROMOCIÓN DEL MES',
+        title: 'Nueva Promoción Destacada',
+        subtitle: 'Subtítulo atractivo de la promoción para el carrusel principal.',
         image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1600&q=80',
         price: '$2,190',
+        originalPrice: '',
         days: '10 Días / 9 Noches',
+        duration: '10 Días / 9 Noches',
         country: 'Japón / Europa',
         destination: 'Ruta Imperial',
         flightIncluded: true,
-        description: 'Detalles del viaje estelar...',
-        waMessage: '¡Hola Kanko Travel! Quiero cotizar la travesía del slider principal.',
+        hasFinancing: true,
+        financingPlan: JSON.parse(JSON.stringify(DEFAULT_FINANCING_PLAN)),
+        description: 'Detalles completos de la promoción...',
+        included: ['Boleto aéreo ida y vuelta', 'Hospedaje seleccionado', 'Seguro de viaje'],
+        notIncluded: ['Gastos personales', 'Propinas voluntarias'],
+        requirements: ['Pasaporte vigente con al menos 6 meses.'],
+        itinerary: [
+          {
+            day: 'Días 1 - 3',
+            title: 'Llegada & Primeros Recorridos',
+            desc: 'Recepción en destino y alojamiento en hotel seleccionado.'
+          }
+        ],
+        waMessage: '¡Hola Kanko Travel! Quiero cotizar esta promoción destacada.',
       };
     }
 
@@ -304,20 +381,35 @@ const AdminDashboard = ({ isOpen, onClose }) => {
   const handleEditItem = (item, collectionKey) => {
     setIsNewItem(false);
     setEditingCollection(collectionKey);
-    // Clonar para no mutar directamente hasta guardar
-    setEditingItem(JSON.parse(JSON.stringify(item)));
+    // Clonar para no mutar directamente hasta guardar y normalizar campos editables
+    const cloned = JSON.parse(JSON.stringify(item));
+    const { enabled, plan } = resolveTripFinancing(cloned);
+    cloned.hasFinancing = enabled;
+    cloned.financingPlan = JSON.parse(JSON.stringify(plan));
+    if (!Array.isArray(cloned.itinerary)) cloned.itinerary = [];
+    if (!Array.isArray(cloned.requirements)) cloned.requirements = [];
+    if (!Array.isArray(cloned.highlights)) cloned.highlights = [];
+    if (!Array.isArray(cloned.notIncluded)) cloned.notIncluded = [];
+    if (cloned.originalPrice === undefined) cloned.originalPrice = '';
+    setEditingItem(cloned);
   };
 
   // Guardar ítem editado o creado
   const handleSaveItem = () => {
     if (!editingItem || !editingCollection) return;
 
+    const itemToSave = { ...editingItem };
+    if (editingCollection === 'heroSlides') {
+      itemToSave.days = itemToSave.days || itemToSave.duration || '';
+      itemToSave.subtitle = itemToSave.subtitle || itemToSave.description || '';
+    }
+
     if (isNewItem) {
-      addTripItem(editingCollection, editingItem);
-      setToastMessage('Elemento creado exitosamente');
+      addTripItem(editingCollection, itemToSave);
+      setToastMessage('Elemento creado y publicado en la web');
     } else {
-      updateTripItem(editingCollection, editingItem);
-      setToastMessage('Cambios guardados exitosamente');
+      updateTripItem(editingCollection, itemToSave);
+      setToastMessage('Cambios guardados y aplicados en la web');
     }
 
     setEditingItem(null);
@@ -331,39 +423,39 @@ const AdminDashboard = ({ isOpen, onClose }) => {
     setToastMessage('Elemento eliminado del catálogo');
   };
 
-  // Subir imagen local y convertirla a DataURL base64
-  const handleLocalImageUpload = (e) => {
+  // Subir imagen local y convertirla a DataURL base64 optimizada
+  const handleLocalImageUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const base64Url = event.target.result;
+    try {
+      const optimizedUrl = await readAndCompressImage(file);
       setEditingItem(prev => ({
         ...prev,
-        image: base64Url
+        image: optimizedUrl
       }));
-      setToastMessage('Imagen cargada desde tu dispositivo');
-    };
-    reader.readAsDataURL(file);
+      setToastMessage('Imagen cargada y optimizada desde tu dispositivo');
+    } catch {
+      setToastMessage('No se pudo cargar la imagen seleccionada');
+    }
     e.target.value = '';
   };
 
   // Agregar imagen adicional a la galería
-  const handleAddGalleryImage = (e) => {
+  const handleAddGalleryImage = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const base64Url = event.target.result;
+    try {
+      const optimizedUrl = await readAndCompressImage(file);
       setEditingItem(prev => ({
         ...prev,
-        gallery: [...(prev.gallery || []), base64Url]
+        gallery: [...(prev.gallery || []), optimizedUrl]
       }));
       setToastMessage('Foto agregada a la galería');
-    };
-    reader.readAsDataURL(file);
+    } catch {
+      setToastMessage('No se pudo cargar la foto seleccionada');
+    }
     e.target.value = '';
   };
 
@@ -619,8 +711,8 @@ const AdminDashboard = ({ isOpen, onClose }) => {
               className={`admin-tab-btn ${activeTab === 'slides' ? 'active' : ''}`}
               onClick={() => setActiveTab('slides')}
             >
-              <Layers size={16} />
-              <span>Hero Slider</span>
+              <Sparkles size={16} />
+              <span>Promociones</span>
               <span className="tab-count">{heroSlides.length}</span>
             </button>
 
@@ -636,6 +728,12 @@ const AdminDashboard = ({ isOpen, onClose }) => {
 
           {/* CUERPO DEL DASHBOARD */}
           <main className="admin-content-area">
+            {storageWarning && (
+              <div className="admin-storage-warning">
+                <AlertTriangle size={18} />
+                <span>{storageWarning}</span>
+              </div>
+            )}
             
             {/* VISTA 1: CONFIGURACIÓN DE LA AGENCIA */}
             {activeTab === 'agencia' ? (
@@ -773,9 +871,20 @@ const AdminDashboard = ({ isOpen, onClose }) => {
               </div>
             ) : (
               
-              /* VISTA 2: LISTA DE PAQUETES, CRUCEROS, FULL DAYS O SLIDES */
+              /* VISTA 2: LISTA DE PAQUETES, CRUCEROS, FULL DAYS O PROMOCIONES */
               <div className="admin-catalog-view">
-                
+                {activeTab === 'slides' && (
+                  <div className="promo-tab-banner">
+                    <Sparkles size={18} className="promo-banner-icon" />
+                    <div>
+                      <strong>Promociones del Mes (Carrusel Principal — #promociones)</strong>
+                      <p>
+                        Aquí puedes editar, crear o eliminar las promociones destacadas del banner superior de la web, incluyendo precios anteriores tachados, itinerarios y planes de financiamiento.
+                      </p>
+                    </div>
+                  </div>
+                )}
+
                 {/* BARRA DE HERRAMIENTAS Y BÚSQUEDA */}
                 <div className="catalog-toolbar">
                   <div className="search-box">
@@ -830,9 +939,20 @@ const AdminDashboard = ({ isOpen, onClose }) => {
                         <p className="card-dest">{item.destination || item.subtitle || item.location}</p>
 
                         <div className="card-price-row">
-                          <span className="card-price-label">Precio</span>
+                          <span className="card-price-label">
+                            {resolveTripFinancing(item).enabled ? (
+                              <span className="card-financing-pill yes">
+                                <CreditCard size={12} /> {resolveTripFinancing(item).plan.pillLabel}
+                              </span>
+                            ) : (
+                              <span className="card-financing-pill no">Sin financiamiento</span>
+                            )}
+                          </span>
                           <span className="card-price-val">
-                            {item.price?.startsWith('$') ? item.price : `$${item.price}`} <small>USD</small>
+                            {item.originalPrice && (
+                              <s className="card-price-strike">{formatUsdPrice(item.originalPrice, '')}</s>
+                            )}{' '}
+                            {formatUsdPrice(item.price)} <small>USD</small>
                           </span>
                         </div>
                       </div>
@@ -1087,6 +1207,16 @@ const AdminDashboard = ({ isOpen, onClose }) => {
                   </div>
 
                   <div className="form-field">
+                    <label>Precio Anterior Tachado (Opcional - Promo)</label>
+                    <input
+                      type="text"
+                      value={editingItem.originalPrice || ''}
+                      onChange={(e) => setEditingItem({ ...editingItem, originalPrice: e.target.value })}
+                      placeholder="Ej: $2,790"
+                    />
+                  </div>
+
+                  <div className="form-field">
                     <label>Etiqueta / Badge</label>
                     <input
                       type="text"
@@ -1171,19 +1301,66 @@ const AdminDashboard = ({ isOpen, onClose }) => {
 
               </div>
 
-              {/* SECCIÓN 3: QUÉ INCLUYE Y REQUISITOS */}
+              {/* SECCIÓN 3: PUNTOS DESTACADOS, INCLUSIONES Y REQUISITOS */}
               <div className="edit-section-card">
                 <div className="section-card-title">
                   <Check size={18} />
-                  <span>Inclusiones & Requisitos</span>
+                  <span>Puntos Destacados, Inclusiones & Requisitos</span>
                 </div>
+
+                {editingCollection !== 'fullDaysList' && editingCollection !== 'heroSlides' && (
+                  <div className="dynamic-list-box" style={{ marginBottom: '1.25rem' }}>
+                    <div className="list-box-header">
+                      <label>Puntos Clave Visibles en la Tarjeta</label>
+                      <button
+                        type="button"
+                        className="btn-add-list-item"
+                        onClick={() => {
+                          const current = editingItem.highlights || [];
+                          setEditingItem({
+                            ...editingItem,
+                            highlights: [...current, 'Nuevo punto destacado']
+                          });
+                        }}
+                      >
+                        <Plus size={14} /> Agregar
+                      </button>
+                    </div>
+
+                    <div className="list-items-stack">
+                      {(editingItem.highlights || []).map((hl, i) => (
+                        <div key={i} className="list-item-row">
+                          <input
+                            type="text"
+                            value={hl}
+                            onChange={(e) => {
+                              const updated = [...(editingItem.highlights || [])];
+                              updated[i] = e.target.value;
+                              setEditingItem({ ...editingItem, highlights: updated });
+                            }}
+                          />
+                          <button
+                            type="button"
+                            className="btn-del-list-item"
+                            onClick={() => {
+                              const updated = (editingItem.highlights || []).filter((_, idx) => idx !== i);
+                              setEditingItem({ ...editingItem, highlights: updated });
+                            }}
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 <div className="form-grid-two">
                   
                   {/* QUÉ INCLUYE */}
                   <div className="dynamic-list-box">
                     <div className="list-box-header">
-                      <label>Qué Incluye</label>
+                      <label>Qué Incluye (Modal de Detalles)</label>
                       <button
                         type="button"
                         className="btn-add-list-item"
@@ -1271,6 +1448,269 @@ const AdminDashboard = ({ isOpen, onClose }) => {
                   </div>
 
                 </div>
+
+                {/* REQUISITOS DEL VIAJE */}
+                <div className="dynamic-list-box" style={{ marginTop: '1.25rem' }}>
+                  <div className="list-box-header">
+                    <label>Requisitos & Documentación</label>
+                    <button
+                      type="button"
+                      className="btn-add-list-item"
+                      onClick={() => {
+                        const current = editingItem.requirements || [];
+                        setEditingItem({
+                          ...editingItem,
+                          requirements: [...current, 'Pasaporte vigente con al menos 6 meses.']
+                        });
+                      }}
+                    >
+                      <Plus size={14} /> Agregar
+                    </button>
+                  </div>
+
+                  <div className="list-items-stack">
+                    {(editingItem.requirements || []).map((req, i) => (
+                      <div key={i} className="list-item-row">
+                        <input
+                          type="text"
+                          value={req}
+                          onChange={(e) => {
+                            const updated = [...(editingItem.requirements || [])];
+                            updated[i] = e.target.value;
+                            setEditingItem({ ...editingItem, requirements: updated });
+                          }}
+                        />
+                        <button
+                          type="button"
+                          className="btn-del-list-item"
+                          onClick={() => {
+                            const updated = (editingItem.requirements || []).filter((_, idx) => idx !== i);
+                            setEditingItem({ ...editingItem, requirements: updated });
+                          }}
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* SECCIÓN 3.5: PLAN DE FINANCIAMIENTO PERSONALIZABLE POR VIAJE */}
+              <div className="edit-section-card">
+                <div className="section-card-title">
+                  <CreditCard size={18} />
+                  <span>Plan de Financiamiento & Cuotas</span>
+                </div>
+
+                <div className="financing-toggle-box">
+                  <div className="toggle-switch-row">
+                    <input
+                      type="checkbox"
+                      id="financingCheck"
+                      checked={Boolean(editingItem.hasFinancing)}
+                      onChange={(e) => {
+                        const checked = e.target.checked;
+                        setEditingItem({
+                          ...editingItem,
+                          hasFinancing: checked,
+                          financingPlan:
+                            editingItem.financingPlan ||
+                            JSON.parse(JSON.stringify(DEFAULT_FINANCING_PLAN))
+                        });
+                      }}
+                    />
+                    <label htmlFor="financingCheck" className="toggle-label">
+                      {editingItem.hasFinancing
+                        ? 'Sí, este viaje incluye Plan de Financiamiento en «Más información»'
+                        : 'No lleva Plan de Financiamiento (Solo pago de contado)'}
+                    </label>
+                  </div>
+                </div>
+
+                {editingItem.hasFinancing ? (
+                  <div className="financing-editor-body">
+                    <div className="financing-presets-row">
+                      <span className="presets-label">Plantillas rápidas:</span>
+                      {FINANCING_PRESETS.map((preset) => (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          className="btn-preset-chip"
+                          onClick={() =>
+                            setEditingItem({
+                              ...editingItem,
+                              financingPlan: JSON.parse(JSON.stringify(preset.plan))
+                            })
+                          }
+                        >
+                          {preset.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="form-grid-two" style={{ marginTop: '1rem' }}>
+                      <div className="form-field">
+                        <label>Etiqueta corta en el precio</label>
+                        <input
+                          type="text"
+                          value={editingItem.financingPlan?.pillLabel || ''}
+                          onChange={(e) =>
+                            setEditingItem({
+                              ...editingItem,
+                              financingPlan: {
+                                ...(editingItem.financingPlan || DEFAULT_FINANCING_PLAN),
+                                pillLabel: e.target.value
+                              }
+                            })
+                          }
+                          placeholder="Plan 30% en Cuotas"
+                        />
+                      </div>
+
+                      <div className="form-field">
+                        <label>Cintillo / Badge superior del plan</label>
+                        <input
+                          type="text"
+                          value={editingItem.financingPlan?.badge || ''}
+                          onChange={(e) =>
+                            setEditingItem({
+                              ...editingItem,
+                              financingPlan: {
+                                ...(editingItem.financingPlan || DEFAULT_FINANCING_PLAN),
+                                badge: e.target.value
+                              }
+                            })
+                          }
+                          placeholder="FACILIDAD EXCLUSIVA KANKO TRAVEL"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="form-field full-width" style={{ marginTop: '1rem' }}>
+                      <label>Título del Plan de Financiamiento</label>
+                      <input
+                        type="text"
+                        value={editingItem.financingPlan?.title || ''}
+                        onChange={(e) =>
+                          setEditingItem({
+                            ...editingItem,
+                            financingPlan: {
+                              ...(editingItem.financingPlan || DEFAULT_FINANCING_PLAN),
+                              title: e.target.value
+                            }
+                          })
+                        }
+                        placeholder="Reserva con el 30% Inicial"
+                      />
+                    </div>
+
+                    <div className="form-field full-width" style={{ marginTop: '1rem' }}>
+                      <label>Descripción / Condiciones del Financiamiento</label>
+                      <textarea
+                        rows={3}
+                        value={editingItem.financingPlan?.description || ''}
+                        onChange={(e) =>
+                          setEditingItem({
+                            ...editingItem,
+                            financingPlan: {
+                              ...(editingItem.financingPlan || DEFAULT_FINANCING_PLAN),
+                              description: e.target.value
+                            }
+                          })
+                        }
+                        placeholder="Explica el porcentaje inicial, número de cuotas y fecha límite..."
+                      />
+                    </div>
+
+                    <div className="dynamic-list-box" style={{ marginTop: '1rem' }}>
+                      <div className="list-box-header">
+                        <label>Pasos del Plan de Financiamiento</label>
+                        <button
+                          type="button"
+                          className="btn-add-list-item"
+                          onClick={() => {
+                            const currentPlan = editingItem.financingPlan || DEFAULT_FINANCING_PLAN;
+                            const currentSteps = currentPlan.steps || [];
+                            setEditingItem({
+                              ...editingItem,
+                              financingPlan: {
+                                ...currentPlan,
+                                steps: [
+                                  ...currentSteps,
+                                  {
+                                    title: `Paso ${currentSteps.length + 1}`,
+                                    desc: 'Detalle de este abono o etapa.'
+                                  }
+                                ]
+                              }
+                            });
+                          }}
+                        >
+                          <Plus size={14} /> Agregar Paso
+                        </button>
+                      </div>
+
+                      <div className="itinerary-editor-stack">
+                        {(editingItem.financingPlan?.steps || []).map((step, sIdx) => (
+                          <div key={sIdx} className="itinerary-day-box">
+                            <div className="itinerary-day-header">
+                              <span className="financing-step-num">{sIdx + 1}</span>
+                              <input
+                                type="text"
+                                className="day-title-input"
+                                value={step.title || ''}
+                                onChange={(e) => {
+                                  const currentPlan = editingItem.financingPlan || DEFAULT_FINANCING_PLAN;
+                                  const updated = [...(currentPlan.steps || [])];
+                                  updated[sIdx] = { ...updated[sIdx], title: e.target.value };
+                                  setEditingItem({
+                                    ...editingItem,
+                                    financingPlan: { ...currentPlan, steps: updated }
+                                  });
+                                }}
+                                placeholder="Título del paso (Ej: 30% Inicial)"
+                              />
+                              <button
+                                type="button"
+                                className="btn-del-day"
+                                onClick={() => {
+                                  const currentPlan = editingItem.financingPlan || DEFAULT_FINANCING_PLAN;
+                                  const updated = (currentPlan.steps || []).filter((_, i) => i !== sIdx);
+                                  setEditingItem({
+                                    ...editingItem,
+                                    financingPlan: { ...currentPlan, steps: updated }
+                                  });
+                                }}
+                              >
+                                <Trash2 size={15} />
+                              </button>
+                            </div>
+                            <input
+                              type="text"
+                              className="day-title-input"
+                              value={step.desc || ''}
+                              onChange={(e) => {
+                                const currentPlan = editingItem.financingPlan || DEFAULT_FINANCING_PLAN;
+                                const updated = [...(currentPlan.steps || [])];
+                                updated[sIdx] = { ...updated[sIdx], desc: e.target.value };
+                                setEditingItem({
+                                  ...editingItem,
+                                  financingPlan: { ...currentPlan, steps: updated }
+                                });
+                              }}
+                              placeholder="Descripción corta del paso..."
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="financing-disabled-note">
+                    Este viaje no mostrará la etiqueta ni la pestaña de «Plan en Cuotas» al abrir «Más información».
+                  </div>
+                )}
               </div>
 
               {/* SECCIÓN 4: ITINERARIO DÍA POR DÍA */}

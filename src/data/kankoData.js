@@ -963,6 +963,7 @@ export const fullDaysList = [
     country: "Venezuela",
     destination: "Parque Nacional Morrocoy, Falcón",
     badge: "AVENTURA DE PLAYA",
+    hasFinancing: false,
     image: "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=800&q=80",
     includes: [
       "Transporte ejecutivo ida y vuelta con aire acondicionado",
@@ -1014,6 +1015,7 @@ export const fullDaysList = [
     country: "Venezuela",
     destination: "Parque Nacional San Esteban, Carabobo",
     badge: "SNORKEL & AVENTURA",
+    hasFinancing: false,
     image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80",
     includes: [
       "Traslado terrestre privado desde Caracas/Valencia",
@@ -1064,6 +1066,7 @@ export const fullDaysList = [
     country: "Venezuela",
     destination: "Colonia Tovar, Aragua",
     badge: "MONTAÑA & CULTURA",
+    hasFinancing: false,
     image: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80",
     includes: [
       "Transporte turístico panorámico ida y vuelta",

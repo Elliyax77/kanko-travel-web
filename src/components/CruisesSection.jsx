@@ -1,6 +1,6 @@
 import React from 'react';
 import { Ship, Anchor, Calendar, MapPin, Check, ArrowRight, Sparkles, Waves, ShieldCheck } from 'lucide-react';
-import { useKankoData } from '../sanity/KankoDataContext';
+import { useKankoData, formatUsdPrice } from '../sanity/KankoDataContext';
 import './CruisesSection.css';
 
 const cruiseLines = [
@@ -119,7 +119,7 @@ const CruisesSection = ({ onOpenContact, onSelectTrip }) => {
 
                 {/* Lista de inclusiones destacadas */}
                 <ul className="cruise-highlights-list">
-                  {cruise.highlights.map((item, idx) => (
+                  {(cruise.highlights || []).map((item, idx) => (
                     <li key={idx} className="c-highlight-item">
                       <Check size={14} className="c-item-check" />
                       <span>{item}</span>
@@ -131,7 +131,7 @@ const CruisesSection = ({ onOpenContact, onSelectTrip }) => {
                 <div className="cruise-footer-row">
                   <div className="cruise-price-col">
                     <span className="c-price-from">Tarifa desde</span>
-                    <span className="c-price-amount">${cruise.price} <small>USD</small></span>
+                    <span className="c-price-amount">{formatUsdPrice(cruise.price)} <small>USD</small></span>
                   </div>
 
                   <button

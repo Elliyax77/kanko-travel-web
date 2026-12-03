@@ -1,6 +1,6 @@
 import React from 'react';
 import { DollarSign, Smartphone, Cpu, Wallet, CreditCard, ShieldCheck } from 'lucide-react';
-import { paymentMethods, agencyInfo } from '../data/kankoData';
+import { useKankoData } from '../sanity/KankoDataContext';
 import './PaymentMethodsSection.css';
 
 const iconMap = {
@@ -12,6 +12,7 @@ const iconMap = {
 };
 
 const PaymentMethodsSection = ({ onOpenContact }) => {
+  const { paymentMethods } = useKankoData();
   return (
     <section className="payments-section" id="metodos-pago">
       <div className="container">

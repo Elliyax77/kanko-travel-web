@@ -16,7 +16,7 @@ import {
   Award,
   ArrowRight
 } from 'lucide-react';
-import { useKankoData } from '../sanity/KankoDataContext';
+import { useKankoData, formatUsdPrice, resolveTripFinancing } from '../sanity/KankoDataContext';
 import './PackageDetailModal.css';
 
 const PackageDetailModal = ({ trip, onClose }) => {
@@ -24,12 +24,24 @@ const PackageDetailModal = ({ trip, onClose }) => {
   const [activeTab, setActiveTab] = useState('itinerario');
   const dialogRef = useRef(null);
 
-  // Scroll al tope cada vez que se abre un viaje
+  const { enabled: hasFinancing, plan: financingPlan } = resolveTripFinancing(trip);
+
+  // Scroll al tope y reiniciar pestaña cada vez que cambia el viaje abierto
   useEffect(() => {
-    if (trip && dialogRef.current) {
-      dialogRef.current.scrollTop = 0;
+    if (trip) {
+      setActiveTab('itinerario');
+      if (dialogRef.current) {
+        dialogRef.current.scrollTop = 0;
+      }
     }
-  }, [trip]);
+  }, [trip?.id]);
+
+  // Si el viaje actual no tiene financiamiento y estaba seleccionada la pestaña pagos, volver a itinerario
+  useEffect(() => {
+    if (!hasFinancing && activeTab === 'pagos') {
+      setActiveTab('itinerario');
+    }
+  }, [hasFinancing, activeTab]);
 
   // Cerrar con la tecla Escape y bloquear scroll del body
   useEffect(() => {
@@ -65,7 +77,8 @@ const PackageDetailModal = ({ trip, onClose }) => {
   const destination = trip.destination || trip.subtitle || '';
   const country = trip.country || (trip.badge ? trip.badge.replace(/[^\w\sÁÉÍÓÚáéíóúÑñ]/gi, '').trim() : 'Destino Internacional');
   const duration = trip.duration || trip.days || 'Consultar duración';
-  const price = trip.price ? (trip.price.toString().startsWith('$') ? trip.price : `$${trip.price}`) : 'Consultar';
+  const price = formatUsdPrice(trip.price);
+  const originalPrice = trip.originalPrice ? formatUsdPrice(trip.originalPrice, '') : '';
   const badge = trip.badge || 'EXPERIENCIA KANKO';
   const flightIncluded = trip.flightIncluded ?? (trip.badge?.toLowerCase().includes('vuelo') || false);
 
@@ -91,12 +104,14 @@ const PackageDetailModal = ({ trip, onClose }) => {
 
   const included = trip.included && trip.included.length > 0 
     ? trip.included 
-    : (trip.highlights || [
+    : (trip.includes && trip.includes.length > 0
+      ? trip.includes
+      : (trip.highlights || [
         'Alojamiento en hoteles de categoría superior con desayunos diarios',
         'Traslados terrestres y marítimos según programa',
         'Guía profesional de habla hispana',
         'Asistencia médica internacional de viaje 24/7'
-      ]);
+      ]));
 
   const notIncluded = trip.notIncluded && trip.notIncluded.length > 0 
     ? trip.notIncluded 
@@ -160,8 +175,13 @@ const PackageDetailModal = ({ trip, onClose }) => {
 
             <div className="pkg-modal-price-pill">
               <span className="price-pill-lbl">Tarifa desde</span>
+              {originalPrice && (
+                <span className="price-pill-strike">{originalPrice}</span>
+              )}
               <span className="price-pill-val">{price} <small>USD</small></span>
-              <span className="price-pill-plan">Plan 30% en Cuotas</span>
+              {hasFinancing && (
+                <span className="price-pill-plan">{financingPlan.pillLabel}</span>
+              )}
             </div>
           </div>
         </div>
@@ -190,16 +210,18 @@ const PackageDetailModal = ({ trip, onClose }) => {
             <span>Qué Incluye</span>
           </button>
 
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'pagos'}
-            className={`pkg-tab-btn ${activeTab === 'pagos' ? 'active' : ''}`}
-            onClick={() => setActiveTab('pagos')}
-          >
-            <CreditCard size={16} />
-            <span>Plan en Cuotas</span>
-          </button>
+          {hasFinancing && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'pagos'}
+              className={`pkg-tab-btn ${activeTab === 'pagos' ? 'active' : ''}`}
+              onClick={() => setActiveTab('pagos')}
+            >
+              <CreditCard size={16} />
+              <span>Plan en Cuotas</span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -235,7 +257,7 @@ const PackageDetailModal = ({ trip, onClose }) => {
                       <div className="marker-line"></div>
                     </div>
                     <div className="timeline-info">
-                      <span className="timeline-day">{step.day}</span>
+                      <span className="timeline-day">{step.day || step.time}</span>
                       <h4 className="timeline-title">{step.title}</h4>
                       <p className="timeline-desc">{step.desc}</p>
                     </div>
@@ -287,41 +309,27 @@ const PackageDetailModal = ({ trip, onClose }) => {
             </div>
           )}
 
-          {/* PESTAÑA 3: PLAN DE PAGO EN CUOTAS */}
-          {activeTab === 'pagos' && (
+          {/* PESTAÑA 3: PLAN DE PAGO EN CUOTAS (PERSONALIZABLE POR VIAJE) */}
+          {hasFinancing && activeTab === 'pagos' && (
             <div className="pkg-tab-content fade-in">
               <div className="payment-plan-card">
                 <div className="plan-badge">
                   <Award size={16} />
-                  <span>FACILIDAD EXCLUSIVA KANKO TRAVEL</span>
+                  <span>{financingPlan.badge}</span>
                 </div>
-                <h3 className="plan-title">Reserva con el 30% Inicial</h3>
-                <p className="plan-desc">
-                  No necesitas pagar la totalidad de inmediato. Congela tu tarifa hoy mismo y difiere el saldo restante en cómodas cuotas sin intereses hasta 15 días antes de la fecha de tu vuelo.
-                </p>
+                <h3 className="plan-title">{financingPlan.title}</h3>
+                <p className="plan-desc">{financingPlan.description}</p>
 
                 <div className="plan-steps">
-                  <div className="plan-step">
-                    <span className="step-num">1</span>
-                    <div>
-                      <strong>30% Inicial</strong>
-                      <p>Bloquea boletos, reserva hotel y congela precio promocional.</p>
+                  {financingPlan.steps.map((step, idx) => (
+                    <div key={idx} className="plan-step">
+                      <span className="step-num">{idx + 1}</span>
+                      <div>
+                        <strong>{step.title}</strong>
+                        <p>{step.desc}</p>
+                      </div>
                     </div>
-                  </div>
-                  <div className="plan-step">
-                    <span className="step-num">2</span>
-                    <div>
-                      <strong>Abonos Flexibles</strong>
-                      <p>Paga cuotas mensuales a tu propio ritmo según tu comodidad.</p>
-                    </div>
-                  </div>
-                  <div className="plan-step">
-                    <span className="step-num">3</span>
-                    <div>
-                      <strong>¡A Viajar!</strong>
-                      <p>Recibe vouchers, seguro de viaje y kit de bienvenida completo.</p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
 
                 <div className="payment-methods-strip">

@@ -217,6 +217,14 @@
   color: var(--kanko-gold);
 }
 
+.price-pill-strike {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: line-through;
+}
+
 .price-pill-val small {
   font-size: 0.75rem;
   font-weight: 600;

@@ -1,9 +1,10 @@
 import React from 'react';
 import { X, ShieldCheck, CheckCircle2, Award, HeartHandshake, HelpCircle, MessageCircle } from 'lucide-react';
-import { travelInsuranceInfo, aboutKanko, agencyInfo } from '../data/kankoData';
+import { useKankoData } from '../sanity/KankoDataContext';
 import './DetailModals.css';
 
 const DetailModals = ({ activeModal, onClose }) => {
+  const { travelInsuranceInfo, aboutKanko, agencyInfo } = useKankoData();
   if (!activeModal) return null;
 
   const openWhatsApp = (msg) => {

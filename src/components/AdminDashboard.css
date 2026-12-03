@@ -1475,3 +1475,148 @@
     padding: 1rem;
   }
 }
+
+/* ============================================================== */
+/* 10. PROMOCIONES, FINANCIAMIENTO & ALERTAS DE ALMACENAMIENTO    */
+/* ============================================================== */
+
+.admin-storage-warning {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #FCD34D;
+  padding: 0.85rem 1.15rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.promo-tab-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.14) 0%, rgba(245, 158, 11, 0.08) 100%);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.promo-banner-icon {
+  color: #F59E0B;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.promo-tab-banner strong {
+  display: block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.98rem;
+  color: #FFFFFF;
+  margin-bottom: 0.25rem;
+}
+
+.promo-tab-banner p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: #D4D4D8;
+  line-height: 1.45;
+}
+
+.card-financing-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+}
+
+.card-financing-pill.yes {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34D399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.card-financing-pill.no {
+  background: rgba(113, 113, 122, 0.2);
+  color: #A1A1AA;
+  border: 1px solid rgba(113, 113, 122, 0.35);
+}
+
+.card-price-strike {
+  font-size: 0.78rem;
+  color: #71717A;
+  font-weight: 500;
+  margin-right: 0.2rem;
+}
+
+.financing-toggle-box {
+  background: #09090B;
+  border: 1px solid #27272A;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+}
+
+.financing-editor-body {
+  margin-top: 1.15rem;
+}
+
+.financing-presets-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.presets-label {
+  font-size: 0.78rem;
+  color: #A1A1AA;
+  font-weight: 600;
+  margin-right: 0.25rem;
+}
+
+.btn-preset-chip {
+  background: #27272A;
+  color: #E4E4E7;
+  border: 1px solid #3F3F46;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-preset-chip:hover {
+  background: rgba(220, 38, 38, 0.2);
+  border-color: #DC2626;
+  color: #FFFFFF;
+}
+
+.financing-step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #DC2626;
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.financing-disabled-note {
+  margin-top: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  background: rgba(113, 113, 122, 0.12);
+  border: 1px dashed #3F3F46;
+  color: #A1A1AA;
+  font-size: 0.83rem;
+}

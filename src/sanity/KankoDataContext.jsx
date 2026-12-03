@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { client, isSanityConfigured, urlFor } from './client';
 import {
   TRAVEL_PACKAGES_QUERY,
@@ -23,33 +23,148 @@ import {
 
 const KankoDataContext = createContext(null);
 const STORAGE_KEY = 'kanko_custom_cms_data_v1';
+const SYNC_CHANNEL_NAME = 'kanko_cms_sync_v1';
+
+export const DEFAULT_FINANCING_PLAN = {
+  pillLabel: 'Plan 30% en Cuotas',
+  badge: 'FACILIDAD EXCLUSIVA KANKO TRAVEL',
+  title: 'Reserva con el 30% Inicial',
+  description:
+    'No necesitas pagar la totalidad de inmediato. Congela tu tarifa hoy mismo y difiere el saldo restante en cómodas cuotas sin intereses hasta 15 días antes de la fecha de tu vuelo.',
+  steps: [
+    {
+      title: '30% Inicial',
+      desc: 'Bloquea boletos, reserva hotel y congela precio promocional.',
+    },
+    {
+      title: 'Abonos Flexibles',
+      desc: 'Paga cuotas mensuales a tu propio ritmo según tu comodidad.',
+    },
+    {
+      title: '¡A Viajar!',
+      desc: 'Recibe vouchers, seguro de viaje y kit de bienvenida completo.',
+    },
+  ],
+};
+
+export const FINANCING_PRESETS = [
+  {
+    id: '30-inicial',
+    label: '30% Inicial (Estándar)',
+    plan: DEFAULT_FINANCING_PLAN,
+  },
+  {
+    id: '50-inicial',
+    label: '50% Inicial / 2 Cuotas',
+    plan: {
+      pillLabel: 'Plan 50% en 2 Cuotas',
+      badge: 'FINANCIAMIENTO DIRECTO KANKO',
+      title: 'Reserva con el 50% Inicial',
+      description:
+        'Asegura tu cupo aéreo y hotelero abonando el 50% inicial y cancela el 50% restante antes de la emisión definitiva de boletos.',
+      steps: [
+        {
+          title: '50% Inicial',
+          desc: 'Confirmación inmediata de reserva y bloqueo de tarifa.',
+        },
+        {
+          title: '50% Saldo Final',
+          desc: 'Liquidación total antes de la fecha límite acordada.',
+        },
+        {
+          title: 'Emisión & Vouchers',
+          desc: 'Entrega de boletos, vouchers hoteleros y asistencia.',
+        },
+      ],
+    },
+  },
+  {
+    id: 'cuotas-mensuales',
+    label: '4 Cuotas Mensuales',
+    plan: {
+      pillLabel: 'Hasta 4 Cuotas sin Intereses',
+      badge: 'PLAN PROGRAMADO KANKO',
+      title: 'Paga tu Viaje en 4 Cuotas Mensuales',
+      description:
+        'Planifica con anticipación dividiendo el monto total de tu paquete en 4 abonos mensuales fijos y sin intereses.',
+      steps: [
+        {
+          title: 'Cuota 1 (Reserva)',
+          desc: 'Congela tu tarifa promocional y asegura disponibilidad.',
+        },
+        {
+          title: 'Cuotas 2 y 3',
+          desc: 'Abonos mensuales programados mediante Zelle, Binance o BCV.',
+        },
+        {
+          title: 'Cuota 4 (Cierre)',
+          desc: 'Último pago 15 días antes de tu salida y entrega de kit de viaje.',
+        },
+      ],
+    },
+  },
+];
+
+export const formatUsdPrice = (rawPrice, fallback = 'Consultar') => {
+  if (rawPrice === undefined || rawPrice === null || String(rawPrice).trim() === '') {
+    return fallback;
+  }
+  const str = String(rawPrice).trim();
+  return str.startsWith('$') ? str : `$${str}`;
+};
+
+export const resolveTripFinancing = (trip) => {
+  if (!trip) {
+    return { enabled: false, plan: DEFAULT_FINANCING_PLAN };
+  }
+  const isFullDay = Boolean(trip.id && String(trip.id).startsWith('fd-'));
+  const enabled =
+    trip.hasFinancing !== undefined ? Boolean(trip.hasFinancing) : !isFullDay;
+
+  const custom = trip.financingPlan || {};
+  const plan = {
+    pillLabel: custom.pillLabel || DEFAULT_FINANCING_PLAN.pillLabel,
+    badge: custom.badge || DEFAULT_FINANCING_PLAN.badge,
+    title: custom.title || DEFAULT_FINANCING_PLAN.title,
+    description: custom.description || DEFAULT_FINANCING_PLAN.description,
+    steps:
+      Array.isArray(custom.steps) && custom.steps.length > 0
+        ? custom.steps
+        : DEFAULT_FINANCING_PLAN.steps,
+  };
+
+  return { enabled, plan };
+};
+
+const getFallbackBundle = () => ({
+  agencyInfo: fallbackAgencyInfo,
+  heroSlides: fallbackHeroSlides,
+  travelPackages: fallbackInternationalPackages || fallbackTravelPackages,
+  nationalPackages: fallbackNationalPackages,
+  cruisesList: fallbackCruisesList,
+  fullDaysList: fallbackFullDaysList,
+});
 
 // Carga inicial segura desde localStorage con respaldo de datos predeterminados
 const loadSavedData = () => {
+  const defaults = getFallbackBundle();
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const parsed = JSON.parse(saved);
       return {
-        agencyInfo: parsed.agencyInfo || fallbackAgencyInfo,
-        heroSlides: parsed.heroSlides || fallbackHeroSlides,
-        travelPackages: parsed.travelPackages || fallbackInternationalPackages || fallbackTravelPackages,
-        nationalPackages: parsed.nationalPackages || fallbackNationalPackages,
-        cruisesList: parsed.cruisesList || fallbackCruisesList,
-        fullDaysList: parsed.fullDaysList || fallbackFullDaysList,
+        agencyInfo: parsed.agencyInfo || defaults.agencyInfo,
+        heroSlides: parsed.heroSlides || defaults.heroSlides,
+        travelPackages: parsed.travelPackages || defaults.travelPackages,
+        nationalPackages: parsed.nationalPackages || defaults.nationalPackages,
+        cruisesList: parsed.cruisesList || defaults.cruisesList,
+        fullDaysList: parsed.fullDaysList || defaults.fullDaysList,
       };
     }
   } catch (err) {
     console.warn('Kanko CMS: Error al leer datos locales guardados, usando valores por defecto.', err);
   }
-  return {
-    agencyInfo: fallbackAgencyInfo,
-    heroSlides: fallbackHeroSlides,
-    travelPackages: fallbackInternationalPackages || fallbackTravelPackages,
-    nationalPackages: fallbackNationalPackages,
-    cruisesList: fallbackCruisesList,
-    fullDaysList: fallbackFullDaysList,
-  };
+  return defaults;
 };
 
 export const KankoDataProvider = ({ children }) => {
@@ -63,23 +178,96 @@ export const KankoDataProvider = ({ children }) => {
   const [fullDaysList, setFullDaysList] = useState(initial.fullDaysList);
   const [loading, setLoading] = useState(isSanityConfigured);
   const [isFromSanity, setIsFromSanity] = useState(false);
+  const [storageWarning, setStorageWarning] = useState('');
 
-  // Auto-guardado en localStorage cada vez que algún elemento cambia
-  useEffect(() => {
+  const channelRef = useRef(null);
+  const isFirstMountRef = useRef(true);
+  const hadSavedDataOnMountRef = useRef(Boolean(localStorage.getItem(STORAGE_KEY)));
+
+  const applyBundle = useCallback((bundle) => {
+    if (!bundle || typeof bundle !== 'object') return;
+    if (bundle.agencyInfo) setAgencyInfo(bundle.agencyInfo);
+    if (Array.isArray(bundle.heroSlides)) setHeroSlides(bundle.heroSlides);
+    if (Array.isArray(bundle.travelPackages)) setTravelPackages(bundle.travelPackages);
+    if (Array.isArray(bundle.nationalPackages)) setNationalPackages(bundle.nationalPackages);
+    if (Array.isArray(bundle.cruisesList)) setCruisesList(bundle.cruisesList);
+    if (Array.isArray(bundle.fullDaysList)) setFullDaysList(bundle.fullDaysList);
+  }, []);
+
+  const persistAndBroadcast = useCallback((payload) => {
     try {
-      const payload = {
-        agencyInfo,
-        heroSlides,
-        travelPackages,
-        nationalPackages,
-        cruisesList,
-        fullDaysList,
-      };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      setStorageWarning('');
+      if (channelRef.current) {
+        channelRef.current.postMessage({ type: 'SYNC_BUNDLE', payload });
+      }
+      return true;
     } catch (err) {
       console.error('Kanko CMS: Error guardando cambios en almacenamiento local', err);
+      setStorageWarning(
+        'Los cambios se aplicaron en esta sesión, pero superaron el límite de almacenamiento local del navegador (reduce el tamaño de las fotos).'
+      );
+      return false;
     }
-  }, [agencyInfo, heroSlides, travelPackages, nationalPackages, cruisesList, fullDaysList]);
+  }, []);
+
+  // Sincronización automática entre pestañas (storage + BroadcastChannel)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    if (typeof BroadcastChannel !== 'undefined') {
+      const channel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+      channelRef.current = channel;
+      channel.onmessage = (event) => {
+        if (event?.data?.type === 'SYNC_BUNDLE' && event.data.payload) {
+          applyBundle(event.data.payload);
+        } else if (event?.data?.type === 'RESET_BUNDLE') {
+          applyBundle(getFallbackBundle());
+        }
+      };
+    }
+
+    const handleStorageChange = (e) => {
+      if (e.key !== STORAGE_KEY) return;
+      if (!e.newValue) {
+        applyBundle(getFallbackBundle());
+        return;
+      }
+      try {
+        const parsed = JSON.parse(e.newValue);
+        applyBundle(parsed);
+      } catch (err) {
+        console.warn('Kanko CMS: Error sincronizando desde otra pestaña.', err);
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      if (channelRef.current) {
+        channelRef.current.close();
+        channelRef.current = null;
+      }
+    };
+  }, [applyBundle]);
+
+  // Auto-guardado en localStorage cuando cualquier colección cambia (evita escribir en el primer render si no había ediciones previas)
+  useEffect(() => {
+    if (isFirstMountRef.current) {
+      isFirstMountRef.current = false;
+      if (!hadSavedDataOnMountRef.current) {
+        return;
+      }
+    }
+    persistAndBroadcast({
+      agencyInfo,
+      heroSlides,
+      travelPackages,
+      nationalPackages,
+      cruisesList,
+      fullDaysList,
+    });
+  }, [agencyInfo, heroSlides, travelPackages, nationalPackages, cruisesList, fullDaysList, persistAndBroadcast]);
 
   // Si Sanity está configurado y el usuario no tiene modificaciones locales previas, sincronizar con Sanity
   useEffect(() => {
@@ -251,13 +439,17 @@ export const KankoDataProvider = ({ children }) => {
   };
 
   const resetAllToDefaults = () => {
-    localStorage.removeItem(STORAGE_KEY);
-    setAgencyInfo(fallbackAgencyInfo);
-    setHeroSlides(fallbackHeroSlides);
-    setTravelPackages(fallbackInternationalPackages || fallbackTravelPackages);
-    setNationalPackages(fallbackNationalPackages);
-    setCruisesList(fallbackCruisesList);
-    setFullDaysList(fallbackFullDaysList);
+    const defaults = getFallbackBundle();
+    applyBundle(defaults);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      setStorageWarning('');
+      if (channelRef.current) {
+        channelRef.current.postMessage({ type: 'RESET_BUNDLE' });
+      }
+    } catch (err) {
+      console.warn('Kanko CMS: No se pudo limpiar localStorage.', err);
+    }
   };
 
   const exportBackupData = () => {
@@ -299,6 +491,7 @@ export const KankoDataProvider = ({ children }) => {
     travelInsuranceInfo,
     loading,
     isFromSanity,
+    storageWarning,
     updateAgencyInfo,
     updateTripItem,
     addTripItem,
@@ -328,6 +521,7 @@ export const useKankoData = () => {
       travelInsuranceInfo,
       loading: false,
       isFromSanity: false,
+      storageWarning: '',
       updateAgencyInfo: () => {},
       updateTripItem: () => {},
       addTripItem: () => {},

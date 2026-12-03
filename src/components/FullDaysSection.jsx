@@ -1,6 +1,6 @@
 import React from 'react';
 import { Sun, Check, ArrowRight, Clock, MapPin } from 'lucide-react';
-import { useKankoData } from '../sanity/KankoDataContext';
+import { useKankoData, formatUsdPrice } from '../sanity/KankoDataContext';
 import './FullDaysSection.css';
 
 const FullDaysSection = ({ onOpenContact, onSelectTrip }) => {
@@ -46,7 +46,7 @@ const FullDaysSection = ({ onOpenContact, onSelectTrip }) => {
                 <div className="fd-overlay"></div>
                 
                 <div className="fd-price-pill">
-                  <span className="fd-price-num">{fd.price}</span>
+                  <span className="fd-price-num">{formatUsdPrice(fd.price)}</span>
                   <span className="fd-price-text">{fd.perPerson}</span>
                 </div>
 
@@ -78,7 +78,7 @@ const FullDaysSection = ({ onOpenContact, onSelectTrip }) => {
                 </h3>
 
                 <ul className="fd-inclusions">
-                  {fd.includes.map((inc, i) => (
+                  {(fd.includes || fd.included || []).map((inc, i) => (
                     <li key={i} className="fd-inc-item">
                       <Check size={13} className="inc-icon" />
                       <span>{inc}</span>
