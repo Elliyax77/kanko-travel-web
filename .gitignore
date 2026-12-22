@@ -26,3 +26,4 @@ dist-ssr
 .env
 .env.local
 .env.*.local
+.cms-local-db.json

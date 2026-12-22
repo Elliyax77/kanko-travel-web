@@ -28,7 +28,7 @@ La plataforma está construida con una filosofía estricta **Mobile-First**, gar
   - Títulos, números y display: **Outfit** (Google Fonts — moderna, geométrica, elegante y de alta gama)
   - Cuerpo y lectura: **Plus Jakarta Sans** (Google Fonts — nitidez total en pantallas retina y móviles)
 - **CSS:** Vanilla CSS modular por componente (sin Tailwind CSS)
-- **Gestor de Contenidos (CMS Headless):** Sanity.io con `@sanity/client` y `@sanity/image-url`. Conexión reactiva en tiempo real mediante `KankoDataContext.jsx` con arquitectura de respaldo garantizada (fallback offline a `kankoData.js`) y sincronización automática en vivo entre pestañas (`localStorage`, evento `storage` y `BroadcastChannel`). Panel de administración independiente y amigable en `studio/`.
+- **Gestor de Contenidos (CMS Headless) & Backend Serverless:** API Serverless en Vercel (`api/cms.js`) compatible con Upstash Redis / Vercel KV, Supabase o GitHub API para persistencia global entre todos los dispositivos (`GET/POST/DELETE /api/cms`), junto con Sanity.io (`@sanity/client` y `@sanity/image-url`). Conexión reactiva mediante `KankoDataContext.jsx` con respaldo en `localStorage`, sincronización entre pestañas (`BroadcastChannel` + `storage`) y fallback offline a `kankoData.js`. Panel de administración independiente en `studio/`.
 - **Rendimiento de Scroll & Modales:** Implementación anti-flicker con histéresis de desplazamiento (compacta a > 60px, expande a < 15px), `overflow-anchor: none`, aceleración por GPU (`transform: translateZ(0)`), y ocultación estética de barras de scroll nativas (`scrollbar-width: none` y `::-webkit-scrollbar { display: none }`) en todos los modales para una navegación limpia.
 
 ---

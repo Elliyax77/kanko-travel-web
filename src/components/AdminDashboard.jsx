@@ -93,6 +93,8 @@ const AdminDashboard = ({ isOpen, onClose }) => {
     cruisesList,
     fullDaysList,
     storageWarning,
+    syncStatus,
+    syncError,
     updateAgencyInfo,
     updateTripItem,
     addTripItem,
@@ -163,6 +165,7 @@ const AdminDashboard = ({ isOpen, onClose }) => {
       if (!expiresAt || Date.now() >= parseInt(expiresAt, 10)) {
         sessionStorage.removeItem('kanko_dev_session');
         sessionStorage.removeItem('kanko_dev_session_expires');
+        sessionStorage.removeItem('kanko_dev_pwd');
         setIsAuthenticated(false);
         setAuthError('Tu sesión ha expirado por seguridad tras 30 minutos. Por favor ingresa la clave nuevamente.');
         setToastMessage('Sesión cerrada por límite de 30 minutos');
@@ -195,6 +198,7 @@ const AdminDashboard = ({ isOpen, onClose }) => {
       const expiresAt = Date.now() + SESSION_TIMEOUT_MS;
       sessionStorage.setItem('kanko_dev_session', 'active');
       sessionStorage.setItem('kanko_dev_session_expires', expiresAt.toString());
+      sessionStorage.setItem('kanko_dev_pwd', passwordInput);
       setAuthError('');
       setAttempts(0);
       setPasswordInput('');
@@ -214,6 +218,7 @@ const AdminDashboard = ({ isOpen, onClose }) => {
   const handleLogout = () => {
     sessionStorage.removeItem('kanko_dev_session');
     sessionStorage.removeItem('kanko_dev_session_expires');
+    sessionStorage.removeItem('kanko_dev_pwd');
     setIsAuthenticated(false);
     setPasswordInput('');
     setAuthError('');
@@ -732,6 +737,12 @@ const AdminDashboard = ({ isOpen, onClose }) => {
               <div className="admin-storage-warning">
                 <AlertTriangle size={18} />
                 <span>{storageWarning}</span>
+              </div>
+            )}
+            {(syncStatus === 'local-only' || syncStatus === 'error') && syncError && (
+              <div className="admin-storage-warning">
+                <AlertTriangle size={18} />
+                <span><strong>Modo local:</strong> {syncError}</span>
               </div>
             )}
             

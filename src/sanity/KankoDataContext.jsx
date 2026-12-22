@@ -24,6 +24,7 @@ import {
 const KankoDataContext = createContext(null);
 const STORAGE_KEY = 'kanko_custom_cms_data_v1';
 const SYNC_CHANNEL_NAME = 'kanko_cms_sync_v1';
+const ADMIN_PWD_SESSION_KEY = 'kanko_dev_pwd';
 
 export const DEFAULT_FINANCING_PLAN = {
   pillLabel: 'Plan 30% en Cuotas',
@@ -179,37 +180,120 @@ export const KankoDataProvider = ({ children }) => {
   const [loading, setLoading] = useState(isSanityConfigured);
   const [isFromSanity, setIsFromSanity] = useState(false);
   const [storageWarning, setStorageWarning] = useState('');
+  const [syncStatus, setSyncStatus] = useState('idle');
+  const [syncError, setSyncError] = useState('');
 
   const channelRef = useRef(null);
+  const latestRef = useRef(initial);
+  const pendingBackendPushRef = useRef(false);
   const isFirstMountRef = useRef(true);
   const hadSavedDataOnMountRef = useRef(Boolean(localStorage.getItem(STORAGE_KEY)));
 
   const applyBundle = useCallback((bundle) => {
     if (!bundle || typeof bundle !== 'object') return;
-    if (bundle.agencyInfo) setAgencyInfo(bundle.agencyInfo);
-    if (Array.isArray(bundle.heroSlides)) setHeroSlides(bundle.heroSlides);
-    if (Array.isArray(bundle.travelPackages)) setTravelPackages(bundle.travelPackages);
-    if (Array.isArray(bundle.nationalPackages)) setNationalPackages(bundle.nationalPackages);
-    if (Array.isArray(bundle.cruisesList)) setCruisesList(bundle.cruisesList);
-    if (Array.isArray(bundle.fullDaysList)) setFullDaysList(bundle.fullDaysList);
+    const nextAgency = bundle.agencyInfo || latestRef.current.agencyInfo;
+    const nextSlides = Array.isArray(bundle.heroSlides) ? bundle.heroSlides : latestRef.current.heroSlides;
+    const nextTravel = Array.isArray(bundle.travelPackages) ? bundle.travelPackages : latestRef.current.travelPackages;
+    const nextNational = Array.isArray(bundle.nationalPackages) ? bundle.nationalPackages : latestRef.current.nationalPackages;
+    const nextCruises = Array.isArray(bundle.cruisesList) ? bundle.cruisesList : latestRef.current.cruisesList;
+    const nextFullDays = Array.isArray(bundle.fullDaysList) ? bundle.fullDaysList : latestRef.current.fullDaysList;
+
+    latestRef.current = {
+      agencyInfo: nextAgency,
+      heroSlides: nextSlides,
+      travelPackages: nextTravel,
+      nationalPackages: nextNational,
+      cruisesList: nextCruises,
+      fullDaysList: nextFullDays,
+    };
+
+    setAgencyInfo(nextAgency);
+    setHeroSlides(nextSlides);
+    setTravelPackages(nextTravel);
+    setNationalPackages(nextNational);
+    setCruisesList(nextCruises);
+    setFullDaysList(nextFullDays);
   }, []);
 
-  const persistAndBroadcast = useCallback((payload) => {
+  const persistAndBroadcast = useCallback((payload, pushRemote = false) => {
+    latestRef.current = payload;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       setStorageWarning('');
       if (channelRef.current) {
         channelRef.current.postMessage({ type: 'SYNC_BUNDLE', payload });
       }
-      return true;
     } catch (err) {
       console.error('Kanko CMS: Error guardando cambios en almacenamiento local', err);
       setStorageWarning(
         'Los cambios se aplicaron en esta sesión, pero superaron el límite de almacenamiento local del navegador (reduce el tamaño de las fotos).'
       );
-      return false;
     }
+
+    if (!pushRemote) return;
+
+    setSyncStatus('saving');
+    setSyncError('');
+    const adminPwd = sessionStorage.getItem(ADMIN_PWD_SESSION_KEY) || 'kanko2026';
+    fetch('/api/cms', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-admin-password': adminPwd,
+      },
+      body: JSON.stringify(payload),
+    })
+      .then(async (res) => {
+        if (res.ok) {
+          setSyncStatus('synced');
+          return;
+        }
+        const errData = await res.json().catch(() => ({}));
+        if (res.status === 503 && errData.error === 'BACKEND_NOT_CONFIGURED') {
+          setSyncStatus('local-only');
+          setSyncError(errData.message || 'Backend sin base de datos configurada en Vercel.');
+          return;
+        }
+        setSyncStatus('error');
+        setSyncError(errData.message || `Error HTTP ${res.status}`);
+      })
+      .catch((err) => {
+        setSyncStatus('error');
+        setSyncError(err.message || 'No se pudo conectar con /api/cms');
+      });
   }, []);
+
+  // Cargar primero desde el backend compartido (/api/cms) para que todos los dispositivos vean los cambios
+  useEffect(() => {
+    let isMounted = true;
+    const loadFromBackend = async () => {
+      try {
+        const res = await fetch('/api/cms', { cache: 'no-store' });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (!isMounted || !json?.data || typeof json.data !== 'object') return;
+        const hasAnyData =
+          json.data.agencyInfo ||
+          (Array.isArray(json.data.travelPackages) && json.data.travelPackages.length > 0) ||
+          (Array.isArray(json.data.heroSlides) && json.data.heroSlides.length > 0);
+        if (hasAnyData) {
+          applyBundle(json.data);
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(json.data));
+          } catch {
+            // Ignorar si excede cuota local
+          }
+          setSyncStatus('synced');
+        }
+      } catch (err) {
+        console.warn('Kanko CMS: Backend /api/cms no disponible, usando respaldo local.', err);
+      }
+    };
+    loadFromBackend();
+    return () => {
+      isMounted = false;
+    };
+  }, [applyBundle]);
 
   // Sincronización automática entre pestañas (storage + BroadcastChannel)
   useEffect(() => {
@@ -251,7 +335,7 @@ export const KankoDataProvider = ({ children }) => {
     };
   }, [applyBundle]);
 
-  // Auto-guardado en localStorage cuando cualquier colección cambia (evita escribir en el primer render si no había ediciones previas)
+  // Auto-guardado en localStorage + envío al backend cuando el usuario realiza una mutación
   useEffect(() => {
     if (isFirstMountRef.current) {
       isFirstMountRef.current = false;
@@ -259,14 +343,19 @@ export const KankoDataProvider = ({ children }) => {
         return;
       }
     }
-    persistAndBroadcast({
-      agencyInfo,
-      heroSlides,
-      travelPackages,
-      nationalPackages,
-      cruisesList,
-      fullDaysList,
-    });
+    const shouldPushRemote = pendingBackendPushRef.current;
+    pendingBackendPushRef.current = false;
+    persistAndBroadcast(
+      {
+        agencyInfo,
+        heroSlides,
+        travelPackages,
+        nationalPackages,
+        cruisesList,
+        fullDaysList,
+      },
+      shouldPushRemote
+    );
   }, [agencyInfo, heroSlides, travelPackages, nationalPackages, cruisesList, fullDaysList, persistAndBroadcast]);
 
   // Si Sanity está configurado y el usuario no tiene modificaciones locales previas, sincronizar con Sanity
@@ -396,10 +485,12 @@ export const KankoDataProvider = ({ children }) => {
 
   // MÉTODOS DE MUTACIÓN PARA EL DASHBOARD / CMS
   const updateAgencyInfo = (newInfo) => {
+    pendingBackendPushRef.current = true;
     setAgencyInfo((prev) => ({ ...prev, ...newInfo }));
   };
 
   const updateTripItem = (collectionKey, updatedItem) => {
+    pendingBackendPushRef.current = true;
     const updateList = (list) => {
       const exists = list.some(item => item.id === updatedItem.id);
       if (exists) {
@@ -416,6 +507,7 @@ export const KankoDataProvider = ({ children }) => {
   };
 
   const addTripItem = (collectionKey, newItem) => {
+    pendingBackendPushRef.current = true;
     const itemWithId = {
       ...newItem,
       id: newItem.id || `kanko-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`,
@@ -429,6 +521,7 @@ export const KankoDataProvider = ({ children }) => {
   };
 
   const deleteTripItem = (collectionKey, itemId) => {
+    pendingBackendPushRef.current = true;
     const filterList = list => list.filter(item => item.id !== itemId);
 
     if (collectionKey === 'travelPackages') setTravelPackages(filterList);
@@ -438,7 +531,8 @@ export const KankoDataProvider = ({ children }) => {
     else if (collectionKey === 'heroSlides') setHeroSlides(filterList);
   };
 
-  const resetAllToDefaults = () => {
+  const resetAllToDefaults = async () => {
+    pendingBackendPushRef.current = false;
     const defaults = getFallbackBundle();
     applyBundle(defaults);
     try {
@@ -449,6 +543,17 @@ export const KankoDataProvider = ({ children }) => {
       }
     } catch (err) {
       console.warn('Kanko CMS: No se pudo limpiar localStorage.', err);
+    }
+    try {
+      const adminPwd = sessionStorage.getItem(ADMIN_PWD_SESSION_KEY) || 'kanko2026';
+      await fetch('/api/cms', {
+        method: 'DELETE',
+        headers: { 'x-admin-password': adminPwd },
+      });
+      setSyncStatus('idle');
+      setSyncError('');
+    } catch {
+      // Ignorar si backend no está disponible
     }
   };
 
@@ -469,6 +574,7 @@ export const KankoDataProvider = ({ children }) => {
     if (!importedData || typeof importedData !== 'object') {
       throw new Error('El archivo importado no tiene un formato válido.');
     }
+    pendingBackendPushRef.current = true;
     if (importedData.agencyInfo) setAgencyInfo(importedData.agencyInfo);
     if (Array.isArray(importedData.heroSlides)) setHeroSlides(importedData.heroSlides);
     if (Array.isArray(importedData.travelPackages)) setTravelPackages(importedData.travelPackages);
@@ -492,6 +598,8 @@ export const KankoDataProvider = ({ children }) => {
     loading,
     isFromSanity,
     storageWarning,
+    syncStatus,
+    syncError,
     updateAgencyInfo,
     updateTripItem,
     addTripItem,
@@ -522,6 +630,8 @@ export const useKankoData = () => {
       loading: false,
       isFromSanity: false,
       storageWarning: '',
+      syncStatus: 'idle',
+      syncError: '',
       updateAgencyInfo: () => {},
       updateTripItem: () => {},
       addTripItem: () => {},
