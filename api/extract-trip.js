@@ -90,7 +90,7 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: 'UNAUTHORIZED', message: 'Clave administrativa inválida.' });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY || process.env.Gemini_api;
   if (!apiKey) {
     return res.status(503).json({
       error: 'GEMINI_NOT_CONFIGURED',
