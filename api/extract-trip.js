@@ -124,25 +124,44 @@ export default async function handler(req, res) {
       });
     }
 
-    const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const modelCandidates = process.env.GEMINI_MODEL
+      ? [process.env.GEMINI_MODEL]
+      : ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-3-flash-preview'];
 
-    const geminiRes = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts }],
-        generationConfig: {
-          temperature: 0.2,
-          responseMimeType: 'application/json',
-        },
-      }),
-    });
+    let geminiJson = null;
+    let lastStatus = 502;
+    let lastMsg = 'Los servidores de IA están saturados temporalmente. Intenta de nuevo en unos segundos.';
 
-    const geminiJson = await geminiRes.json();
-    if (!geminiRes.ok) {
-      const msg = geminiJson?.error?.message || `Error Gemini HTTP ${geminiRes.status}`;
-      return res.status(502).json({ error: 'GEMINI_ERROR', message: msg });
+    for (const model of modelCandidates) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const geminiRes = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts }],
+          generationConfig: {
+            temperature: 0.2,
+            responseMimeType: 'application/json',
+          },
+        }),
+      });
+
+      const data = await geminiRes.json().catch(() => ({}));
+      if (geminiRes.ok) {
+        geminiJson = data;
+        break;
+      }
+
+      lastStatus = geminiRes.status;
+      lastMsg = data?.error?.message || `Error Gemini HTTP ${geminiRes.status}`;
+      // Reintentar con el siguiente modelo si está saturado (503/429) o no disponible (404/400)
+      if (![400, 404, 429, 500, 503].includes(geminiRes.status)) {
+        break;
+      }
+    }
+
+    if (!geminiJson) {
+      return res.status(lastStatus >= 400 ? lastStatus : 502).json({ error: 'GEMINI_ERROR', message: lastMsg });
     }
 
     const rawOutput = geminiJson?.candidates?.[0]?.content?.parts?.[0]?.text || '';
