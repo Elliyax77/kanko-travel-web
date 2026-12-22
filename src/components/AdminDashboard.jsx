@@ -32,7 +32,11 @@ import {
   Mail,
   Calendar,
   DollarSign,
-  CreditCard
+  CreditCard,
+  Code,
+  Wand2,
+  FileText,
+  Copy
 } from 'lucide-react';
 import { InstagramIcon } from './InstagramIcon';
 import {
@@ -136,6 +140,19 @@ const AdminDashboard = ({ isOpen, onClose }) => {
   const [toastMessage, setToastMessage] = useState('');
   const [deleteConfirmId, setDeleteConfirmId] = useState(null);
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
+
+  // 4.5. Importar un viaje por código JSON y Extractor con IA (Texto / PDF / Flyer)
+  const [codeImportOpen, setCodeImportOpen] = useState(false);
+  const [codeImportCollection, setCodeImportCollection] = useState('travelPackages');
+  const [codeImportText, setCodeImportText] = useState('');
+  const [codeImportError, setCodeImportError] = useState('');
+
+  const [aiExtractOpen, setAiExtractOpen] = useState(false);
+  const [aiExtractCollection, setAiExtractCollection] = useState('travelPackages');
+  const [aiExtractText, setAiExtractText] = useState('');
+  const [aiExtractFile, setAiExtractFile] = useState(null); // { name, mimeType, dataBase64 }
+  const [aiExtracting, setAiExtracting] = useState(false);
+  const [aiExtractError, setAiExtractError] = useState('');
 
   // 5. Manejo de formulario de datos de la agencia
   const [agencyForm, setAgencyForm] = useState(agencyInfo);
@@ -380,6 +397,216 @@ const AdminDashboard = ({ isOpen, onClose }) => {
     }
 
     setEditingItem(template);
+  };
+
+  // Abre el editor de viaje pre-llenado desde un JSON extraído por IA o pegado por código
+  const openPrefilledTripFromData = (rawData, collectionKey) => {
+    const data = rawData && typeof rawData === 'object' ? rawData : {};
+    const prefix =
+      collectionKey === 'fullDaysList'
+        ? 'fd'
+        : collectionKey === 'heroSlides'
+          ? 'slide'
+          : 'custom';
+    const isFullDay = collectionKey === 'fullDaysList';
+    const defaultHasFinancing = data.hasFinancing !== undefined ? Boolean(data.hasFinancing) : !isFullDay;
+    const rawPlan = data.financingPlan && typeof data.financingPlan === 'object' ? data.financingPlan : {};
+    const normalizedPlan = {
+      pillLabel: rawPlan.pillLabel || DEFAULT_FINANCING_PLAN.pillLabel,
+      badge: rawPlan.badge || DEFAULT_FINANCING_PLAN.badge,
+      title: rawPlan.title || DEFAULT_FINANCING_PLAN.title,
+      description: rawPlan.description || DEFAULT_FINANCING_PLAN.description,
+      steps:
+        Array.isArray(rawPlan.steps) && rawPlan.steps.length > 0
+          ? rawPlan.steps
+          : JSON.parse(JSON.stringify(DEFAULT_FINANCING_PLAN.steps)),
+    };
+
+    const includedList = Array.isArray(data.included)
+      ? data.included
+      : Array.isArray(data.includes)
+        ? data.includes
+        : [];
+
+    const prefilled = {
+      id: `${prefix}-${Date.now()}`,
+      title: data.title || 'Nuevo Viaje',
+      country: data.country || (collectionKey === 'nationalPackages' || isFullDay ? 'Venezuela' : 'Destino Internacional'),
+      destination: data.destination || data.location || '',
+      location: data.location || data.destination || '',
+      duration: data.duration || data.days || '',
+      days: data.days || data.duration || '',
+      price: data.price ? String(data.price) : 'Consultar',
+      originalPrice: data.originalPrice ? String(data.originalPrice) : '',
+      badge: data.badge || 'NUEVO VIAJE',
+      flightIncluded: Boolean(data.flightIncluded),
+      hasFinancing: defaultHasFinancing,
+      financingPlan: normalizedPlan,
+      image: typeof data.image === 'string' && !data.keepEmptyImage ? data.image : '',
+      gallery: Array.isArray(data.gallery) ? data.gallery : [],
+      description: data.description || data.subtitle || '',
+      subtitle: data.subtitle || data.description || '',
+      highlights: Array.isArray(data.highlights) ? data.highlights : [],
+      included: includedList,
+      includes: includedList,
+      notIncluded: Array.isArray(data.notIncluded) ? data.notIncluded : [],
+      requirements: Array.isArray(data.requirements) ? data.requirements : [],
+      itinerary: Array.isArray(data.itinerary) ? data.itinerary : [],
+      waMessage: data.waMessage || `¡Hola Kanko Travel! Deseo cotizar "${data.title || 'este viaje'}".`,
+    };
+
+    if (collectionKey === 'nationalPackages') {
+      prefilled.category = 'nacionales';
+    } else if (collectionKey === 'cruisesList') {
+      prefilled.category = 'cruceros';
+      prefilled.cruiseLine = data.cruiseLine || 'Royal Caribbean';
+      prefilled.ship = data.ship || '';
+    } else if (collectionKey === 'fullDaysList') {
+      prefilled.perPerson = data.perPerson || 'por persona';
+    }
+
+    setIsNewItem(true);
+    setEditingCollection(collectionKey);
+    setEditingItem(prefilled);
+  };
+
+  const handleOpenCodeImport = () => {
+    setCodeImportCollection(getCurrentList().collectionKey);
+    setCodeImportText('');
+    setCodeImportError('');
+    setCodeImportOpen(true);
+  };
+
+  const handleCopyPromptForExternalAI = async () => {
+    const promptText = `Eres asistente de la agencia Kanko Travel. Convierte la información del siguiente viaje (WhatsApp, PDF o flyer) en UN SOLO objeto JSON válido (sin texto adicional ni markdown) con esta estructura exacta, dejando "image" como "" (vacío):
+{
+  "title": "Nombre del viaje",
+  "country": "País o región",
+  "destination": "Ciudades incluidas",
+  "duration": "Ej: 8 Días / 7 Noches",
+  "price": "Ej: 1,890",
+  "originalPrice": "",
+  "badge": "DESTACADO VIP",
+  "flightIncluded": true,
+  "description": "Resumen atractivo de 2 a 4 líneas",
+  "highlights": ["4 puntos clave cortos para la tarjeta"],
+  "included": ["Qué incluye"],
+  "notIncluded": ["Qué no incluye"],
+  "requirements": ["Documentos necesarios"],
+  "itinerary": [{ "day": "Día 1", "title": "Etapa", "desc": "Detalle" }],
+  "hasFinancing": true,
+  "financingPlan": {
+    "pillLabel": "Plan 30% en Cuotas",
+    "badge": "FACILIDAD EXCLUSIVA KANKO TRAVEL",
+    "title": "Reserva con el 30% Inicial",
+    "description": "Condiciones de cuotas",
+    "steps": [
+      { "title": "30% Inicial", "desc": "Bloquea tu cupo." },
+      { "title": "Abonos Flexibles", "desc": "Cuotas antes de viajar." },
+      { "title": "¡A Viajar!", "desc": "Entrega de documentos." }
+    ]
+  },
+  "waMessage": "¡Hola Kanko Travel! Quiero cotizar este viaje."
+}
+
+Pega aquí debajo el texto o adjunta el PDF del viaje:`;
+    try {
+      await navigator.clipboard.writeText(promptText);
+      setToastMessage('Prompt copiado. Pégalo en ChatGPT/Gemini junto a tu PDF o texto.');
+    } catch {
+      setCodeImportError('No se pudo copiar automáticamente; selecciona el texto manualmente.');
+    }
+  };
+
+  const handleConfirmCodeImport = () => {
+    if (!codeImportText.trim()) {
+      setCodeImportError('Pega el código JSON del viaje primero.');
+      return;
+    }
+    try {
+      const cleaned = codeImportText
+        .trim()
+        .replace(/^```json\s*/i, '')
+        .replace(/^```\s*/i, '')
+        .replace(/```$/i, '')
+        .trim();
+      const parsed = JSON.parse(cleaned);
+      const targetObj = Array.isArray(parsed) ? parsed[0] : parsed;
+      if (!targetObj || typeof targetObj !== 'object') {
+        throw new Error('El código no contiene un objeto JSON de viaje válido.');
+      }
+      setCodeImportOpen(false);
+      openPrefilledTripFromData({ ...targetObj, keepEmptyImage: !targetObj.image }, codeImportCollection);
+      setToastMessage('Viaje cargado desde código. Sube la foto de portada y guarda.');
+    } catch (err) {
+      setCodeImportError(`JSON inválido: ${err.message}`);
+    }
+  };
+
+  const handleOpenAiExtract = () => {
+    setAiExtractCollection(getCurrentList().collectionKey);
+    setAiExtractText('');
+    setAiExtractFile(null);
+    setAiExtractError('');
+    setAiExtractOpen(true);
+  };
+
+  const handleSelectAiFile = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 3.8 * 1024 * 1024) {
+      setAiExtractError('El archivo supera 3.8 MB. Comprímelo o pega el texto para procesarlo.');
+      e.target.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      setAiExtractError('');
+      setAiExtractFile({
+        name: file.name,
+        mimeType: file.type || 'application/pdf',
+        dataBase64: event.target.result,
+      });
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
+
+  const handleRunAiExtract = async () => {
+    if (!aiExtractText.trim() && !aiExtractFile) {
+      setAiExtractError('Pega el mensaje de WhatsApp o sube un PDF/imagen primero.');
+      return;
+    }
+    setAiExtracting(true);
+    setAiExtractError('');
+    try {
+      const adminPwd = sessionStorage.getItem('kanko_dev_pwd') || MASTER_PASSWORD;
+      const res = await fetch('/api/extract-trip', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-password': adminPwd,
+        },
+        body: JSON.stringify({
+          collectionKey: aiExtractCollection,
+          text: aiExtractText,
+          file: aiExtractFile
+            ? { mimeType: aiExtractFile.mimeType, dataBase64: aiExtractFile.dataBase64 }
+            : null,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.trip) {
+        throw new Error(json.message || `Error HTTP ${res.status}`);
+      }
+      setAiExtractOpen(false);
+      openPrefilledTripFromData({ ...json.trip, keepEmptyImage: true }, aiExtractCollection);
+      setToastMessage('Información extraída con IA. Sube la foto de portada y guarda.');
+    } catch (err) {
+      setAiExtractError(err.message || 'No se pudo extraer la información.');
+    } finally {
+      setAiExtracting(false);
+    }
   };
 
   // Abrir editor para ítem existente
@@ -913,14 +1140,36 @@ const AdminDashboard = ({ isOpen, onClose }) => {
                     )}
                   </div>
 
-                  <button
-                    type="button"
-                    className="btn-add-item"
-                    onClick={() => handleCreateNew(getCurrentList().collectionKey)}
-                  >
-                    <Plus size={18} />
-                    <span>Agregar Nuevo</span>
-                  </button>
+                  <div className="toolbar-action-group">
+                    <button
+                      type="button"
+                      className="btn-admin-secondary-action"
+                      onClick={handleOpenAiExtract}
+                      title="Extraer automáticamente desde texto de WhatsApp, PDF o flyer"
+                    >
+                      <Wand2 size={16} />
+                      <span>Crear con IA (Texto / PDF)</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className="btn-admin-secondary-action"
+                      onClick={handleOpenCodeImport}
+                      title="Pegar el código JSON de un viaje específico"
+                    >
+                      <Code size={16} />
+                      <span>Importar por Código</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className="btn-add-item"
+                      onClick={() => handleCreateNew(getCurrentList().collectionKey)}
+                    >
+                      <Plus size={18} />
+                      <span>Agregar Nuevo</span>
+                    </button>
+                  </div>
                 </div>
 
                 {/* GRILLA DE ELEMENTOS */}
@@ -1855,6 +2104,195 @@ const AdminDashboard = ({ isOpen, onClose }) => {
                 onClick={() => setResetConfirmOpen(false)}
               >
                 Cancelar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ============================================================== */}
+      {/* 4.2. MODAL: IMPORTAR VIAJE POR CÓDIGO (JSON)                   */}
+      {/* ============================================================== */}
+      {codeImportOpen && (
+        <div className="kanko-edit-modal-overlay">
+          <div className="edit-modal-dialog" style={{ maxWidth: '680px' }}>
+            <div className="edit-modal-header">
+              <div>
+                <span className="edit-modal-pretitle">Carga Rápida de Viaje</span>
+                <h2 className="edit-modal-title">Importar Viaje por Código (JSON)</h2>
+              </div>
+              <button
+                type="button"
+                className="edit-modal-close"
+                onClick={() => setCodeImportOpen(false)}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="edit-modal-body">
+              <div className="quick-import-helper-bar">
+                <span>¿Aún no tienes el código JSON? Copia este prompt para ChatGPT o Gemini web:</span>
+                <button
+                  type="button"
+                  className="btn-preset-chip"
+                  onClick={handleCopyPromptForExternalAI}
+                >
+                  <Copy size={13} /> Copiar Prompt Kanko
+                </button>
+              </div>
+
+              <div className="form-field">
+                <label>Sección donde se agregará el viaje</label>
+                <select
+                  className="admin-select-input"
+                  value={codeImportCollection}
+                  onChange={(e) => setCodeImportCollection(e.target.value)}
+                >
+                  <option value="travelPackages">Paquetes Internacionales</option>
+                  <option value="nationalPackages">Paquetes Nacionales</option>
+                  <option value="cruisesList">Cruceros</option>
+                  <option value="fullDaysList">Full Days</option>
+                  <option value="heroSlides">Promociones (Slider)</option>
+                </select>
+              </div>
+
+              <div className="form-field">
+                <label>Pega aquí el código JSON del viaje</label>
+                <textarea
+                  rows={10}
+                  value={codeImportText}
+                  onChange={(e) => {
+                    setCodeImportText(e.target.value);
+                    setCodeImportError('');
+                  }}
+                  placeholder='{ "title": "Punta Cana All Inclusive", "price": "890", ... }'
+                  style={{ fontFamily: 'monospace', fontSize: '0.82rem' }}
+                />
+              </div>
+
+              {codeImportError && <div className="auth-error-msg">{codeImportError}</div>}
+            </div>
+
+            <div className="edit-modal-footer">
+              <button
+                type="button"
+                className="btn-modal-cancel"
+                onClick={() => setCodeImportOpen(false)}
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                className="btn-modal-save"
+                onClick={handleConfirmCodeImport}
+              >
+                <Code size={17} />
+                <span>Cargar y Editar Foto</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ============================================================== */}
+      {/* 4.3. MODAL: EXTRACTOR AUTOMÁTICO CON IA (TEXTO / PDF / FLYER)  */}
+      {/* ============================================================== */}
+      {aiExtractOpen && (
+        <div className="kanko-edit-modal-overlay">
+          <div className="edit-modal-dialog" style={{ maxWidth: '680px' }}>
+            <div className="edit-modal-header">
+              <div>
+                <span className="edit-modal-pretitle">Asistente Automático Kanko</span>
+                <h2 className="edit-modal-title">Crear Viaje desde WhatsApp, PDF o Flyer</h2>
+              </div>
+              <button
+                type="button"
+                className="edit-modal-close"
+                onClick={() => !aiExtracting && setAiExtractOpen(false)}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="edit-modal-body">
+              <div className="form-field">
+                <label>Sección destino</label>
+                <select
+                  className="admin-select-input"
+                  value={aiExtractCollection}
+                  onChange={(e) => setAiExtractCollection(e.target.value)}
+                  disabled={aiExtracting}
+                >
+                  <option value="travelPackages">Paquetes Internacionales</option>
+                  <option value="nationalPackages">Paquetes Nacionales</option>
+                  <option value="cruisesList">Cruceros</option>
+                  <option value="fullDaysList">Full Days</option>
+                  <option value="heroSlides">Promociones (Slider)</option>
+                </select>
+              </div>
+
+              <div className="form-field">
+                <label>1. Pega el mensaje de WhatsApp o texto del documento (opcional si subes archivo)</label>
+                <textarea
+                  rows={6}
+                  value={aiExtractText}
+                  onChange={(e) => {
+                    setAiExtractText(e.target.value);
+                    setAiExtractError('');
+                  }}
+                  disabled={aiExtracting}
+                  placeholder="Pega aquí toda la información desordenada que te enviaron por WhatsApp o Drive..."
+                />
+              </div>
+
+              <div className="form-field">
+                <label>2. O adjunta un PDF / imagen del flyer (máx. 3.8 MB)</label>
+                <div className="ai-file-upload-row">
+                  <label className="btn-upload-file" style={{ flex: 1, margin: 0 }}>
+                    <FileText size={17} />
+                    <span>{aiExtractFile ? aiExtractFile.name : 'Seleccionar PDF o Imagen...'}</span>
+                    <input
+                      type="file"
+                      accept=".pdf,application/pdf,image/*"
+                      style={{ display: 'none' }}
+                      onChange={handleSelectAiFile}
+                      disabled={aiExtracting}
+                    />
+                  </label>
+                  {aiExtractFile && (
+                    <button
+                      type="button"
+                      className="btn-modal-cancel"
+                      onClick={() => setAiExtractFile(null)}
+                      disabled={aiExtracting}
+                    >
+                      Quitar
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {aiExtractError && <div className="auth-error-msg">{aiExtractError}</div>}
+            </div>
+
+            <div className="edit-modal-footer">
+              <button
+                type="button"
+                className="btn-modal-cancel"
+                onClick={() => setAiExtractOpen(false)}
+                disabled={aiExtracting}
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                className="btn-modal-save"
+                onClick={handleRunAiExtract}
+                disabled={aiExtracting}
+              >
+                <Wand2 size={17} />
+                <span>{aiExtracting ? 'Extrayendo con IA...' : 'Extraer y Rellenar Viaje'}</span>
               </button>
             </div>
           </div>

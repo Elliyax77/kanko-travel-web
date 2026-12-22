@@ -166,6 +166,9 @@ kanko-travel-web/
       - **Plan de Financiamiento Configurable por Viaje:** Interruptor para activar o desactivar el plan de financiamiento en cada paquete, crucero, promoción o Full Day (los Full Days vienen sin financiamiento por defecto), plantillas rápidas (30% inicial, 50% inicial / 2 cuotas, 4 cuotas mensuales) y edición completa de etiqueta, cintillo, título, descripción y pasos personalizados.
       - **Secciones Editables:** Paquetes Internacionales, Paquetes Nacionales (Venezuela), Cruceros en Alta Mar, Full Days, **Promociones** (carrusel principal `#promociones` / Hero Slider) y Datos Generales de la Agencia (números de WhatsApp, teléfonos, correos y redes).
       - **Copias de Seguridad & Sincronización:** Exportación e importación de archivos de respaldo JSON (`.json`) y botón de restablecimiento a valores de fábrica originales.
+      - **Carga Rápida de Viajes (IA + Importación por Código):**
+        - **Crear con IA (Texto / PDF):** Endpoint serverless (`/api/extract-trip`) conectado a Gemini (`GEMINI_API_KEY`) que lee mensajes de WhatsApp, textos, PDFs o flyers y pre-llena automáticamente un viaje completo (sin la imagen, lista para subirla y guardar).
+        - **Importar por Código (JSON):** Permite pegar el JSON de un solo viaje (e incluye botón para copiar el prompt exacto de Kanko para ChatGPT/Gemini web si no se usa API Key) y abre el editor pre-llenado.
 
 
 ---

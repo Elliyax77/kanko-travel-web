@@ -7,6 +7,40 @@ const localCmsMiddleware = () => ({
   name: 'kanko-local-cms-api',
   configureServer(server) {
     const dbPath = path.resolve(process.cwd(), '.cms-local-db.json');
+
+    server.middlewares.use('/api/extract-trip', async (req, res, next) => {
+      if (req.url && req.url !== '/' && !req.url.startsWith('/?')) return next();
+      res.setHeader('Content-Type', 'application/json');
+      res.setHeader('Cache-Control', 'no-store');
+      if (req.method !== 'POST') {
+        res.statusCode = 405;
+        res.end(JSON.stringify({ error: 'METHOD_NOT_ALLOWED' }));
+        return;
+      }
+      let raw = '';
+      req.on('data', chunk => { raw += chunk; });
+      req.on('end', async () => {
+        try {
+          req.body = JSON.parse(raw || '{}');
+          const { default: extractHandler } = await import('./api/extract-trip.js');
+          const mockRes = {
+            statusCode: 200,
+            setHeader: (k, v) => res.setHeader(k, v),
+            status: (code) => {
+              res.statusCode = code;
+              return mockRes;
+            },
+            json: (data) => res.end(JSON.stringify(data)),
+            end: (d) => res.end(d),
+          };
+          await extractHandler(req, mockRes);
+        } catch (err) {
+          res.statusCode = 500;
+          res.end(JSON.stringify({ error: 'LOCAL_EXTRACT_ERROR', message: err.message }));
+        }
+      });
+    });
+
     server.middlewares.use('/api/cms', (req, res, next) => {
       if (req.url && req.url !== '/' && !req.url.startsWith('/?')) return next();
       res.setHeader('Content-Type', 'application/json');
