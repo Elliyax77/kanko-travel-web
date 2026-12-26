@@ -21,7 +21,7 @@ import './PackageDetailModal.css';
 
 const PackageDetailModal = ({ trip, onClose }) => {
   const { agencyInfo } = useKankoData();
-  const [activeTab, setActiveTab] = useState('itinerario');
+  const [activeTab, setActiveTab] = useState('requisitos');
   const dialogRef = useRef(null);
 
   const { enabled: hasFinancing, plan: financingPlan } = resolveTripFinancing(trip);
@@ -29,17 +29,17 @@ const PackageDetailModal = ({ trip, onClose }) => {
   // Scroll al tope y reiniciar pestaña cada vez que cambia el viaje abierto
   useEffect(() => {
     if (trip) {
-      setActiveTab('itinerario');
+      setActiveTab('requisitos');
       if (dialogRef.current) {
         dialogRef.current.scrollTop = 0;
       }
     }
   }, [trip?.id]);
 
-  // Si el viaje actual no tiene financiamiento y estaba seleccionada la pestaña pagos, volver a itinerario
+  // Si el viaje actual no tiene financiamiento y estaba seleccionada la pestaña pagos, volver a requisitos
   useEffect(() => {
     if (!hasFinancing && activeTab === 'pagos') {
-      setActiveTab('itinerario');
+      setActiveTab('requisitos');
     }
   }, [hasFinancing, activeTab]);
 
