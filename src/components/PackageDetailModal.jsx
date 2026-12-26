@@ -191,6 +191,17 @@ const PackageDetailModal = ({ trip, onClose }) => {
           <button
             type="button"
             role="tab"
+            aria-selected={activeTab === 'requisitos'}
+            className={`pkg-tab-btn pkg-tab-btn--requisitos ${activeTab === 'requisitos' ? 'active' : ''}`}
+            onClick={() => setActiveTab('requisitos')}
+          >
+            <FileCheck size={16} />
+            <span>Requisitos</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
             aria-selected={activeTab === 'itinerario'}
             className={`pkg-tab-btn ${activeTab === 'itinerario' ? 'active' : ''}`}
             onClick={() => setActiveTab('itinerario')}
@@ -222,17 +233,6 @@ const PackageDetailModal = ({ trip, onClose }) => {
               <span>Plan en Cuotas</span>
             </button>
           )}
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'requisitos'}
-            className={`pkg-tab-btn ${activeTab === 'requisitos' ? 'active' : ''}`}
-            onClick={() => setActiveTab('requisitos')}
-          >
-            <FileCheck size={16} />
-            <span>Requisitos</span>
-          </button>
         </div>
 
         {/* CUERPO DEL MODAL (SEGÚN PESTAÑA ACTIVA) */}

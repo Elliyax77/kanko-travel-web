@@ -294,6 +294,26 @@
   box-shadow: 0 2px 8px rgba(220, 38, 38, 0.15);
 }
 
+/* Destacado amarillo exclusivo para la pestaña Requisitos */
+.pkg-tab-btn.pkg-tab-btn--requisitos {
+  background: #FEF3C7;
+  color: #92400E;
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.pkg-tab-btn.pkg-tab-btn--requisitos:hover {
+  background: #FDE68A;
+  color: #78350F;
+  border-color: #F59E0B;
+}
+
+.pkg-tab-btn.pkg-tab-btn--requisitos.active {
+  background: #FACC15;
+  color: #1C1917;
+  border-color: #EAB308;
+  box-shadow: 0 2px 10px rgba(234, 179, 8, 0.32);
+}
+
 /* CUERPO DEL MODAL */
 .pkg-modal-body {
   padding: 1.75rem 2rem 2.25rem;
