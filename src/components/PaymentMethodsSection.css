@@ -55,21 +55,20 @@
 }
 
 .payment-card {
-  background: linear-gradient(155deg, #DC2626 0%, #B91C1C 62%, #991B1B 100%);
+  background: #FFFFFF;
   border-radius: var(--radius-lg);
   padding: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 12px 28px -10px rgba(185, 28, 28, 0.36);
+  border: 1.5px solid rgba(245, 158, 11, 0.5);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-  color: #FFFFFF;
 }
 
 .payment-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.36);
-  box-shadow: 0 18px 36px -10px rgba(185, 28, 28, 0.48);
+  border-color: #F59E0B;
+  box-shadow: var(--shadow-md);
 }
 
 .pm-top-row {
@@ -83,8 +82,8 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.18);
-  color: #FFFFFF;
+  background: var(--kanko-light-gray);
+  color: var(--kanko-charcoal);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -92,31 +91,30 @@
 }
 
 .payment-card:hover .pm-icon-box {
-  background: #FFFFFF;
-  color: #B91C1C;
+  background: var(--kanko-red-light);
+  color: var(--kanko-red);
 }
 
 .pm-badge {
   font-size: 0.72rem;
   font-weight: 700;
-  color: #FFFFFF;
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  padding: 0.22rem 0.65rem;
+  color: var(--kanko-muted);
+  background: var(--kanko-light-gray);
+  padding: 0.2rem 0.6rem;
   border-radius: var(--radius-full);
 }
 
 .pm-name {
   font-size: 1.1rem;
   font-weight: 800;
-  color: #FFFFFF;
+  color: var(--kanko-black);
   margin-bottom: 0.35rem;
 }
 
 .pm-desc {
   font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.88);
-  line-height: 1.45;
+  color: var(--kanko-muted);
+  line-height: 1.4;
 }
 
 /* Box de Cuotas */

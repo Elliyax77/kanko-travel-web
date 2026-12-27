@@ -54,30 +54,29 @@
 }
 
 .feature-card {
-  background: linear-gradient(155deg, #DC2626 0%, #B91C1C 62%, #991B1B 100%);
+  background: #FFFFFF;
   padding: 2rem 1.5rem;
   border-radius: var(--radius-xl);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 14px 32px -10px rgba(185, 28, 28, 0.38);
+  border: 1.5px solid rgba(245, 158, 11, 0.5);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  color: #FFFFFF;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .feature-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 20px 40px -10px rgba(185, 28, 28, 0.5);
-  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: var(--shadow-lg);
+  border-color: #F59E0B;
 }
 
 .feature-icon-wrapper {
   width: 52px;
   height: 52px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.18);
-  color: #FFFFFF;
+  background: var(--kanko-red-light);
+  color: var(--kanko-red);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -86,20 +85,20 @@
 }
 
 .feature-card:hover .feature-icon-wrapper {
-  background: #FFFFFF;
-  color: #B91C1C;
+  background: var(--kanko-red);
+  color: #FFFFFF;
 }
 
 .feature-name {
   font-size: 1.15rem;
   font-weight: 800;
-  color: #FFFFFF;
+  color: var(--kanko-black);
   margin-bottom: 0.5rem;
   line-height: 1.25;
 }
 
 .feature-explanation {
   font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.88);
-  line-height: 1.5;
+  color: var(--kanko-muted);
+  line-height: 1.45;
 }
