@@ -81,7 +81,7 @@ const TripPlanner = ({ onOpenLegal }) => {
                   className={`segmented-btn ${tripType === 'nacional' ? 'active' : ''}`}
                   onClick={() => setTripType('nacional')}
                 >
-                  Nacional (Venezuela)
+                  🇻🇪 Nacional (Venezuela)
                 </button>
                 <button
                   type="button"
@@ -90,7 +90,7 @@ const TripPlanner = ({ onOpenLegal }) => {
                   className={`segmented-btn ${tripType === 'internacional' ? 'active' : ''}`}
                   onClick={() => setTripType('internacional')}
                 >
-                  Internacional
+                  🌎 Internacional
                 </button>
               </div>
             </div>
