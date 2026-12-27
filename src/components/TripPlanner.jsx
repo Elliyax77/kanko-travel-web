@@ -52,7 +52,8 @@ const durations = [
   { id: '3-4-dias', label: '3 a 4 Días (Fin de Semana Largo)', icon: '🗓️' },
   { id: '5-7-dias', label: '5 a 7 Días (1 Semana de Vacaciones)', icon: '🗓️' },
   { id: '8-12-dias', label: '8 a 12 Días (Circuito Completo)', icon: '🗓️' },
-  { id: '15-mas', label: '15+ Días (Gran Travesía)', icon: '🗓️' }
+  { id: '15-mas', label: '15+ Días (Gran Travesía)', icon: '🗓️' },
+  { id: 'otro-duracion', label: 'Otra duración', icon: '✍️' }
 ];
 
 // 4. Cantidad de personas
@@ -61,7 +62,8 @@ const partySizes = [
   { id: '2', label: '2 Personas (En Pareja)', icon: '👥' },
   { id: '3-4', label: '3 a 4 Personas (Familia / Amigos)', icon: '👨‍👩‍👦' },
   { id: '5-8', label: '5 a 8 Personas (Grupo Pequeño)', icon: '👨‍👩‍👧‍👦' },
-  { id: '9-mas', label: '9+ Personas (Grupo Grande / Corporativo)', icon: '🚌' }
+  { id: '9-mas', label: '9+ Personas (Grupo Grande / Corporativo)', icon: '🚌' },
+  { id: 'otro-personas', label: 'Otra cantidad', icon: '✍️' }
 ];
 
 // 5. Temporada o fecha estimada
@@ -69,7 +71,8 @@ const seasons = [
   { id: 'inmediato', label: 'Próximos 30 días / Inmediato', icon: '⚡' },
   { id: 'vacaciones', label: 'Vacaciones Escolares (Julio - Agosto)', icon: '☀️' },
   { id: 'fin-ano', label: 'Navidad / Fin de Año 2026', icon: '🎄' },
-  { id: 'flexible', label: 'Fechas Flexibles / Temporada Baja', icon: '🌸' }
+  { id: 'flexible', label: 'Fechas Flexibles / Temporada Baja', icon: '🌸' },
+  { id: 'otro-temporada', label: 'Otra fecha / temporada', icon: '✍️' }
 ];
 
 // 6. Preferencias adicionales (Multi-selección)
@@ -77,7 +80,8 @@ const preferenceOptions = [
   { id: 'cuotas', label: 'Plan de Pago en Cuotas (desde 30%)', icon: '💳' },
   { id: 'vuelos', label: 'Boletos Aéreos / Chárter incluidos', icon: '✈️' },
   { id: 'all-inclusive', label: 'Hoteles 4★/5★ o Posadas VIP', icon: '🏨' },
-  { id: 'seguro', label: 'Seguro Médico de Viaje obligatorio', icon: '🛡️' }
+  { id: 'seguro', label: 'Seguro Médico de Viaje obligatorio', icon: '🛡️' },
+  { id: 'otro-preferencia', label: 'Otra preferencia', icon: '✍️' }
 ];
 
 const TripPlanner = ({ onOpenLegal }) => {
@@ -92,6 +96,13 @@ const TripPlanner = ({ onOpenLegal }) => {
   const [selectedParty, setSelectedParty] = useState(partySizes[1].id);
   const [selectedSeason, setSelectedSeason] = useState(seasons[0].id);
   const [selectedPreferences, setSelectedPreferences] = useState(['cuotas', 'vuelos']);
+
+  // Campos de texto personalizados cuando el usuario elige "Otro"
+  const [customDest, setCustomDest] = useState('');
+  const [customDuration, setCustomDuration] = useState('');
+  const [customParty, setCustomParty] = useState('');
+  const [customSeason, setCustomSeason] = useState('');
+  const [customPreference, setCustomPreference] = useState('');
 
   // Cumplimiento RGPD
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
@@ -124,9 +135,26 @@ const TripPlanner = ({ onOpenLegal }) => {
   const currentDurationObj = durations.find(d => d.id === selectedDuration) || durations[1];
   const currentPartyObj = partySizes.find(p => p.id === selectedParty) || partySizes[1];
   const currentSeasonObj = seasons.find(s => s.id === selectedSeason) || seasons[0];
+
+  const isCustomDest = selectedDest === 'otro-nacional' || selectedDest === 'otro-internacional';
+  const isCustomDuration = selectedDuration === 'otro-duracion';
+  const isCustomParty = selectedParty === 'otro-personas';
+  const isCustomSeason = selectedSeason === 'otro-temporada';
+  const isCustomPreference = selectedPreferences.includes('otro-preferencia');
+
+  const resolvedDestLabel = isCustomDest && customDest.trim() ? customDest.trim() : currentDestObj.label;
+  const resolvedDurationLabel = isCustomDuration && customDuration.trim() ? customDuration.trim() : currentDurationObj.label;
+  const resolvedPartyLabel = isCustomParty && customParty.trim() ? customParty.trim() : currentPartyObj.label;
+  const resolvedSeasonLabel = isCustomSeason && customSeason.trim() ? customSeason.trim() : currentSeasonObj.label;
+
   const activePrefLabels = preferenceOptions
     .filter(p => selectedPreferences.includes(p.id))
-    .map(p => `${p.icon} ${p.label}`);
+    .map(p => {
+      if (p.id === 'otro-preferencia') {
+        return customPreference.trim() ? `${p.icon} ${customPreference.trim()}` : `${p.icon} Otra preferencia`;
+      }
+      return `${p.icon} ${p.label}`;
+    });
 
   // Generar y enviar cotización con formato limpio a WhatsApp
   const handleGenerateQuote = () => {
@@ -147,10 +175,10 @@ const TripPlanner = ({ onOpenLegal }) => {
     const message = `¡Hola Kanko Travel! 🎌 Quisiera solicitar una cotización a la medida para mi viaje:
 
 📌 MODALIDAD: ${tripTypeLabel}
-📍 DESTINO: ${currentDestObj.icon} ${currentDestObj.label}
-⏱️ DURACIÓN: ${currentDurationObj.icon} ${currentDurationObj.label}
-👥 PASAJEROS: ${currentPartyObj.icon} ${currentPartyObj.label}
-🗓️ TEMPORADA ESTIMADA: ${currentSeasonObj.icon} ${currentSeasonObj.label}
+📍 DESTINO: ${currentDestObj.icon} ${resolvedDestLabel}
+⏱️ DURACIÓN: ${currentDurationObj.icon} ${resolvedDurationLabel}
+👥 PASAJEROS: ${currentPartyObj.icon} ${resolvedPartyLabel}
+🗓️ TEMPORADA ESTIMADA: ${currentSeasonObj.icon} ${resolvedSeasonLabel}
 ✨ PREFERENCIAS:
 ${prefsText}
 
@@ -175,7 +203,7 @@ ${prefsText}
             </div>
             <h2 className="planner-title">Diseña tu Experiencia en Pocos Clics</h2>
             <p className="planner-desc">
-              Elige tus preferencias con un solo toque sin tener que escribir. Tu asesor de Kanko Travel recibirá tu cotización 100% filtrada al instante en WhatsApp.
+              Elige tus preferencias con un toque — o escribe tu propia opción si no la ves en la lista. Tu asesor de Kanko Travel recibirá tu cotización 100% filtrada al instante en WhatsApp.
             </p>
           </div>
 
@@ -236,6 +264,22 @@ ${prefsText}
                   </button>
                 ))}
               </div>
+              {isCustomDest && (
+                <div className="planner-custom-input-wrap">
+                  <input
+                    type="text"
+                    className="planner-custom-input"
+                    value={customDest}
+                    onChange={(e) => setCustomDest(e.target.value)}
+                    placeholder={
+                      tripType === 'nacional'
+                        ? 'Escribe el destino en Venezuela que deseas (ej. Choroní, La Tortuga, Gran Sabana...)'
+                        : 'Escribe el destino internacional que deseas (ej. Colombia, México, Tailandia...)'
+                    }
+                    autoFocus
+                  />
+                </div>
+              )}
             </div>
 
             {/* PASO 2: DURACIÓN EN DÍAS */}
@@ -258,6 +302,18 @@ ${prefsText}
                   </button>
                 ))}
               </div>
+              {isCustomDuration && (
+                <div className="planner-custom-input-wrap">
+                  <input
+                    type="text"
+                    className="planner-custom-input"
+                    value={customDuration}
+                    onChange={(e) => setCustomDuration(e.target.value)}
+                    placeholder="Escribe cuántos días planeas viajar (ej. 2 noches, 10 días, 1 mes...)"
+                    autoFocus
+                  />
+                </div>
+              )}
             </div>
 
             {/* PASO 3: CANTIDAD DE PERSONAS */}
@@ -280,6 +336,18 @@ ${prefsText}
                   </button>
                 ))}
               </div>
+              {isCustomParty && (
+                <div className="planner-custom-input-wrap">
+                  <input
+                    type="text"
+                    className="planner-custom-input"
+                    value={customParty}
+                    onChange={(e) => setCustomParty(e.target.value)}
+                    placeholder="Especifica quiénes viajan (ej. 2 adultos y 2 niños, 15 personas...)"
+                    autoFocus
+                  />
+                </div>
+              )}
             </div>
 
             {/* PASO 4: ÉPOCA / TEMPORADA ESTIMADA */}
@@ -302,6 +370,18 @@ ${prefsText}
                   </button>
                 ))}
               </div>
+              {isCustomSeason && (
+                <div className="planner-custom-input-wrap">
+                  <input
+                    type="text"
+                    className="planner-custom-input"
+                    value={customSeason}
+                    onChange={(e) => setCustomSeason(e.target.value)}
+                    placeholder="Escribe la fecha o mes estimado (ej. del 10 al 17 de mayo, Semana Santa...)"
+                    autoFocus
+                  />
+                </div>
+              )}
             </div>
 
             {/* PASO 5: PREFERENCIAS & PLAN DE CUOTAS */}
@@ -327,6 +407,18 @@ ${prefsText}
                   );
                 })}
               </div>
+              {isCustomPreference && (
+                <div className="planner-custom-input-wrap">
+                  <input
+                    type="text"
+                    className="planner-custom-input"
+                    value={customPreference}
+                    onChange={(e) => setCustomPreference(e.target.value)}
+                    placeholder="Escribe alguna preferencia extra (ej. traslados privados, habitación vista al mar, luna de miel...)"
+                    autoFocus
+                  />
+                </div>
+              )}
             </div>
 
           </div>
@@ -346,19 +438,19 @@ ${prefsText}
               </div>
               <div className="summary-item">
                 <span className="s-label">Destino:</span>
-                <span className="s-val highlight">{currentDestObj.icon} {currentDestObj.label}</span>
+                <span className="s-val highlight">{currentDestObj.icon} {resolvedDestLabel}</span>
               </div>
               <div className="summary-item">
                 <span className="s-label">Duración:</span>
-                <span className="s-val">{currentDurationObj.label}</span>
+                <span className="s-val">{resolvedDurationLabel}</span>
               </div>
               <div className="summary-item">
                 <span className="s-label">Viajeros:</span>
-                <span className="s-val">{currentPartyObj.label}</span>
+                <span className="s-val">{resolvedPartyLabel}</span>
               </div>
               <div className="summary-item">
                 <span className="s-label">Temporada:</span>
-                <span className="s-val">{currentSeasonObj.label}</span>
+                <span className="s-val">{resolvedSeasonLabel}</span>
               </div>
             </div>
           </div>

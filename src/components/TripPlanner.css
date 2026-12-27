@@ -333,6 +333,51 @@
 }
 
 /* ============================================================== */
+/* CAMPO DE TEXTO PERSONALIZADO ("OTRA OPCIÓN")                   */
+/* ============================================================== */
+
+.planner-custom-input-wrap {
+  margin-top: 0.9rem;
+  animation: fadeSlideDown 0.2s ease-out;
+}
+
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.planner-custom-input {
+  width: 100%;
+  padding: 0.85rem 1.05rem;
+  background: #FFFFFF;
+  border: 1.5px solid #DC2626;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--kanko-black);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.planner-custom-input::placeholder {
+  color: #9CA3AF;
+  font-weight: 400;
+}
+
+.planner-custom-input:focus {
+  border-color: #B91C1C;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.14);
+}
+
+/* ============================================================== */
 /* RESUMEN EN VIVO DE LA COTIZACIÓN                               */
 /* ============================================================== */
 
